@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>从一头牛开始 · 内蒙古草原餐桌的物质谱系</title>
+<meta name="description" content="从一头牛开始：一份内蒙古草原餐桌的物性图谱。点牛身上的十三个可食部位，一步步把食材做成风干牛肉干、土豆炖牛肉、铜锅涮肉、奶豆腐与蒙古奶茶；配菜与香料一并当作牛吃下的“草料”追溯。"/>
+<meta name="author" content="朱赫逍凌"/>
+<meta name="theme-color" content="#F2EBDC"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="从一头牛开始 · 内蒙古草原餐桌的物质谱系"/>
+<meta property="og:description" content="点一头牛身上的部位，一步步把它做成内蒙古的菜；草料、部位、工序、成席，四张表都可导出。"/>
+<meta name="twitter:card" content="summary"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23F2EBDC'/%3E%3Cpath d='M10 34C10 22 20 14 32 14s22 8 22 20-10 20-22 20S10 46 10 34Z' fill='%232E2A24'/%3E%3Cpath d='M20 26c4-4 20-4 24 0-2 6-8 9-12 9s-10-3-12-9Z' fill='%23F4EDDD'/%3E%3Ccircle cx='24' cy='36' r='4' fill='%23F4EDDD'/%3E%3Ccircle cx='40' cy='36' r='4' fill='%23F4EDDD'/%3E%3C/svg%3E"/>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#F2EBDC; --paper-2:#E8DDC4; --paper-3:#FAF6EC; --paper-4:#FFFDF6;
+  --ink:#1F1C15; --ink-2:#4C4536; --muted:#8A8069; --faint:#B5AA8F;
+  --rule:#D5C9AC; --rule-2:#E4DAC3;
+  --grass:#4C6A3F; --grass-2:#E6ECD9;
+  --rust:#A2452A; --rust-2:#F3DFD3;
+  --gold:#A9822F; --gold-2:#F6E8C9;
+  --f-d:"Noto Serif SC","Source Han Serif SC","STZhongsong","SimSun",serif;
+  --f-b:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-m:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+html,body{height:100%;margin:0}
+body{
+  font-family:var(--f-b);font-size:14px;line-height:1.65;color:var(--ink);
+  background:var(--paper);overflow:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+button{font:inherit;color:inherit}
+::selection{background:var(--gold-2)}
+body::after{
+  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.42 0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0.085 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- shell ---------- */
+.app{position:relative;z-index:1;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:14px 28px 12px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.brand{display:flex;align-items:baseline;gap:15px;min-width:0}
+.brand h1{margin:0;font-family:var(--f-d);font-weight:700;font-size:26px;letter-spacing:.05em;line-height:1.1;white-space:nowrap}
+.brand-s{font-size:11.5px;color:var(--muted);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--rule);padding:2px 0 2px 15px}
+.nav{display:flex;gap:26px;flex:none}
+.nav button{background:none;border:0;padding:0 0 6px;font-size:13.5px;letter-spacing:.12em;color:var(--muted);cursor:pointer;position:relative;transition:color .18s}
+.nav button:hover{color:var(--ink-2)}
+.nav button[aria-selected="true"]{color:var(--ink);font-weight:600}
+.nav button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rust)}
+.body{position:relative;min-height:0}
+.main{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 396px;min-height:0}
+
+/* ---------- stage ---------- */
+.stage{position:relative;overflow:hidden;background:var(--paper-3)}
+.stage::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+    linear-gradient(var(--rule-2) 1px,transparent 1px) 0 0/100% 46px,
+    linear-gradient(90deg,var(--rule-2) 1px,transparent 1px) 0 0/46px 100%;
+}
+.stagesvg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.fig{position:absolute;left:28px;top:20px;z-index:3;pointer-events:none;max-width:52%}
+.fig-k{font-family:var(--f-m);font-size:10.5px;letter-spacing:.16em;color:var(--rust);text-transform:uppercase}
+.fig-t{font-family:var(--f-d);font-size:17px;font-weight:600;margin-top:2px;letter-spacing:.03em;line-height:1.35}
+.fig-s{font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.5}
+.legend{position:absolute;right:24px;top:22px;z-index:3;display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted);pointer-events:none}
+.legend span{display:flex;align-items:center;gap:7px;justify-content:flex-end}
+.d{width:9px;height:9px;border-radius:50%;display:inline-block;border:1.5px solid}
+.d-meat{border-color:var(--rust);background:rgba(162,69,42,.5)}
+.d-milk{border-color:var(--gold);background:rgba(169,130,47,.5)}
+.d-offal{border-color:var(--ink-2);background:rgba(76,69,54,.35)}
+.organs{position:absolute;left:28px;bottom:18px;z-index:4;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.organs .ol-k{font-size:11px;letter-spacing:.14em;margin-right:2px}
+.organs button{border:1px dashed var(--rule);background:rgba(250,246,236,.78);padding:4px 11px;border-radius:2px;cursor:pointer;font-size:12px;color:var(--ink-2);transition:.16s}
+.organs button:hover{border-style:solid;border-color:var(--ink-2);color:var(--ink)}
+.organs button[aria-pressed="true"]{border:1px solid var(--ink);background:var(--ink);color:var(--paper-3)}
+.caption{
+  position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:4;
+  max-width:min(620px,70%);text-align:center;font-family:var(--f-d);font-size:15px;letter-spacing:.02em;
+  background:rgba(250,246,236,.88);padding:6px 16px;border:1px solid var(--rule-2);border-radius:2px;
+  opacity:0;transition:opacity .28s;pointer-events:none;
+}
+.caption.on{opacity:1}
+
+/* cow drawing */
+.cow-body{fill:#F4EDDD}
+.cow-line{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+.patch{fill:#2E2A24}
+.blaze{fill:#F4EDDD}
+.muzzle{fill:#D8B29E}
+.udder-v{fill:#E7CEB8;stroke:var(--ink);stroke-width:2.2}
+.eye-w{fill:#FFFDF6}
+.cow-shadow{fill:rgba(31,28,21,.1)}
+.hoof.far{fill:#6A604C}
+.far-leg{fill:#E6DBC3;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.marks path{fill:none;stroke:rgba(31,28,21,.16);stroke-width:2;stroke-linecap:round}
+.ground line{stroke:rgba(76,106,63,.42);stroke-width:1.4;stroke-linecap:round}
+.ring{fill:none;stroke:var(--rule);stroke-width:1}
+.ring .tk{stroke:var(--rule);stroke-width:1}
+.horn{fill:#E4D6B8;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.ear{fill:#2E2A24;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.ear-in{fill:rgba(31,28,21,.16);stroke:none}
+.earline{fill:none;stroke:rgba(246,240,228,.38);stroke-width:1.8;stroke-linecap:round}
+.eye{fill:var(--ink)}
+.eye-hi{fill:#FFFDF6}
+.nostril{fill:var(--ink)}
+.mouth{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.udder{fill:#EBD9C4;stroke:var(--ink);stroke-width:2.2}
+.teat{fill:#E3CBB4;stroke:var(--ink);stroke-width:2}
+.tail{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round}
+.tuft{fill:var(--ink)}
+.hoof{fill:#3B342A}
+.hit{cursor:pointer}
+.hit path,.hit .udder,.hit ellipse,.hit circle{fill:transparent;stroke:transparent;pointer-events:all}
+.hit .tail-hit{fill:none;stroke:transparent;stroke-width:28;stroke-linecap:round}
+
+.region{fill:transparent;stroke:none;cursor:pointer;transition:fill .18s ease;outline:none}
+.region:hover{fill:rgba(196,92,44,.16)}
+.r-meat:hover,.r-meat:focus-visible{fill:rgba(162,69,42,.17)}
+.r-meat.sel{fill:rgba(162,69,42,.34)}
+.r-milk:hover,.r-milk:focus-visible{fill:rgba(169,130,47,.2)}
+.r-milk.sel{fill:rgba(169,130,47,.4)}
+.region.sel{fill:rgba(196,92,44,.2);stroke:#B4542C;stroke-width:1.6;stroke-dasharray:6 5}
+.mk{cursor:pointer;outline:none}
+.mk circle{fill:var(--paper-3);stroke:var(--ink);stroke-width:1.6;transition:fill .16s,stroke .16s}
+.mk text{font:600 10.5px var(--f-m);text-anchor:middle;fill:var(--ink-2);pointer-events:none;transition:fill .16s}
+.mk:hover circle,.mk:focus-visible circle{fill:var(--ink);stroke:var(--ink)}
+.mk:hover text,.mk:focus-visible text{fill:var(--paper-3)}
+.mk.sel circle{fill:var(--rust);stroke:var(--rust)}
+.mk.sel text{fill:#fff}
+.mk.sel.r-milk-mk circle{fill:var(--gold);stroke:var(--gold)}
+.mk.sel.r-offal-mk circle{fill:var(--ink-2);stroke:var(--ink-2)}
+
+/* ---------- workshop (svg) ---------- */
+.w-shade{fill:rgba(31,28,21,.07)}
+.w-table{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.w-ink{stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+@keyframes fadeUp{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.anim{animation:fadeUp .46s cubic-bezier(.2,.75,.25,1) both}
+.anim2{animation:fadeIn .5s ease both}
+@keyframes chop{0%,100%{translate:0 0}50%{translate:-14px 18px}}
+.fx-knife{animation:chop 1.05s cubic-bezier(.4,0,.5,1) infinite}
+@keyframes rise{0%{opacity:0;translate:0 10px}25%{opacity:.55}100%{opacity:0;translate:0 -52px}}
+.steam{fill:none;stroke:rgba(90,80,62,.55);stroke-width:3;stroke-linecap:round;animation:rise 3.4s ease-in-out infinite}
+@keyframes flick{0%,100%{scale:1 1;opacity:.95}50%{scale:1.06 1.14;opacity:1}}
+.fl{animation:flick .5s ease-in-out infinite;transform-origin:center bottom;transform-box:fill-box}
+@keyframes drop{0%{translate:0 -22px;opacity:0}25%{opacity:1}100%{translate:0 118px;opacity:0}}
+.drop{animation:drop 1.7s cubic-bezier(.5,0,.9,.6) infinite}
+@keyframes bob{0%,100%{scale:.7;opacity:.75}50%{scale:1.15;opacity:1}}
+.bub{animation:bob 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes drift{to{stroke-dashoffset:-96}}
+.wind{fill:none;stroke:rgba(76,106,63,.5);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:16 24;animation:drift 2.6s linear infinite}
+@keyframes swirl{to{rotate:360deg}}
+.swirl{animation:swirl 3.4s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pour{0%{opacity:0;translate:0 -30px}20%{opacity:.95}100%{opacity:.95;translate:0 0}}
+.stream{animation:pour .7s ease-out both}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.85}}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* ---------- panel ---------- */
+.panel{background:var(--paper);border-left:1px solid var(--rule);overflow-y:auto;padding:20px 26px 34px;min-height:0}
+.panel::-webkit-scrollbar{width:9px}
+.panel::-webkit-scrollbar-thumb{background:var(--rule);border-radius:9px;border:2px solid var(--paper)}
+.p-head{display:flex;align-items:center;justify-content:space-between;font-family:var(--f-m);font-size:10.5px;letter-spacing:.14em}
+.p-num{color:var(--rust)}
+.p-tag{color:var(--muted)}
+.p-name{font-family:var(--f-d);font-size:31px;font-weight:700;margin:7px 0 1px;letter-spacing:.03em;line-height:1.2}
+.p-alias{font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+.howto{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.howto li{display:grid;grid-template-columns:20px 1fr;gap:9px;align-items:start;font-size:12.8px;line-height:1.62;color:var(--ink-2)}
+.howto b{font-family:var(--f-m);font-size:11px;font-weight:700;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#FFF6E6;margin-top:1px}
+.howto kbd{font-family:var(--f-m);font-size:10px;border:1px solid var(--rule);border-radius:2px;padding:1px 5px;background:var(--paper-3)}
+.p-desc{font-size:13.5px;color:var(--ink-2);margin:11px 0 0;line-height:1.78;text-wrap:pretty}
+.sec-k{display:flex;align-items:center;gap:9px;font-family:var(--f-m);font-size:10.5px;letter-spacing:.14em;color:var(--muted);margin:20px 0 9px}
+.sec-k i{font-style:normal;opacity:.55;font-size:9.5px}
+.sec-k::after{content:"";flex:1;height:1px;background:var(--rule-2)}
+.sec-k.has-r::after{display:none}
+.k-line{flex:1;height:1px;background:var(--rule-2)}
+.auto{background:none;border:1px solid var(--rule);border-radius:2px;padding:2px 7px;font-family:var(--f-m);font-size:9.5px;letter-spacing:.08em;color:var(--muted);cursor:pointer;line-height:1.5}
+.auto:hover{border-color:var(--ink);color:var(--ink)}
+.auto.on{border-color:var(--rust);color:var(--rust)}
+button:disabled{cursor:default}
+.sec-k b{margin-left:auto;font-weight:600;color:var(--ink);letter-spacing:.06em;font-family:var(--f-b);font-size:11.5px}
+
+.ops{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.op{width:100%;display:grid;grid-template-columns:20px 26px 1fr 14px;align-items:start;gap:9px;text-align:left;
+  background:transparent;border:1px solid transparent;border-radius:2px;padding:8px 9px;cursor:default;transition:background .16s,border-color .16s,opacity .16s;color:var(--muted)}
+.op-n{font-family:var(--f-m);font-size:10px;padding-top:5px;opacity:.8}
+.op-v{font-family:var(--f-d);font-size:14px;font-weight:600;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:2px;background:var(--paper-3)}
+.op-b b{display:block;font-size:13.5px;font-weight:600;letter-spacing:.02em;line-height:1.45}
+.op-b em{display:block;font-style:normal;font-size:12px;line-height:1.6;margin-top:1px}
+.op-a{font-family:var(--f-m);font-size:12px;padding-top:4px;opacity:0}
+.op.todo{opacity:.4}
+.op.done{opacity:.9;color:var(--ink-2);cursor:pointer}
+.op.done:hover{background:rgba(31,28,21,.035)}
+.op.done .op-v{border-color:transparent;background:rgba(31,28,21,.08)}
+.op.done .op-a{opacity:.6;color:var(--grass)}
+.op.cur{opacity:1;color:var(--ink);border-color:var(--ink);background:var(--paper-4);cursor:pointer;box-shadow:3px 3px 0 var(--rule)}
+.op.cur:hover{box-shadow:3px 3px 0 var(--rule), 0 0 0 1px var(--ink) inset}
+.op.cur .op-v{background:var(--rust);border-color:var(--rust);color:#FFF8EE}
+.op.cur .op-a{opacity:1;color:var(--rust);animation:nudge 1.5s ease-in-out infinite}
+.op.cur.r-milk-cur .op-v{background:var(--gold);border-color:var(--gold)}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:3px 0}}
+
+/* 引导：顶部提示条 / 底部「下一步」/ 呼吸的那一行 */
+.hint{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:9px;
+  background:var(--ink);color:#FFF6E6;font-family:var(--f-b);font-size:13px;letter-spacing:.01em;line-height:1.3;
+  padding:8px 15px 8px 10px;border-radius:999px;box-shadow:0 8px 22px rgba(31,28,21,.18);
+  opacity:0;pointer-events:none;transition:opacity .22s;max-width:78%;white-space:nowrap}
+.hint.on{opacity:1}
+.hint b{font-family:var(--f-d);font-weight:700;color:#FFD9A8;font-size:14px;padding:0 2px}
+.hint i{font-style:normal;display:inline-grid;place-items:center;width:19px;height:19px;flex:0 0 19px;border-radius:50%;
+  background:#FFD9A8;color:#2A2118;font-family:var(--f-m);font-size:11px;font-weight:700}
+.hint .ar{display:inline-block;animation:nudge 1.1s ease-in-out infinite;color:#FFD9A8;font-family:var(--f-m)}
+
+.panel.with-next{padding-bottom:0}
+.nextbar{position:sticky;bottom:0;z-index:5;margin:22px -26px 0;padding:13px 26px 15px;
+  background:var(--paper);border-top:1px solid var(--rule-2);box-shadow:0 -10px 16px -10px rgba(31,28,21,.14)}
+.nextbtn{width:100%;display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:12px;text-align:left;
+  background:var(--ink);color:#FFF6E6;border:0;border-radius:3px;padding:11px 14px 11px 11px;cursor:pointer;
+  transition:background .16s,transform .12s;box-shadow:0 6px 18px rgba(31,28,21,.18)}
+.nextbtn:hover{background:#33291E;transform:translateY(-1px)}
+.nextbtn:active{transform:none}
+.next-v{font-family:var(--f-d);font-size:19px;font-weight:700;width:38px;height:38px;display:grid;place-items:center;
+  background:var(--rust);border-radius:2px}
+.nextbtn.r-milk .next-v{background:var(--gold);color:#2A2118}
+.next-txt em{display:block;font-style:normal;font-family:var(--f-m);font-size:9.5px;letter-spacing:.14em;opacity:.62}
+.next-txt b{display:block;font-size:13.5px;font-weight:600;letter-spacing:.02em;margin-top:2px}
+.next-a{font-family:var(--f-m);font-size:16px;color:#FFD9A8;animation:nudge 1.2s ease-in-out infinite}
+.next-s{font-family:var(--f-m);font-size:9.5px;letter-spacing:.08em;color:var(--faint);text-align:right;margin-top:6px}
+.next-s kbd{font-family:var(--f-m);border:1px solid var(--rule);border-radius:2px;padding:1px 5px;font-size:9px}
+@keyframes breath{0%,100%{box-shadow:3px 3px 0 var(--rule)}50%{box-shadow:3px 3px 0 var(--rule),0 0 0 3px rgba(184,84,44,.16)}}
+.op.cur{animation:breath 2.2s ease-in-out infinite}
+.p-back{margin:-2px 0 12px}
+.p-back button{background:none;border:0;padding:0;font-family:var(--f-m);font-size:10.5px;letter-spacing:.1em;color:var(--muted);cursor:pointer}
+.p-back button:hover{color:var(--rust)}
+.mk .ring{fill:none;stroke:var(--rust);stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
+.mk.sel .ring{animation:ringp 1.8s ease-out infinite}
+@keyframes ringp{0%{transform:scale(1);opacity:.75}100%{transform:scale(2.1);opacity:0}}
+
+.axis .axis-k{display:flex;gap:8px;align-items:baseline;font-family:var(--f-m);font-size:10.5px;letter-spacing:.14em;color:var(--muted);margin:20px 0 4px}
+.axis .axis-k i{font-style:normal;opacity:.55;font-size:9.5px}
+.axis-track{position:relative;height:34px;margin-top:2px}
+.axis-line{position:absolute;left:0;right:0;top:7px;height:1px;background:var(--rule)}
+.axis-tick{position:absolute;top:3px;width:1px;height:9px;background:var(--rule)}
+.axis-stop{position:absolute;top:14px;font-family:var(--f-d);font-size:12.5px;color:var(--muted);transition:color .3s}
+.axis-stop.on{color:var(--ink);font-weight:700}
+.axis-dot{position:absolute;top:2px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--rust);transition:left .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 3px rgba(162,69,42,.16)}
+.axis-dot.milk{background:var(--gold);box-shadow:0 0 0 3px rgba(169,130,47,.18)}
+.axis-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:6px}
+
+.kv{display:grid;grid-template-columns:52px 1fr;gap:7px 10px;align-items:center;margin-top:4px}
+.kv dt{font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.kv dd{margin:0;display:flex;flex-wrap:wrap;gap:5px}
+
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);background:var(--paper-3);padding:2px 8px 2px 6px;border-radius:2px;font-size:12px;color:var(--ink-2);cursor:pointer;transition:.15s;white-space:nowrap}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip .g{width:14px;height:14px;color:var(--grass);flex:none}
+.chip.side{border-style:dashed;cursor:default;color:var(--muted)}
+.chip.side:hover{border-color:var(--rule);color:var(--muted)}
+.chip.now{border-color:var(--grass);color:var(--grass);background:var(--grass-2)}
+
+.dish{margin-top:18px;border-top:1.5px solid var(--ink);padding-top:13px;animation:fadeUp .5s cubic-bezier(.2,.75,.25,1) both}
+.dish-k{font-family:var(--f-m);font-size:10.5px;letter-spacing:.16em;color:var(--rust)}
+.dish-name{font-family:var(--f-d);font-size:27px;font-weight:700;margin:3px 0 0;letter-spacing:.03em;line-height:1.25}
+.dish-mn{font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:1px}
+.dish-note{font-size:13px;color:var(--ink-2);margin:8px 0 0;line-height:1.75;text-wrap:pretty}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:12px;font-family:var(--f-m);font-size:10.5px;color:var(--muted);line-height:1.9}
+.chain b{font-weight:600;color:var(--ink)}
+.chain i{color:var(--faint);font-style:normal}
+.dbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dbar button{width:36px;height:36px;border:1px solid var(--rule);background:var(--paper-3);font-family:var(--f-d);font-size:15px;font-weight:600;border-radius:2px;cursor:pointer;color:var(--ink-2);transition:.15s}
+.dbar button:hover{border-color:var(--ink);color:var(--ink)}
+.dbar button.on{background:var(--rust);border-color:var(--rust);color:#FFF8EE}
+.dbar i{font-style:normal;color:var(--faint);font-size:11px}
+.dbar-k{font-family:var(--f-body);font-size:10.5px;letter-spacing:.04em;color:var(--faint)}
+.dish+.sec-k{margin-top:18px}
+.btn-ghost{margin-top:14px;background:none;border:1px solid var(--ink);padding:6px 14px;font-size:12.5px;letter-spacing:.06em;cursor:pointer;border-radius:2px;transition:.16s}
+.btn-ghost:hover{background:var(--ink);color:var(--paper-3)}
+
+/* panel intro */
+.lead{font-family:var(--f-d);font-size:20px;line-height:1.5;font-weight:600;letter-spacing:.03em;margin:14px 0 0;text-wrap:pretty}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule-2);margin:18px 0 0;border:1px solid var(--rule-2)}
+.stats div{background:var(--paper);padding:9px 4px;text-align:center}
+.stats b{display:block;font-family:var(--f-d);font-size:22px;font-weight:700;line-height:1.1}
+.stats span{font-size:10.5px;color:var(--muted);letter-spacing:.1em}
+.idx{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);margin-top:10px}
+.idx button{display:flex;align-items:baseline;gap:8px;background:var(--paper);border:0;padding:7px 9px;text-align:left;cursor:pointer;font-size:12.5px;color:var(--ink-2);transition:.15s}
+.idx button:hover{background:var(--paper-4);color:var(--ink)}
+.idx button i{font-family:var(--f-m);font-style:normal;font-size:10px;color:var(--faint);letter-spacing:.06em}
+.idx button.milk i{color:var(--gold)}
+.idx button.offal i{color:var(--ink-2)}
+
+/* ---------- rail ---------- */
+.rail{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:9px 28px 11px;border-top:1px solid var(--rule);background:var(--paper-2)}
+.rail-k{display:flex;flex-direction:column;line-height:1.15}
+.rail-k b{font-family:var(--f-d);font-size:14px;letter-spacing:.14em}
+.rail-k span{font-family:var(--f-m);font-size:9px;letter-spacing:.18em;color:var(--muted)}
+.rail-list{display:flex;flex-wrap:wrap;gap:2px 13px;align-items:center}
+.rchip{display:inline-flex;align-items:center;gap:4px;background:none;border:0;border-bottom:1px solid transparent;padding:1px 0;font-size:12px;color:var(--muted);cursor:pointer;transition:.15s}
+.rchip svg{width:15px;height:15px;color:var(--faint);flex:none;transition:.15s}
+.rchip:hover{color:var(--ink);border-color:var(--rule)}
+.rchip.on{color:var(--grass);font-weight:600;border-color:rgba(76,106,63,.4)}
+.rchip.on svg{color:var(--grass)}
+.rchip.dim{opacity:.45}
+.rail-h{font-size:11px;color:var(--muted);max-width:230px;line-height:1.45;text-align:right}
+
+/* ---------- popover ---------- */
+.pop{position:fixed;z-index:70;width:326px;background:var(--paper-4);border:1px solid var(--ink);box-shadow:6px 6px 0 rgba(31,28,21,.14);padding:15px 16px 14px;animation:fadeUp .22s ease both}
+.pop-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pop-h b{font-family:var(--f-d);font-size:18px;letter-spacing:.03em}
+.pop-h span{font-family:var(--f-m);font-size:9.5px;color:var(--muted);letter-spacing:.06em;text-align:right}
+.pop-l{font-size:11px;color:var(--muted);font-style:italic;margin-top:1px;letter-spacing:.02em}
+.pop-p{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin:9px 0 0;text-wrap:pretty}
+.pop-u{margin-top:11px;padding-top:9px;border-top:1px solid var(--rule-2);display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.pop-u em{font-style:normal;font-size:10.5px;letter-spacing:.12em;color:var(--muted);margin-right:2px}
+.pop-x{position:absolute;top:6px;right:8px;background:none;border:0;font-size:15px;color:var(--muted);cursor:pointer;line-height:1}
+
+/* ---------- sheet views ---------- */
+.sheet{position:absolute;inset:0;background:var(--paper-3);overflow-y:auto;padding:32px 44px 90px;display:none}
+.sheet-in{max-width:1100px;margin:0 auto}
+[data-view="forage"] .sheet,[data-view="table"] .sheet,[data-view="guide"] .sheet{display:block}
+[data-view="forage"] .main,[data-view="table"] .main,[data-view="guide"] .main{display:none}
+[data-view="forage"] .rail,[data-view="table"] .rail,[data-view="guide"] .rail{display:none}
+.vh{display:flex;align-items:baseline;gap:18px;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
+.vh h2{margin:0;font-family:var(--f-d);font-size:29px;font-weight:700;letter-spacing:.06em}
+.vh p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.vh .vh-r{margin-left:auto;font-family:var(--f-m);font-size:10.5px;letter-spacing:.14em;color:var(--rust);white-space:nowrap}
+.vlead{font-family:var(--f-d);font-size:17px;line-height:1.75;max-width:760px;margin:22px 0 0;text-wrap:pretty}
+.filters{display:flex;gap:20px;margin:22px 0 12px}
+.filters button{background:none;border:0;border-bottom:1px solid transparent;padding:2px 0;font-size:12.5px;letter-spacing:.08em;color:var(--muted);cursor:pointer}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink);font-weight:600}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:1px;background:var(--rule-2);border:1px solid var(--rule-2)}
+.fcard{background:var(--paper-3);padding:19px 20px 20px;display:flex;flex-direction:column;transition:background .18s}
+.fcard:hover{background:var(--paper-4)}
+.fcard-h{display:flex;align-items:flex-start;justify-content:space-between}
+.fcard-h svg{width:44px;height:44px;color:var(--grass);opacity:.85}
+.fcard-h .fnum{font-family:var(--f-m);font-size:10px;color:var(--faint);letter-spacing:.1em}
+.fcard h3{margin:10px 0 0;font-family:var(--f-d);font-size:19px;font-weight:700;letter-spacing:.04em;line-height:1.3}
+.fcard h3 span{display:block;font-family:var(--f-m);font-weight:400;font-size:10.5px;font-style:italic;color:var(--muted);letter-spacing:.01em;margin-top:2px}
+.fmeta{font-size:11px;color:var(--muted);letter-spacing:.05em;margin-top:5px}
+.fmeta b{font-weight:600;color:var(--ink-2);background:rgba(31,28,21,.07);padding:0 5px;border-radius:2px;margin-right:5px}
+.fcard p{font-size:12.5px;line-height:1.75;color:var(--ink-2);margin:9px 0 0;flex:1;text-wrap:pretty}
+.fuse{margin-top:11px;padding-top:9px;border-top:1px solid var(--rule-2);display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px;color:var(--muted)}
+.fuse button{background:none;border:0;border-bottom:1px solid var(--rule);padding:0;font-size:11.5px;color:var(--ink-2);cursor:pointer}
+.fuse button:hover{color:var(--rust);border-color:var(--rust)}
+
+/* table view */
+.seats{display:flex;flex-direction:column;gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);margin-top:26px}
+.seat{display:grid;grid-template-columns:200px 1fr;gap:28px;background:var(--paper-3);padding:26px 28px}
+.seat-l{position:relative}
+.seat-n{font-family:var(--f-m);font-size:10.5px;letter-spacing:.16em;color:var(--rust)}
+.seat-name{font-family:var(--f-d);font-size:26px;font-weight:700;letter-spacing:.06em;margin:4px 0 0;line-height:1.25}
+.seat-when{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.flav{display:flex;gap:4px;margin-top:14px}
+.flav span{flex:1;text-align:center;font-family:var(--f-d);font-size:11.5px;padding:3px 0;border-top:2px solid var(--rule);color:var(--muted)}
+.seat-r p{margin:0 0 13px;font-size:13.5px;line-height:1.8;color:var(--ink-2);max-width:640px;text-wrap:pretty}
+.seat-items{display:flex;flex-wrap:wrap;gap:6px}
+
+/* guide view */
+.guide{display:grid;grid-template-columns:1.25fr .95fr;gap:44px;margin-top:26px}
+.guide p{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin:0 0 13px;max-width:620px;text-wrap:pretty}
+.guide h3{font-family:var(--f-d);font-size:16px;letter-spacing:.06em;margin:26px 0 8px}
+.guide ol{padding-left:20px;margin:0}
+.guide ol li{font-size:13px;line-height:1.8;color:var(--ink-2);margin-bottom:6px}
+.srcs{list-style:none;padding:0;margin:0;font-size:12px;line-height:1.7;color:var(--muted)}
+.srcs li{padding:7px 0;border-bottom:1px solid var(--rule-2)}
+.srcs b{display:block;color:var(--ink-2);font-weight:600;font-size:12.5px}
+.export{display:flex;gap:10px;align-items:center;margin-top:14px}
+.schema{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.schema th,.schema td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+.schema th{font-family:var(--f-m);font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:400}
+.schema td{color:var(--ink-2)}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{font-size:12.5px;color:var(--ink-2);padding:4px 0 4px 18px;position:relative;line-height:1.7}
+.todo li::before{content:"○";position:absolute;left:0;color:var(--faint)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .main{grid-template-columns:minmax(0,1fr) 340px}
+  .rail-h{display:none}
+  .guide{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:900px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100dvh;grid-template-rows:auto auto auto}
+  .main{grid-template-columns:1fr;height:auto}
+  .stage{height:54vh;min-height:380px}
+  .panel{border-left:0;border-top:1px solid var(--rule);overflow:visible}
+  .seat{grid-template-columns:1fr;gap:14px}
+  .sheet{padding:24px 20px 70px}
+  .brand-s{display:none}
+  .nav{gap:18px}
+  .rail{grid-template-columns:1fr;gap:6px;padding:10px 20px 14px}
+  .rail-h{display:none}
+  .top{padding:12px 20px}
+  .fig{left:18px;top:14px}
+  .legend{display:none}
+  .organs{left:18px;bottom:12px}
+  .caption{bottom:56px;font-size:13.5px}
+  .hint{top:auto;bottom:104px;font-size:11.5px;padding:6px 12px 6px 8px;max-width:92%;white-space:normal;line-height:1.35}
+  .nextbar{margin:16px -20px 0;padding:10px 20px 12px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-view="body">
+
+  <header class="top">
+    <div class="brand">
+      <h1>从一头牛开始</h1>
+      <span class="brand-s">一份内蒙古草原餐桌的物性图谱</span>
+    </div>
+    <nav class="nav" id="nav" role="tablist" aria-label="视图">
+      <button data-go="body" aria-selected="true">一身</button>
+      <button data-go="forage" aria-selected="false">草料</button>
+      <button data-go="table" aria-selected="false">成席</button>
+      <button data-go="guide" aria-selected="false">凡例</button>
+    </nav>
+  </header>
+
+  <div class="body">
+    <main class="main">
+      <section class="stage" id="stage" aria-label="牛身与工序">
+        <div class="fig">
+          <div class="fig-k" id="figK">图 01</div>
+          <div class="fig-t" id="figT">一头草原牛，侧视</div>
+          <div class="fig-s" id="figS">十三个可食部位 · 点身上的数字，或点右侧索引</div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="d d-meat"></i>红食 · 肉</span>
+          <span><i class="d d-milk"></i>白食 · 奶</span>
+          <span><i class="d d-offal"></i>骨与脏</span>
+        </div>
+        <svg class="stagesvg" id="svg" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="一头牛，标出十三个可食部位">
+          <g id="gCow"></g>
+          <g id="gWork" style="display:none"></g>
+        </svg>
+        <div class="hint" id="hint" aria-live="polite"></div>
+        <div class="organs" id="organs"></div>
+        <div class="caption" id="caption" aria-live="polite"></div>
+      </section>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </main>
+    <div class="sheet" id="sheet"></div>
+  </div>
+
+  <footer class="rail" id="rail">
+    <div class="rail-k"><b>草料</b><span>FORAGE</span></div>
+    <div class="rail-list" id="railList"></div>
+    <div class="rail-h" id="railH">牛吃下去的，最后都进了人的盘子。<br/>点一株，看它进了哪盘菜。</div>
+  </footer>
+</div>
+<div class="pop" id="pop" hidden></div>
+
+<script>
+/* ============================================================
+   从一头牛开始 —— 数据
+   三个字段：部位 (CUTS) · 菜 (DISH) · 草料 (FORAGE) · 席 (TABLE)
+   ============================================================ */
+
+/* 牛身轮廓（viewBox 1000×620，头朝左） */
+const BODY_D="M 78 252 C 78 242 84 234 96 226 C 112 214 132 204 152 198 C 172 191 190 187 206 188 C 244 186 296 184 350 190 C 412 196 470 202 530 204 C 600 206 660 206 702 208 C 742 210 778 214 796 222 C 814 230 824 248 826 270 C 828 290 820 308 808 322 C 796 336 786 354 782 374 C 778 390 776 402 774 414 C 772 446 768 494 764 556 L 706 556 C 706 512 708 470 704 438 C 702 422 698 412 692 402 C 668 392 636 384 600 380 C 540 374 480 370 432 366 C 408 364 382 356 364 344 C 354 372 346 402 344 432 C 342 470 339 512 336 556 L 270 556 C 268 520 266 486 264 454 C 262 428 256 404 248 386 C 242 370 238 354 236 340 C 228 326 218 316 208 306 C 192 312 170 314 148 312 C 126 310 106 304 96 294 C 90 286 78 270 78 252 Z";
+const FAR_F="M 234 316 L 302 316 L 300 542 L 238 542 Z";
+const FAR_H="M 664 330 L 726 330 L 724 542 L 664 542 Z";
+const UDDER_D="M 638 378 C 634 400 638 420 648 429 C 660 436 684 436 694 429 C 702 420 704 400 700 378 Z";
+const TAIL_D="M 800 222 C 818 240 826 280 822 330 C 819 374 813 412 807 444";
+/* 荷斯坦花斑：裁在牛身里，越界自动切掉 */
+const PATCHES=[
+ "M 232 226 C 252 210 288 204 320 212 C 348 220 366 240 372 268 C 378 296 368 330 344 350 C 320 370 286 376 262 360 C 242 346 230 320 226 292 C 222 270 224 240 232 226 Z",
+ "M 404 210 C 440 200 492 202 524 216 C 554 230 566 256 556 280 C 544 306 506 318 470 310 C 434 302 410 276 402 248 C 398 232 398 218 404 210 Z",
+ "M 470 306 C 508 296 556 302 586 320 C 612 336 614 360 590 372 C 560 386 514 382 486 364 C 462 348 454 324 470 306 Z",
+ "M 706 220 C 744 212 784 220 804 240 C 822 258 826 288 814 310 C 802 332 774 342 748 334 C 724 326 706 302 700 274 C 696 252 698 230 706 220 Z",
+ "M 132 214 C 148 206 172 204 190 210 C 202 218 208 232 206 246 C 202 262 186 272 168 272 C 148 272 132 262 126 244 C 121 232 124 220 132 214 Z"
+];
+const BLAZE="M 152 192 C 136 202 118 218 106 236 C 101 243 95 241 96 233 C 106 212 128 196 150 187 Z";
+
+const CUTS=[
+  {id:'head',num:'01',name:'牛头',alias:'脸肉 · 舌 · 耳',cls:'meat',dishes:['face'],
+   desc:'皮、肉、筋、胶质长在一处。毛要燎，缝要洗，火要匀——一头牛身上最费手的部位。',
+   mk:[128,268],d:'M 28 100 L 198 92 C 222 134 236 184 240 230 C 244 262 236 290 224 316 L 224 360 L 28 400 Z'},
+  {id:'neck',num:'02',name:'牛脖',alias:'颈肉',cls:'meat',dishes:['pie'],
+   desc:'颈肉筋多油少，活动量大。剁成馅最合适：粗纤维在刀下变成黏性。',
+   mk:[256,246],d:'M 198 100 L 352 100 L 380 420 L 198 420 Z'},
+  {id:'chuck',num:'03',name:'上脑',alias:'肩背 · 肩胛上',cls:'meat',dishes:['hotpot'],
+   desc:'肩背之间那块肥瘦相间的肉，油花像霜。切薄片，在沸汤里一晃就熟。',
+   mk:[386,232],d:'M 342 100 L 470 100 L 484 400 L 356 400 Z'},
+  {id:'loin',num:'04',name:'外脊',alias:'西冷 · 背最长肌',cls:'meat',dishes:['steak','hotpot'],
+   desc:'沿着脊背最长的一条肉，嫩、形整、结缔组织少。草原上过去多切条做肉干，如今也切厚片来煎。',
+   mk:[540,216],d:'M 460 100 L 690 100 L 690 262 L 470 250 Z'},
+  {id:'rib',num:'05',name:'牛肋',alias:'肋条 · 排骨',cls:'meat',dishes:['ribs'],
+   desc:'肋骨之间的条肉，油花密，贴骨处最香；筋膜遇火收缩，把肉往骨头上收。',
+   mk:[562,306],d:'M 466 244 L 690 252 L 700 386 L 470 378 Z'},
+  {id:'brisket',num:'06',name:'牛腩',alias:'腹肋 · 胸腹肉',cls:'meat',dishes:['stew'],
+   desc:'腹部的肉，一层筋膜一层油。久炖不柴，越炖越软，汤汁也最厚。',
+   mk:[466,344],d:'M 350 366 L 700 376 L 730 470 L 336 470 Z'},
+  {id:'rump',num:'07',name:'牛后腿',alias:'臀腿 · 米龙',cls:'meat',dishes:['borts'],
+   desc:'臀腿肌，纤维粗长、脂肪少。正因为它干、它瘦，才经得起风吹七日。',
+   mk:[740,286],d:'M 678 96 L 960 96 L 960 620 L 700 620 L 700 390 L 680 258 Z'},
+  {id:'shank',num:'08',name:'牛腱',alias:'前腿腱子 · 金钱腱',cls:'meat',dishes:['braise'],
+   desc:'腿上的腱子，筋络贯穿，切开是一朵花。卤透放凉，筋变透明。',
+   mk:[302,470],d:'M 226 330 L 372 330 L 372 620 L 226 620 Z'},
+  {id:'tail',num:'09',name:'牛尾',alias:'尾 · 尾骨',cls:'meat',dishes:['tailstew'],
+   desc:'骨多肉少，胶质厚。没有别的做法，只有久炖。',
+   mk:[830,350]},
+  {id:'udder',num:'10',name:'牛乳',alias:'白食之源 · 奶',cls:'milk',dishes:['milk','curd'],
+   desc:'一头奶牛一天两挤。奶先成茶，再成豆腐；白食（察干伊德）从这一处开始。',
+   mk:[672,412]},
+  {id:'tripe',num:'11',name:'牛肚',alias:'瘤胃 · 毛肚',cls:'offal',dishes:['tripe'],
+   desc:'第一个胃，内壁一层层褶皱最挂汤。洗不净就全是味，洗净了就是脆。',
+   mk:null},
+  {id:'bone',num:'12',name:'牛骨',alias:'脊骨 · 腿骨 · 骨髓',cls:'offal',dishes:['bonesoup'],
+   desc:'最不显眼的部分，也是所有汤的底。敲断，冷水浸，长炖到汤发白。',
+   mk:null},
+  {id:'tendon',num:'13',name:'牛蹄筋',alias:'蹄筋 · 胶原',cls:'offal',dishes:['tendon'],
+   desc:'全是胶原，没有一丝肌肉。炖透了软糯，差一刻就咬不动。',
+   mk:null},
+];
+const CUT=Object.fromEntries(CUTS.map(c=>[c.id,c]));
+
+/* 非菜品的配角（不可点进工序） */
+const SIDE={
+  chaomi:'炒米', youmian:'莜面', beizi:'焙子', jiucaihua:'韭菜花酱', zhima:'芝麻酱',
+  tangsuan:'糖蒜', shaji:'沙棘汁', suannai:'酸奶', guozi:'油炸果子', zhuangcha:'砖茶（清饮）',
+  suannai2:'酸奶', mi:'小米粥'
+};
+
+/* 草料谱：orig = wild 野生 / grown 栽培 / brought 远来 / mineral 矿物 */
+const FORAGE={
+  shacong:{n:'沙葱',latin:'Allium mongolicum',fam:'葱属',g:'胡穆利',orig:'wild',kind:'allium',
+    note:'锡林郭勒草场上的优势草种。牛羊吃它，肉不膻；人吃它，解腻。草场上沙葱太多，牛羊吃多了还会胀肚。',use:'解腻 · 提鲜'},
+  jiucai:{n:'野韭',latin:'Allium ramosum',fam:'葱属',orig:'wild',kind:'tuft',
+    note:'夏天开花，采下来加盐捣成酱，是涮锅与手把肉的蘸料底。',use:'蘸料'},
+  dacong:{n:'大葱',latin:'Allium fistulosum',fam:'葱属',orig:'grown',kind:'leek',
+    note:'拌进牛羊肉馅里，压腥、提甜；也垫在卤汤底下。',use:'去腥 · 提甜'},
+  qiaomai:{n:'荞麦',latin:'Fagopyrum esculentum',fam:'蓼科',orig:'grown',kind:'buckwheat',
+    note:'东部旱作区的老作物。最早的蒙古馅饼以荞面为皮——后来换成了小麦面。',use:'面皮'},
+  xiaomai:{n:'小麦',latin:'Triticum aestivum',fam:'禾本科',orig:'brought',kind:'grain',
+    note:'西亚起源，经河西走廊东来。今天内蒙古的馅饼、焙子、面条都靠它——草料换了一茬，菜也跟着变。',use:'面皮'},
+  youmai:{n:'莜麦',latin:'Avena nuda',fam:'禾本科',orig:'grown',kind:'panicle',
+    note:'裸燕麦。武川莜面是国家地理标志产品；耐寒耐旱，炒熟磨粉，讲究“三熟”。',use:'主食'},
+  mizi:{n:'糜子',latin:'Panicum miliaceum',fam:'禾本科',orig:'grown',kind:'grain',
+    note:'蒸（煮）、炒、碾三道工序成炒米。蒙古语称“蒙古勒巴达”，意思是“蒙古饭”。不可一日无茶，不可一日无米。',use:'主食'},
+  malingshu:{n:'马铃薯',latin:'Solanum tuberosum',fam:'茄科',orig:'brought',kind:'tuber',
+    note:'乌兰察布马铃薯，2008 年农产品地理标志。明代传入中国，今天成了炖牛肉的另一半。',use:'吸汁'},
+  huma:{n:'胡麻',latin:'Linum usitatissimum',fam:'亚麻科',orig:'brought',kind:'seed',
+    note:'胡麻油，河套人的食用油。烙馅饼、炸油饼、拌凉菜都取它。',use:'油'},
+  ziran:{n:'孜然',latin:'Cuminum cyminum',fam:'伞形科',orig:'brought',kind:'seed',
+    note:'原产地中海到中亚，随丝路东来。草原烤肉最外层那股香，就是它。',use:'香辛'},
+  lajiao:{n:'辣椒',latin:'Capsicum annuum',fam:'茄科',orig:'brought',kind:'pod',
+    note:'明代传入。烤肋排上那层红，是四百年内的新事。',use:'辣'},
+  huajiao:{n:'花椒',latin:'Zanthoxylum',fam:'芸香科',orig:'grown',kind:'berry',
+    note:'卤、炖、腌的去腥底味。青花椒麻，红花椒香。',use:'去腥 · 麻'},
+  luliao:{n:'卤料',latin:'八角 · 桂皮 · 小茴香 · 草果',fam:'复合',g:'一包',orig:'brought',kind:'seed',
+    note:'一包配好的香料：八角、桂皮来自南方，小茴香、草果来自西边。卤一锅牛腱，等于把半张贸易地图煮进去。',use:'卤'},
+  zhima:{n:'芝麻',latin:'Sesamum indicum',fam:'脂麻科',orig:'brought',kind:'seed',
+    note:'磨成酱，是涮锅蘸料的主心骨。',use:'蘸料'},
+  gouqi:{n:'枸杞',latin:'Lycium barbarum',fam:'茄科',orig:'grown',kind:'berry',
+    note:'河套枸杞，国家地理标志。丢几粒进清汤，汤色转甜。',use:'汤底'},
+  shaji:{n:'沙棘',latin:'Hippophae rhamnoides',fam:'胡颓子科',orig:'wild',kind:'berry',
+    note:'酸得发涩的野生浆果。榨汁配烤肉，是草原的解腻法。',use:'解腻'},
+  koumo:{n:'口蘑',latin:'Tricholoma mongolicum',fam:'口蘑科',orig:'wild',kind:'fungus',
+    note:'草原白蘑。张家口集散，所以叫口蘑。涮锅汤底的一口鲜。',use:'汤底'},
+  zhuancha:{n:'砖茶',latin:'Camellia sinensis',fam:'山茶科',orig:'brought',kind:'tea',
+    note:'湖北青砖茶，经万里茶道北上，在归化城（今呼和浩特）集散。它不是草料，是树叶——牛吃本地的草，人喝远方的茶。',use:'奶茶'},
+  yan:{n:'盐',latin:'吉兰泰盐湖 · 青盐',fam:'矿物',orig:'mineral',kind:'mineral',
+    note:'阿拉善吉兰泰盐湖的盐，还有更远的青海青盐。盐不是植物，但没有它，白食和红食都立不住。',use:'盐'},
+};
+const FORAGE_IDS=Object.keys(FORAGE);
+const ORIG_LABEL={wild:'野生',grown:'栽培',brought:'远来',mineral:'矿物'};
+
+/* 菜：steps 里 v=容器 c=内容 shade=色 fx=特效 pos=物性坐标 state=生/熟/藏 */
+const DISH={
+  borts:{cut:'rump',name:'风干牛肉干',mn:'勃日乌查 · борц',tag:'红食 · 藏',
+    blurb:'盐、风、时间。咬下去先硬，嚼开了才香。科尔沁的牧人把它挂在毡房外，也塞进远行的褡裢。',
+    forage:['yan','ziran'],pairs:['milk','s:chaomi','curd'],
+    steps:[
+      {vb:'切',label:'去筋，顺纹切条',note:'剔去筋膜，顺着肌纤维切二指宽的长条。',v:'board',c:'strips',shade:'raw',fx:['knife'],pos:.05,state:'生'},
+      {vb:'腌',label:'盐渍入味',note:'粗盐揉透，压一夜，逼出血水。',v:'board',c:'strips',shade:'raw',fx:['salt'],pos:.09,state:'生'},
+      {vb:'晾',label:'悬挂风干',note:'挂上晾架，风吹七日，晾到断面发红。',v:'rack',c:'strips',shade:'dried',fx:['wind'],pos:.93,state:'藏'},
+      {vb:'烤',label:'炭火烤香',note:'食前用炭火略烤，表皮收紧，香气才出来。',v:'grill',c:'strips',shade:'char',fx:['flame','steam','specks:#8B5E2A'],pos:.55,state:'熟'},
+      {vb:'上',label:'切段装盘',note:'切段装盘，配一壶咸奶茶、一碗炒米。',v:'plate',c:'strips',shade:'dried',fx:['dots:#5C7A3F'],pos:.86,state:'藏'},
+    ]},
+  stew:{cut:'brisket',name:'土豆炖牛肉',mn:'家常 · 一锅',tag:'红食 · 熟',
+    blurb:'乌兰察布的马铃薯吸走牛腩的油，汤变稠，土豆变沙。冬天一锅，配莜面或焙子。',
+    forage:['malingshu','huajiao','dacong','huma'],pairs:['s:youmian','s:beizi','milk'],
+    steps:[
+      {vb:'切',label:'牛腩切块',note:'切三指见方。筋膜留住，炖化了就是胶。',v:'board',c:'chunks',shade:'raw',fx:['knife'],pos:.05,state:'生'},
+      {vb:'焯',label:'冷水下锅焯',note:'冷水下锅，撇净浮沫，捞出温水冲。',v:'pot',c:'chunks',shade:'cooked',fx:['steam','bubble'],pos:.2,state:'生',liquid:'#DCD1BA'},
+      {vb:'煸',label:'煸香上色',note:'胡麻油煸葱姜花椒，肉块下锅炒到边角焦黄。',v:'pot',c:'chunks',shade:'cooked',fx:['oil','steam','specks:#8A5A2E'],pos:.38,state:'熟',liquid:'#7A4A2C'},
+      {vb:'炖',label:'下土豆慢炖',note:'土豆切滚刀块，加水没过，小火四十分钟。',v:'pot',c:'chunks',shade:'cooked',fx:['bubble','steam'],pos:.72,state:'熟',liquid:'#A9763F',mix:['potato'],fire:1},
+      {vb:'收',label:'收汁起锅',note:'汤汁收到挂勺，撒一把葱花。',v:'pot',c:'chunks',shade:'cooked',fx:['steam','dots:#5C7A3F'],pos:.8,state:'熟',liquid:'#8F5A2E',mix:['potato'],fire:1},
+    ]},
+  ribs:{cut:'rib',name:'炭烤牛肋排',mn:'炭火 · 带骨',tag:'红食 · 熟',
+    blurb:'骨边肉最香。孜然与辣椒面是后来才有的；沙葱和沙棘汁才是草原本地的解法。',
+    forage:['ziran','lajiao','shacong','shaji'],pairs:['milk','s:shaji','s:suannai'],
+    steps:[
+      {vb:'修',label:'修整去膜',note:'撕掉肋骨内侧那层薄膜，不然烤不透。',v:'board',c:'ribs',shade:'raw',fx:['knife'],pos:.05,state:'生'},
+      {vb:'抹',label:'抹盐与香料',note:'粗盐、孜然、辣椒面，抹匀，压半小时。',v:'board',c:'ribs',shade:'raw',fx:['salt','specks:#A0532A'],pos:.1,state:'生'},
+      {vb:'烤',label:'上架炭烤',note:'炭火要旺，两面各烤六分钟，边缘焦了才香。',v:'grill',c:'ribs',shade:'char',fx:['flame','steam'],pos:.65,state:'熟'},
+      {vb:'静',label:'离火静置',note:'静置五分钟，肉汁回稳。这一步最容易被省略。',v:'board',c:'ribs',shade:'char',fx:[],pos:.55,state:'熟'},
+      {vb:'上',label:'切件，配沙葱',note:'顺骨切开，撒沙葱段，旁边一盅沙棘汁。',v:'plate',c:'ribs',shade:'char',fx:['dots:#5C7A3F'],pos:.68,state:'熟'},
+    ]},
+  pie:{cut:'neck',name:'蒙古馅饼',mn:'蒙古勒津 · 薄如铜锣',tag:'红食 · 棕食',
+    blurb:'明末蒙古勒津部落定居阜新后创制：荞面为皮，牛羊肉为馅，干烙水煎。今天多换成小麦面——皮换了，草料的来处也换了。',
+    forage:['qiaomai','xiaomai','dacong','huma'],pairs:['milk','s:zhuangcha','s:suannai'],
+    steps:[
+      {vb:'剁',label:'牛肉剁馅',note:'牛脖肉粗，剁细；大葱、姜一起剁进去。',v:'board',c:'mince',shade:'raw',fx:['knife'],pos:.05,state:'生'},
+      {vb:'拌',label:'拌馅上劲',note:'花椒水打馅，顺一个方向搅到发黏。',v:'bowl',c:'mince',shade:'raw',fx:['swirl'],pos:.08,state:'生',liquid:'#B98A66'},
+      {vb:'烫',label:'烫面揉团',note:'荞面或小麦面，开水烫一半，揉到不粘手。',v:'board',c:'dough',shade:'dough',fx:['dust'],pos:.2,state:'生'},
+      {vb:'包',label:'包成饼坯',note:'面皮压薄，馅要满，边要捏死。',v:'board',c:'pies',shade:'dough',fx:[],pos:.3,state:'生'},
+      {vb:'烙',label:'干烙水煎',note:'平锅刷胡麻油，干烙两面，中途淋水焖一下。',v:'pan',c:'pies',shade:'pie',fx:['oil','steam'],pos:.62,state:'熟'},
+    ]},
+  hotpot:{cut:'chuck',name:'铜锅涮肉',mn:'铜锅 · 清汤',tag:'红食 · 熟',
+    blurb:'铜锅中间是炭，四周是汤。肉片薄到透光，七上八下就够。蘸料三样：芝麻酱、韭菜花、腐乳。',
+    forage:['koumo','gouqi','jiucai','dacong','zhima'],pairs:['s:beizi','s:tangsuan','s:zhuangcha'],
+    steps:[
+      {vb:'冻',label:'肉冻半硬',note:'上脑或外脊，冻到外层发硬、里头还软。',v:'board',c:'piece',shade:'raw',fx:['frost'],pos:.04,state:'生'},
+      {vb:'片',label:'薄切透光',note:'顶着刀片，薄到能看见案板的木纹。',v:'board',c:'slices',shade:'raw',fx:['knife'],pos:.06,state:'生'},
+      {vb:'沸',label:'清汤下口蘑枸杞',note:'清水、葱段、姜片、口蘑片、几粒枸杞，煮开。',v:'hotpot',c:'none',fx:['bubble','steam','dots:#C0392B'],pos:.3,state:'熟',liquid:'#D8BE91'},
+      {vb:'涮',label:'七上八下',note:'筷子夹住在汤里起落七八次，变色就起。',v:'hotpot',c:'slices',shade:'raw',fx:['chop','steam'],pos:.5,state:'熟',liquid:'#D8BE91'},
+      {vb:'蘸',label:'起锅蘸料',note:'芝麻酱、韭菜花、腐乳，三样调一碗。',v:'plate',c:'slices',shade:'cooked',fx:['dots:#5C7A3F'],pos:.55,state:'熟'},
+    ]},
+  braise:{cut:'shank',name:'酱牛肉',mn:'金钱腱 · 卤',tag:'红食 · 熟',
+    blurb:'牛腱的筋络切开来是一朵花。卤透，放进汤里焖一夜，第二天切薄片，凉着吃。',
+    forage:['huajiao','luliao','dacong'],pairs:['s:zhuangcha','s:beizi','s:suannai'],
+    steps:[
+      {vb:'浸',label:'冷水浸血水',note:'整块腱子冷水泡四小时，中间换水两次。',v:'bowl',c:'piece',shade:'raw',fx:[],pos:.03,state:'生',liquid:'#C9B79A'},
+      {vb:'焯',label:'焯水收紧',note:'下锅煮开，撇沫，捞出冲净。',v:'pot',c:'piece',shade:'cooked',fx:['steam','bubble'],pos:.18,state:'生',liquid:'#DCD1BA'},
+      {vb:'卤',label:'老汤卤煮',note:'老汤加卤料包、葱姜，小火一个半钟头。',v:'pot',c:'piece',shade:'cooked',fx:['bubble','steam','specks:#6B4A2A'],pos:.6,state:'熟',liquid:'#7A4526',fire:1},
+      {vb:'焖',label:'离火焖一夜',note:'关火焖泡，让味往里走。心急吃不了酱牛肉。',v:'pot',c:'piece',shade:'cooked',fx:['steam'],pos:.66,state:'熟',liquid:'#6B3B20'},
+      {vb:'切',label:'放凉切薄片',note:'凉透再切，筋花才不散。',v:'plate',c:'slices',shade:'cooked',fx:['dots:#5C7A3F'],pos:.68,state:'熟'},
+    ]},
+  face:{cut:'head',name:'卤牛头肉',mn:'燎毛 · 卤 · 压冻',tag:'红食 · 熟',
+    blurb:'一头牛身上最费手的部位：燎毛、剖洗、卤煮、拆肉、压冻。凉透了切，肉与冻分层次。',
+    forage:['huajiao','luliao','dacong'],pairs:['s:zhuangcha','s:shaji'],
+    steps:[
+      {vb:'燎',label:'燎毛刮洗',note:'火燎去毛，刮净耳缝蹄缝里的脏。',v:'board',c:'piece',shade:'raw',fx:['flame'],pos:.05,state:'生'},
+      {vb:'焯',label:'剖开焯洗',note:'劈开下锅焯，反复冲去血沫。',v:'pot',c:'chunks',shade:'cooked',fx:['steam','bubble'],pos:.2,state:'生',liquid:'#DCD1BA'},
+      {vb:'卤',label:'卤煮到脱骨',note:'卤料下足，煮到筷子一插就透。',v:'pot',c:'chunks',shade:'cooked',fx:['bubble','steam','specks:#6B4A2A'],pos:.7,state:'熟',liquid:'#7A4526',fire:1},
+      {vb:'拆',label:'拆肉留胶',note:'趁热拆下肉，皮与筋留在汤里熬成胶。',v:'board',c:'chunks',shade:'cooked',fx:[],pos:.72,state:'熟'},
+      {vb:'压',label:'压冻切片',note:'肉铺进模具，浇原汤，压一夜，切片。',v:'plate',c:'slices',shade:'cooked',fx:['dots:#5C7A3F'],pos:.8,state:'藏'},
+    ]},
+  tailstew:{cut:'tail',name:'牛尾汤',mn:'清炖 · 胶质',tag:'红食 · 熟',
+    blurb:'没有别的做法，只有久炖。番茄与洋葱是后来加的，把胶质化成酸甜。',
+    forage:['gouqi','dacong','huajiao'],pairs:['s:beizi','milk'],
+    steps:[
+      {vb:'剁',label:'牛尾剁段',note:'沿关节剁成两寸段，去掉多余的油。',v:'board',c:'segments',shade:'raw',fx:['knife'],pos:.05,state:'生'},
+      {vb:'焯',label:'冷水焯水',note:'冷水下锅，煮开撇沫。',v:'pot',c:'segments',shade:'cooked',fx:['steam','bubble'],pos:.2,state:'生',liquid:'#DCD1BA'},
+      {vb:'煸',label:'下锅煸香',note:'少油，把牛尾两面煸到上色。',v:'pan',c:'segments',shade:'cooked',fx:['oil','steam'],pos:.35,state:'熟'},
+      {vb:'炖',label:'加番茄慢炖',note:'番茄两颗、洋葱一个，加水炖两小时。',v:'pot',c:'segments',shade:'cooked',fx:['bubble','steam'],pos:.75,state:'熟',liquid:'#B5673C',mix:['potato'],fire:1},
+      {vb:'起',label:'撒枸杞起锅',note:'汤色转红，撒几粒枸杞，调盐。',v:'pot',c:'segments',shade:'cooked',fx:['steam','dots:#C0392B'],pos:.78,state:'熟',liquid:'#A95B33',mix:['potato']},
+    ]},
+  tripe:{cut:'tripe',name:'牛杂汤',mn:'翻洗 · 久炖',tag:'红食 · 熟',
+    blurb:'牛肚是第一个胃，褶皱最挂汤。洗净了就是脆，洗不净就全是味。',
+    forage:['huajiao','dacong','shacong','lajiao'],pairs:['s:beizi','s:zhuangcha'],
+    steps:[
+      {vb:'翻',label:'翻面刮洗',note:'翻出内壁，刮掉黏液，面粉与醋反复搓。',v:'board',c:'tripe',shade:'raw',fx:['salt'],pos:.04,state:'生'},
+      {vb:'焯',label:'加醋焯水',note:'姜片、花椒、料酒，煮开三分钟。',v:'pot',c:'tripe',shade:'cooked',fx:['steam','bubble'],pos:.22,state:'生',liquid:'#DCD1BA'},
+      {vb:'炖',label:'小火久炖',note:'炖到筷子能戳透，肚丝卷起来。',v:'pot',c:'tripe',shade:'cooked',fx:['bubble','steam'],pos:.6,state:'熟',liquid:'#A9763F',fire:1},
+      {vb:'调',label:'冲汤调味',note:'舀汤浇在肚丝上，撒沙葱、香菜，淋辣椒油。',v:'bowl',c:'tripe',shade:'cooked',fx:['steam','dots:#5C7A3F','dots:#C0392B'],pos:.66,state:'熟',liquid:'#C79A63'},
+    ]},
+  bonesoup:{cut:'bone',name:'牛骨汤',mn:'底汤 · 长炖',tag:'红食 · 熟',
+    blurb:'最不显眼的部分，也是所有汤的底。敲断，冷水浸，长炖到汤发白。',
+    forage:['gouqi','dacong','huajiao'],pairs:['hotpot','s:youmian'],
+    steps:[
+      {vb:'敲',label:'敲断出髓',note:'脊骨敲断，骨髓才出得来。',v:'board',c:'bone',shade:'bone',fx:['knife'],pos:.05,state:'生'},
+      {vb:'浸',label:'冷水浸两小时',note:'泡出血水，汤才清。',v:'pot',c:'bone',shade:'bone',fx:[],pos:.06,state:'生',liquid:'#CBB999'},
+      {vb:'焯',label:'焯水撇沫',note:'煮开，把浮沫彻底撇净。',v:'pot',c:'bone',shade:'bone',fx:['steam','bubble'],pos:.2,state:'生',liquid:'#DCD1BA'},
+      {vb:'炖',label:'大火炖到发白',note:'葱姜花椒，大火滚三小时，汤色转奶白。',v:'pot',c:'bone',shade:'bone',fx:['bubble','steam'],pos:.7,state:'熟',liquid:'#EFE4CB',fire:1},
+      {vb:'调',label:'枸杞调味',note:'撒枸杞、葱花，只放盐。',v:'pot',c:'bone',shade:'bone',fx:['steam','dots:#C0392B'],pos:.74,state:'熟',liquid:'#F2E7CE'},
+    ]},
+  tendon:{cut:'tendon',name:'酱焖牛蹄筋',mn:'胶原 · 软糯',tag:'红食 · 熟',
+    blurb:'全是胶原，没有一丝肌肉。炖透了软糯，差一刻就咬不动。',
+    forage:['luliao','huajiao','dacong'],pairs:['s:zhuangcha','milk'],
+    steps:[
+      {vb:'泡',label:'泡发回软',note:'干筋冷水泡一夜，或鲜筋直接洗净。',v:'bowl',c:'tendon',shade:'tendon',fx:[],pos:.03,state:'生',liquid:'#D2C3A6'},
+      {vb:'焯',label:'焯水去腥',note:'葱姜花椒，煮开断生。',v:'pot',c:'tendon',shade:'tendon',fx:['steam','bubble'],pos:.2,state:'生',liquid:'#DCD1BA'},
+      {vb:'焖',label:'卤汤慢焖',note:'卤汤小火焖两小时，焖到筷子一夹就断。',v:'pot',c:'tendon',shade:'tendon',fx:['bubble','steam','specks:#6B4A2A'],pos:.72,state:'熟',liquid:'#7A4526',fire:1},
+      {vb:'收',label:'收汁起锅',note:'大火收汁，汤汁裹在筋上发亮。',v:'plate',c:'tendon',shade:'tendon',fx:['dots:#5C7A3F'],pos:.78,state:'熟'},
+    ]},
+  steak:{cut:'loin',name:'草原煎牛排',mn:'厚切 · 外脊',tag:'红食 · 熟',
+    blurb:'过去外脊多切条做肉干，如今切厚片来煎。黄油是牛自己的，沙葱是草场给的。',
+    forage:['yan','ziran','shacong','huma'],pairs:['s:shaji','milk','ribs'],
+    steps:[
+      {vb:'回',label:'室温回温',note:'提前半小时取出，里外同温才煎得匀。',v:'board',c:'steak',shade:'raw',fx:[],pos:.04,state:'生'},
+      {vb:'撒',label:'粗盐与孜然',note:'两面撒粗盐、现磨孜然，静置五分钟。',v:'board',c:'steak',shade:'raw',fx:['salt','specks:#8B5E2A'],pos:.08,state:'生'},
+      {vb:'煎',label:'大火封边',note:'锅要冒烟，两面各一分半，侧面也立起来煎。',v:'pan',c:'steak',shade:'cooked',fx:['oil','steam'],pos:.58,state:'熟'},
+      {vb:'静',label:'静置回汁',note:'离火静置五分钟，再切。',v:'board',c:'steak',shade:'cooked',fx:[],pos:.5,state:'熟'},
+      {vb:'上',label:'切片，撒沙葱',note:'斜刀切厚片，撒沙葱段，配沙棘汁。',v:'plate',c:'slices',shade:'cooked',fx:['dots:#5C7A3F'],pos:.62,state:'熟'},
+    ]},
+  milk:{cut:'udder',name:'蒙古奶茶',mn:'苏台茄 · сүүтэй цай',tag:'白食 · 熟',
+    blurb:'砖茶熬出味，兑鲜奶，放盐。蒙古语里没有“早点”，只有“早茶”。',
+    forage:['zhuancha','yan'],pairs:['s:chaomi','curd','borts'],
+    steps:[
+      {vb:'掰',label:'掰开砖茶',note:'茶刀撬下一小块，茶砖压得紧，掰不动就用刀。',v:'board',c:'brick',shade:'brick',fx:['knife'],pos:.02,state:'生'},
+      {vb:'熬',label:'清水熬茶',note:'冷水下茶，煮开转小火，熬到汤色深褐。',v:'pot',c:'none',fx:['bubble','steam'],pos:.3,state:'熟',liquid:'#6B3A1C'},
+      {vb:'兑',label:'兑入鲜奶',note:'一勺茶一碗奶，再煮到将沸。',v:'pot',c:'none',fx:['pour','steam'],pos:.5,state:'熟',liquid:'#C08C5C'},
+      {vb:'盐',label:'放盐搅匀',note:'一小撮盐，咸了才出奶香。',v:'pot',c:'none',fx:['salt','steam'],pos:.55,state:'熟',liquid:'#C79A63'},
+      {vb:'入',label:'入碗，配炒米',note:'盛进木碗，撒炒米。茶能续，碗不能空。',v:'bowl',c:'none',fx:['steam','specks:#E8D08A'],pos:.6,state:'熟',liquid:'#C79A63'},
+    ]},
+  curd:{cut:'udder',name:'奶豆腐',mn:'胡乳达 · хурууд',tag:'白食 · 藏',
+    blurb:'鲜奶自然发酵两天，熬煮、揉搓、入模、晾晒。2014 年，奶制品制作技艺（察干伊德）列入国家级非遗。',
+    forage:[],pairs:['milk','s:chaomi','borts'],
+    steps:[
+      {vb:'酵',label:'鲜奶自然发酵',note:'置于缸中两天，凝成酸奶块。',v:'bowl',c:'curd',shade:'curd',fx:['bubble'],pos:.2,state:'生',liquid:'#FBF5E6'},
+      {vb:'熬',label:'熬煮分离乳清',note:'倒进锅里慢火熬，乳清分离，絮状物沉底。',v:'pot',c:'curdsoup',shade:'curd',fx:['steam','bubble'],pos:.45,state:'熟',liquid:'#F6EEDC'},
+      {vb:'揉',label:'揉搓成团',note:'趁热揉搓，越揉越劲道。',v:'board',c:'curd',shade:'curd',fx:['swirl'],pos:.55,state:'熟'},
+      {vb:'模',label:'入模压纹',note:'压进木模，压出花纹。',v:'mold',c:'curd',shade:'curd',fx:[],pos:.65,state:'熟'},
+      {vb:'晾',label:'上架晾晒',note:'摆上竹匾，风吹日晒，硬到能敲出声。',v:'sunrack',c:'curd',shade:'curd',fx:['wind'],pos:.9,state:'藏'},
+    ]},
+};
+
+/* 席：items 用菜 id 或 s:配角 */
+const TABLE=[
+  {id:'morning',name:'早茶',when:'天亮，出牧之前',
+   note:'蒙古语里没有“早点”，只有“早茶”。茶是底，炒米是饭，奶食与肉食压住一上午。',
+   items:['milk','curd','borts','s:chaomi','s:guozi'],
+   flav:['咸','香','奶','脆','耐饿']},
+  {id:'hotpot',name:'冬夜涮锅',when:'零下二十度，屋里',
+   note:'铜锅中间是炭，四周是汤。肉片薄到透光，七上八下就够。蘸料三样：芝麻酱、韭菜花、腐乳。',
+   items:['hotpot','s:beizi','s:tangsuan','s:zhima','s:jiucaihua','s:zhuangcha'],
+   flav:['鲜','咸','麻','酸','热']},
+  {id:'guest',name:'待客',when:'客人进门，先茶后酒',
+   note:'先上凉的（酱牛肉、卤牛头肉），再上热的（烤肋排），中间一道汤。奶食先摆，肉在后。',
+   items:['braise','face','ribs','tripe','s:shaji'],
+   flav:['香','厚','酸','鲜','咸']},
+  {id:'stove',name:'灶上',when:'冬天，一灶到底',
+   note:'炖、焖、汤都在一口灶上。土豆吸油，蹄筋挂汁，骨头熬到发白。',
+   items:['stew','tendon','tailstew','bonesoup'],
+   flav:['厚','糯','鲜','暖']},
+  {id:'road',name:'行囊',when:'出门，或者搬家',
+   note:'肉干、奶豆腐、炒米、砖茶，四样都能放，四样都不用再生火。牧人的远行，靠的是脱水与发酵。',
+   items:['borts','curd','s:chaomi','s:zhuangcha'],
+   flav:['干','咸','耐存']},
+];
+
+/* ============================================================
+   应用
+   ============================================================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const S={view:'body',cut:null,dish:null,step:0,done:0,filter:'all'};
+let autoTimer=null;
+
+const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const G=(x,y,r,s)=>`transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${r||0})${s?` scale(${s})`:''}"`;
+
+/* ---------------- 牛 ---------------- */
+function ringSVG(){
+  const cx=500,cy=296,r=262;let t='';
+  for(let i=0;i<72;i++){const a=i*5*Math.PI/180,r1=(i%6===0)?250:258,r2=262;
+    t+=`<line class="tk" x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}"/>`}
+  return `<circle cx="${cx}" cy="${cy}" r="${r}"/>${t}`;
+}
+function grassSVG(){
+  let s=`<line x1="14" y1="560" x2="986" y2="560" stroke="rgba(31,28,21,.22)" stroke-width="1.2"/>`;
+  for(let i=0;i<44;i++){
+    const x=22+i*22+rnd(i)*12, h=5+rnd(i+7)*11, lean=(rnd(i+3)-.5)*8;
+    s+=`<line x1="${x.toFixed(1)}" y1="560" x2="${(x+lean).toFixed(1)}" y2="${(560-h).toFixed(1)}"/>`;
+  }
+  return s;
+}
+function hidePop(){const p=$('#pop');if(p)p.hidden=true;}
+function cowDetails(){
+  return `
+  <path class="udder-v" d="${UDDER_D}"/>
+  <path class="teat" d="M 652 428 q -4 18 6 21 q 10 -5 6 -21 z"/>
+  <path class="teat" d="M 682 430 q -4 18 6 21 q 10 -5 6 -21 z"/>
+  <g class="hit" data-cut="udder"><path d="${UDDER_D}"/><path d="M 652 428 q -4 18 6 21 q 10 -5 6 -21 z"/><path d="M 682 430 q -4 18 6 21 q 10 -5 6 -21 z"/></g>
+  <path class="tail" d="${TAIL_D}"/>
+  <ellipse class="tuft" cx="806" cy="458" rx="7" ry="16"/>
+  <g class="hit" data-cut="tail"><path class="tail-hit" d="${TAIL_D}"/><circle cx="806" cy="458" r="22"/></g>
+  <path class="horn" d="M 218 192 C 216 172 206 158 190 150 C 182 145 177 154 185 158 C 199 166 206 178 208 196 Z"/>
+  <path class="horn" d="M 204 194 C 200 176 188 162 170 156 C 162 152 158 161 166 165 C 180 172 188 184 192 200 Z"/>
+  <path class="ear" d="M 204 208 C 222 202 246 208 262 222 C 252 236 224 240 204 232 Z"/>
+  <path class="earline" d="M 216 216 C 230 216 244 220 254 224"/>
+  <path class="muzzle" d="M 80 252 C 86 246 100 245 108 252 C 114 262 112 278 103 288 C 95 296 86 292 82 282 C 79 272 78 262 80 252 Z"/>
+  <circle class="eye-w" cx="152" cy="234" r="6.4"/>
+  <circle class="eye" cx="152" cy="234" r="3.9"/><circle class="eye-hi" cx="154" cy="232" r="1.4"/>
+  <ellipse class="nostril" cx="92" cy="266" rx="5" ry="3.4" transform="rotate(-18 92 266)"/>
+  <path class="mouth" d="M 86 286 C 96 292 110 295 124 293"/>
+  <path class="hoof" d="M 272 532 H 334 L 336 556 H 266 Z"/>
+  <path class="hoof" d="M 708 532 H 762 L 764 556 H 702 Z"/>
+  <path d="M 304 534 V 554 M 736 534 V 554" stroke="rgba(250,246,236,.28)" stroke-width="1.6"/>`;
+}
+function buildCow(){
+  const regions=CUTS.filter(c=>c.d).map(c=>`<path class="region r-${c.cls}" d="${c.d}" data-cut="${c.id}" tabindex="0" role="button" aria-label="${c.name}"/>`).join('');
+  const mks=CUTS.filter(c=>c.mk).map(c=>`<g class="mk r-${c.cls}-mk" data-cut="${c.id}" transform="translate(${c.mk[0]},${c.mk[1]})" tabindex="0" role="button" aria-label="${c.num} ${c.name}"><circle class="ring" r="13"/><circle r="13"/><text y="3.9">${c.num}</text></g>`).join('');
+  $('#gCow').innerHTML=`
+   <defs><clipPath id="clipBody"><path d="${BODY_D}"/></clipPath></defs>
+   <g class="ground">${grassSVG()}</g>
+   <ellipse class="cow-shadow" cx="520" cy="568" rx="292" ry="13"/>
+   <path class="far-leg" d="${FAR_F}"/><path class="far-leg" d="${FAR_H}"/>
+   <path class="hoof far" d="M 236 522 H 300 V 542 H 234 Z"/>
+   <path class="hoof far" d="M 664 522 H 724 V 542 H 662 Z"/>
+   <path class="cow-body" d="${BODY_D}"/>
+   <g clip-path="url(#clipBody)">
+     ${PATCHES.map(d=>`<path class="patch" d="${d}"/>`).join('')}
+     <g class="marks"><path d="M 352 196 C 364 248 370 300 366 342"/><path d="M 700 226 C 718 270 714 330 694 388"/><path d="M 212 206 C 228 238 242 282 248 334"/></g>
+     ${regions}
+   </g>
+   <path class="cow-line" d="${BODY_D}"/>
+   ${cowDetails()}
+   ${mks}`;
+}
+function paintCow(){
+  $$('#gCow .region').forEach(el=>el.classList.toggle('sel',el.dataset.cut===S.cut));
+  $$('#gCow .mk').forEach(el=>el.classList.toggle('sel',el.dataset.cut===S.cut));
+}
+
+/* ---------------- 工序：形状 / 容器 / 内容 / 特效 ---------------- */
+const CINK='#1F1C15';
+const SH={
+  raw:{a:'#C0705F',b:'#DFA795',c:'#8E4A3E',f:'#F4E6D2'},
+  cooked:{a:'#8B4A33',b:'#AE6547',c:'#632F1F',f:'#E8CFA8'},
+  dried:{a:'#6F3A28',b:'#935238',c:'#48200F',f:'#D2A97E'},
+  char:{a:'#74392A',b:'#8F4A33',c:'#371608',f:'#C99B62'},
+  pie:{a:'#D9A55F',b:'#EDC787',c:'#9E6C2C',f:'#F6E3BC'},
+  dough:{a:'#EADABB',b:'#F7EDD6',c:'#B9A47A',f:'#FFF8E7'},
+  curd:{a:'#F7EFDC',b:'#FFFCF2',c:'#D3C4A2',f:'#FFFFFF'},
+  potato:{a:'#E3C97C',b:'#F2E2A8',c:'#A88B3E',f:'#FBF1C8'},
+  bone:{a:'#EFE5CE',b:'#FBF6E6',c:'#A8956E',f:'#FFFDF4'},
+  tendon:{a:'#E8D6A8',b:'#F6EAC6',c:'#A98B4C',f:'#FFF8E0'},
+  brick:{a:'#4A3A2A',b:'#6B573E',c:'#2A1F14',f:'#9C8664'}
+};
+const SHAPE={
+  strip(sh,w,h){const rr=Math.min(h*.28,9);return `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${rr}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.5"/>
+    <rect x="${-w/2+7}" y="${-h/2+4}" width="${w-14}" height="${h*.26}" rx="${h*.13}" fill="${sh.b}" opacity=".65"/>
+    <path d="M ${-w/2+14} 4 H ${w/2-14}" stroke="${sh.c}" stroke-width="1" opacity=".26"/>`},
+  chunk(sh,s){s=s||58;return `<rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="${s*.3}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.5"/>
+    <rect x="${-s/2+5}" y="${-s/2+5}" width="${s-16}" height="${s*.28}" rx="${s*.14}" fill="${sh.b}" opacity=".85"/>
+    <path d="M ${-s/2+8} ${s*.16} H ${s/2-10}" stroke="${sh.c}" stroke-width="1" opacity=".28"/>`},
+  slice(sh,w,h){w=w||112;h=h||44;return `<ellipse rx="${w/2}" ry="${h/2}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.4"/>
+    <ellipse rx="${w/2-4}" ry="${h/2-4}" fill="none" stroke="${sh.f}" stroke-width="2" opacity=".55"/>
+    <path d="M ${-w*.3} ${-h*.06} C ${-w*.1} ${-h*.26} ${w*.12} ${-h*.22} ${w*.28} ${-h*.02}" fill="none" stroke="${sh.f}" stroke-width="3.5" opacity=".7" stroke-linecap="round"/>`},
+  pie(sh,r){r=r||42;return `<circle r="${r}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/>
+    <circle r="${r*.66}" fill="none" stroke="${sh.b}" stroke-width="2.4" opacity=".8"/>
+    <circle cx="${-r*.22}" cy="${-r*.14}" r="3.2" fill="${sh.c}" opacity=".5"/>
+    <circle cx="${r*.26}" cy="${r*.2}" r="2.6" fill="${sh.c}" opacity=".45"/>
+    <circle cx="${r*.08}" cy="${-r*.36}" r="2" fill="${sh.c}" opacity=".4"/>`},
+  ball(sh,r){return `<circle r="${r}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/><ellipse cx="${-r*.3}" cy="${-r*.36}" rx="${r*.34}" ry="${r*.2}" fill="${sh.b}" opacity=".8"/>`},
+  rib(sh,w){w=w||180;const b=SH.bone;return `<path d="M ${-w/2} 24 C ${-w/4} 4 ${w/4} 4 ${w/2} 24" fill="none" stroke="${b.c}" stroke-width="16" stroke-linecap="round"/>
+    <path d="M ${-w/2} 24 C ${-w/4} 4 ${w/4} 4 ${w/2} 24" fill="none" stroke="${b.a}" stroke-width="11" stroke-linecap="round"/>
+    <path d="M ${-w/2+8} -26 C ${-w/5} -50 ${w/5} -50 ${w/2-8} -26 C ${w/2+2} -6 ${w/2-4} -2 ${w/2-14} -4 C ${w/4} 6 ${-w/4} 6 ${-w/2+14} -4 C ${-w/2+4} -2 ${-w/2-2} -6 ${-w/2+8} -26 Z" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.5"/>
+    <path d="M ${-w/4} -34 C ${-w/8} -42 ${w/8} -42 ${w/4} -34" fill="none" stroke="${sh.f}" stroke-width="4" opacity=".5" stroke-linecap="round"/>`},
+  bone(sh,w){w=w||200;const kn=18;const cap=(cx,cy)=>`<circle cx="${cx}" cy="${cy-15}" r="${kn}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/><circle cx="${cx}" cy="${cy+15}" r="${kn}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/>`;
+    return `<rect x="${-w/2}" y="-12" width="${w}" height="24" rx="12" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/>${cap(-w/2+4,0)}${cap(w/2-4,0)}
+    <path d="M ${-w/2+22} -4 H ${w/2-22}" stroke="${sh.f}" stroke-width="4" opacity=".6" stroke-linecap="round"/>`},
+  seg(sh,w,h){w=w||74;h=h||54;return `<path d="M ${-w/2} ${-h/2} V ${h/2} C ${-w/2} ${h/2+w*.24} ${w/2} ${h/2+w*.24} ${w/2} ${h/2} V ${-h/2} Z" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.5"/>
+    <ellipse cy="${-h/2}" rx="${w/2}" ry="${w*.24}" fill="${sh.b}" stroke="${sh.c}" stroke-width="1.5"/>
+    <ellipse cy="${-h/2}" rx="${w*.17}" ry="${w*.08}" fill="${SH.bone.a}"/>`},
+  tripe(sh){const rows=[[-96,-22],[-24,-26],[44,-24],[-60,6],[8,4],[80,6]];let hc='';
+    rows.forEach(r=>{for(let c=0;c<5;c++){const x=r[0]+c*30,y=r[1]+Math.abs(c-2)*4;hc+=`<path d="M ${x} ${y} q 8 -11 16 0" fill="none" stroke="${sh.c}" stroke-width="1.4" opacity=".45"/>`}});
+    return `<path d="M -152 6 C -138 -40 -66 -54 0 -50 C 70 -46 132 -30 154 2 C 162 26 122 46 60 48 C -12 50 -112 46 -148 28 C -160 20 -160 12 -152 6 Z" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/>${hc}`},
+  curd(sh,s){s=s||54;return `<rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="8" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.5"/>
+    <rect x="${-s/2+6}" y="${-s/2+6}" width="${s-14}" height="${s*.26}" rx="5" fill="${sh.b}" opacity=".9"/>
+    <path d="M ${-s/4} 2 h ${s/2} M 0 ${-s/5} v ${s*.42}" stroke="${sh.c}" stroke-width="1.1" opacity=".32"/>`},
+  brick(sh,w,h){w=w||190;h=h||96;return `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="4" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/>
+    <rect x="${-w/2+8}" y="${-h/2+8}" width="${w-16}" height="${h-16}" rx="2" fill="none" stroke="${sh.f}" stroke-width="2" opacity=".35"/>
+    <text x="0" y="${h*.16}" text-anchor="middle" font-family="var(--f-d)" font-size="${h*.46}" fill="${sh.f}" opacity=".8">茶</text>`}
+};
+
+const ANCHOR={board:{x:500,y:392},pot:{x:500,y:418},pan:{x:500,y:423},grill:{x:500,y:418},plate:{x:500,y:428},bowl:{x:500,y:397},hotpot:{x:500,y:408},rack:{x:500,y:238},mold:{x:500,y:414},sunrack:{x:500,y:436}};
+
+const VESSEL={
+  board(){return `
+    <ellipse cx="500" cy="514" rx="286" ry="15" fill="rgba(31,28,21,.07)"/>
+    <rect x="246" y="392" width="508" height="86" rx="5" fill="#DCC6A0"/>
+    <rect x="246" y="464" width="508" height="14" rx="5" fill="#C6AC80"/>
+    <rect x="246" y="392" width="508" height="86" rx="5" fill="none" stroke="${CINK}" stroke-width="2.4"/>
+    <path d="M 276 410 H 722 M 286 430 H 700 M 268 448 H 640" stroke="rgba(31,28,21,.13)" stroke-width="1.4" fill="none"/>`},
+  pot(st){const l=st.liquid||'#6B5B44';return `
+    <ellipse cx="500" cy="534" rx="168" ry="13" fill="rgba(31,28,21,.1)"/>
+    <path d="M 344 392 C 344 474 380 522 500 522 C 620 522 656 474 656 392 Z" fill="#3E3830" stroke="${CINK}" stroke-width="2.4"/>
+    <path d="M 358 402 C 360 462 390 504 466 514" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 330 406 C 306 406 300 430 312 444" fill="none" stroke="${CINK}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 670 406 C 694 406 700 430 688 444" fill="none" stroke="${CINK}" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="500" cy="392" rx="156" ry="27" fill="#4A443A" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="394" rx="138" ry="20" fill="${l}" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/>`},
+  pan(st){return `
+    <ellipse cx="500" cy="500" rx="214" ry="13" fill="rgba(31,28,21,.08)"/>
+    <path d="M 292 420 C 296 462 350 486 500 486 C 650 486 704 462 708 420 Z" fill="#3E3830" stroke="${CINK}" stroke-width="2.4"/>
+    <path d="M 706 414 L 872 396" stroke="${CINK}" stroke-width="16" stroke-linecap="round"/>
+    <path d="M 712 410 L 866 393" stroke="#6B5A44" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="500" cy="420" rx="208" ry="34" fill="#4A443A" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="423" rx="188" ry="27" fill="#6E6350"/>`},
+  grill(){let bars='';for(let x=274;x<=726;x+=46)bars+=`<line x1="${x}" y1="418" x2="${x}" y2="452" stroke="${CINK}" stroke-width="4"/>`;
+    const cols=['#B4491F','#D0712C','#8E3A22','#C25B22','#7A6A5A'];let em='';
+    for(let i=0;i<14;i++){const x=304+i*30,y=460+(i%3)*5;em+=`<ellipse cx="${x}" cy="${y}" rx="${(10-rnd(i)*3).toFixed(1)}" ry="5.2" fill="${cols[i%4]}" class="pulse" style="animation-delay:${(i%5)*.3}s"/>`}
+    return `<ellipse cx="500" cy="546" rx="246" ry="13" fill="rgba(31,28,21,.08)"/>
+    <rect x="300" y="468" width="38" height="72" rx="4" fill="#3E3830" stroke="${CINK}" stroke-width="2.2"/>
+    <rect x="662" y="468" width="38" height="72" rx="4" fill="#3E3830" stroke="${CINK}" stroke-width="2.2"/>
+    <rect x="268" y="464" width="464" height="14" rx="4" fill="#2E2820"/>
+    ${em}
+    <line x1="256" y1="418" x2="744" y2="418" stroke="${CINK}" stroke-width="5" stroke-linecap="round"/>
+    <line x1="256" y1="452" x2="744" y2="452" stroke="${CINK}" stroke-width="5" stroke-linecap="round"/>
+    ${bars}`},
+  plate(){return `
+    <ellipse cx="500" cy="488" rx="256" ry="17" fill="rgba(31,28,21,.07)"/>
+    <ellipse cx="500" cy="446" rx="252" ry="62" fill="#F1E7D2" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="446" rx="234" ry="55" fill="none" stroke="rgba(31,28,21,.12)" stroke-width="1.4"/>
+    <ellipse cx="500" cy="440" rx="196" ry="44" fill="#FBF5E6" stroke="rgba(31,28,21,.22)" stroke-width="1.4"/>`},
+  bowl(st){const l=st.liquid||'#C79A63';return `
+    <ellipse cx="500" cy="494" rx="118" ry="11" fill="rgba(31,28,21,.08)"/>
+    <path d="M 388 394 C 392 456 432 490 500 490 C 568 490 608 456 612 394 Z" fill="#F1E7D2" stroke="${CINK}" stroke-width="2.4"/>
+    <path d="M 404 404 C 410 446 440 472 486 480" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+    <ellipse cx="500" cy="394" rx="112" ry="23" fill="#E6DAC0" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="396" rx="99" ry="17" fill="${l}" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/>`},
+  hotpot(st){const l=st.liquid||'#D8BE91';return `
+    <ellipse cx="500" cy="528" rx="170" ry="13" fill="rgba(31,28,21,.1)"/>
+    <path d="M 322 392 C 322 466 378 508 500 508 C 622 508 678 466 678 392 Z" fill="#B98B4A" stroke="${CINK}" stroke-width="2.4"/>
+    <path d="M 342 408 C 346 458 384 490 448 500" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+    <path d="M 320 400 C 292 400 286 428 300 444" fill="none" stroke="${CINK}" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 680 400 C 708 400 714 428 700 444" fill="none" stroke="${CINK}" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="500" cy="392" rx="178" ry="30" fill="#C99A56" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="394" rx="160" ry="24" fill="${l}" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>
+    <path d="M 476 392 L 486 244 L 514 244 L 524 392 Z" fill="#D9AE6A" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="244" rx="16" ry="5" fill="#6B4A2A" stroke="${CINK}" stroke-width="2"/>`},
+  rack(){return `
+    <ellipse cx="500" cy="548" rx="230" ry="11" fill="rgba(31,28,21,.07)"/>
+    <line x1="296" y1="540" x2="296" y2="196" stroke="${CINK}" stroke-width="7" stroke-linecap="round"/>
+    <line x1="704" y1="540" x2="704" y2="196" stroke="${CINK}" stroke-width="7" stroke-linecap="round"/>
+    <line x1="272" y1="200" x2="728" y2="200" stroke="${CINK}" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 296 540 H 268 M 704 540 H 732" stroke="${CINK}" stroke-width="6" stroke-linecap="round"/>`},
+  mold(){return `
+    <ellipse cx="500" cy="506" rx="196" ry="13" fill="rgba(31,28,21,.08)"/>
+    <rect x="346" y="396" width="308" height="86" rx="6" fill="#DCC6A0" stroke="${CINK}" stroke-width="2.4"/>
+    <rect x="346" y="468" width="308" height="14" rx="6" fill="#C6AC80"/>
+    <ellipse cx="420" cy="412" rx="40" ry="12" fill="#C3A87B" stroke="${CINK}" stroke-width="1.5"/>
+    <ellipse cx="500" cy="412" rx="40" ry="12" fill="#C3A87B" stroke="${CINK}" stroke-width="1.5"/>
+    <ellipse cx="580" cy="412" rx="40" ry="12" fill="#C3A87B" stroke="${CINK}" stroke-width="1.5"/>`},
+  sunrack(){return `
+    <ellipse cx="500" cy="508" rx="238" ry="14" fill="rgba(31,28,21,.07)"/>
+    <ellipse cx="500" cy="442" rx="236" ry="66" fill="#E2CFA6" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="434" rx="202" ry="52" fill="#EBDCB8" stroke="rgba(31,28,21,.2)" stroke-width="1.4"/>
+    <path d="M 330 434 C 382 470 618 470 670 434 M 370 458 C 420 484 580 484 630 458" fill="none" stroke="rgba(31,28,21,.13)" stroke-width="1.2"/>`}
+};
+
+const CONTENT={
+  none(){return ''},
+  piece(a,sh,o){const dy=(o.v==='bowl'||o.v==='pot')?26:64;return `<g ${G(a.x,a.y-dy,0)}>
+    <path d="M -152 8 C -164 -28 -134 -62 -72 -68 C 4 -76 96 -68 142 -46 C 170 -32 178 -2 162 20 C 132 46 40 54 -42 50 C -102 47 -148 34 -152 8 Z" fill="${sh.a}" stroke="${sh.c}" stroke-width="2.2"/>
+    <path d="M -148 -44 C -70 -72 60 -70 136 -42 C 146 -36 150 -26 146 -18 C 70 -44 -60 -46 -142 -22 C -150 -28 -152 -38 -148 -44 Z" fill="${sh.f}" opacity=".9"/>
+    <path d="M -100 -8 C -30 -20 40 -16 112 0" fill="none" stroke="${sh.f}" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+    <path d="M -70 22 C -10 14 60 16 120 26" fill="none" stroke="${sh.c}" stroke-width="1.2" opacity=".3"/></g>`},
+  strips(a,sh,o){
+    if(o.v==='rack'){const len=268;return [-156,-78,0,78,156].map((x,i)=>`<g ${G(a.x+x,a.y,0)}><path d="M 0 -26 q 0 16 8 20" fill="none" stroke="${CINK}" stroke-width="2"/>
+      <g ${G(0,len/2,90)}>${SHAPE.strip(sh,len,42)}</g></g>`).join('')}
+    const rot=[-16,-9,-3,4,10,17];
+    return rot.map((r,i)=>`<g ${G(a.x+(i-2.5)*56,a.y-30-(i%3)*5,r)}>${SHAPE.strip(sh,236,40)}</g>`).join('')},
+  chunks(a,sh,o){
+    const base=[[-128,-14],[-42,-26],[44,-12],[126,-24],[-86,30],[2,36],[88,26],[158,6]];
+    let s=base.map((p,i)=>`<g ${G(a.x+p[0],a.y-30+p[1]*.6,[-8,6,-4,10,4,-6,8,-10][i])}>${SHAPE.chunk(sh,60)}</g>`).join('');
+    if(o.mix&&o.mix.indexOf('potato')>=0){s+=[[-162,40],[-6,-54],[120,48],[44,-66]].map((p,i)=>`<g ${G(a.x+p[0],a.y-26+p[1]*.6,[12,-8,6,-14][i])}>${SHAPE.chunk(SH.potato,54)}</g>`).join('')}
+    return s},
+  slices(a,sh,o){const xs=[-150,-75,0,75,150],rs=[-22,-11,0,11,22];
+    return xs.map((x,i)=>`<g ${G(a.x+x,a.y-24-(i%2)*4,rs[i])}>${SHAPE.slice(sh,128,46)}</g>`).join('')},
+  mince(a,sh,o){let d='';
+    for(let i=0;i<16;i++){d+=`<circle cx="${(a.x-104+rnd(i+3)*208).toFixed(1)}" cy="${(a.y-56+rnd(i+31)*38).toFixed(1)}" r="${(2+rnd(i)*2).toFixed(1)}" fill="${i%4===0?'#5C7A3F':sh.c}" opacity=".6"/>`}
+    return `<g ${G(a.x,a.y-32,0)}><path d="M -130 10 C -122 -34 -60 -58 0 -58 C 64 -58 120 -30 128 10 C 90 32 -90 32 -130 10 Z" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.8"/>
+      <path d="M -94 -20 C -50 -44 40 -44 90 -18" fill="none" stroke="${sh.f}" stroke-width="6" opacity=".4" stroke-linecap="round"/></g>${d}`},
+  ribs(a,sh,o){return [[-152,-24,-7],[0,-32,2],[150,-22,8]].map(p=>`<g ${G(a.x+p[0],a.y+p[1],p[2])}>${SHAPE.rib(sh,180)}</g>`).join('')},
+  pies(a,sh,o){return [[-140,-44,42],[2,-48,44],[140,-42,40]].map(p=>`<g ${G(a.x+p[0],a.y+p[1],0)}>${SHAPE.pie(sh,p[2])}</g>`).join('')},
+  dough(a,sh,o){return `<g ${G(a.x,a.y-60,0)}>${SHAPE.ball(sh,60)}</g>`+[[-158,36],[-78,40],[62,42],[152,36]].map(p=>`<g ${G(a.x+p[0],a.y-p[1]+8,0)}>${SHAPE.ball(sh,32)}</g>`).join('')},
+  curd(a,sh,o){
+    if(o.v==='mold')return [-80,0,80].map(x=>`<g ${G(a.x+x,a.y-18,0)}>${SHAPE.curd(sh,48)}</g>`).join('');
+    if(o.v==='sunrack')return [[-150,-6],[-76,4],[0,-10],[76,2],[150,-8],[-38,24],[38,22]].map(p=>`<g ${G(a.x+p[0],a.y+p[1],0)}>${SHAPE.curd(sh,52)}</g>`).join('');
+    if(o.v==='bowl')return [[-68,-6],[4,-14],[74,-2]].map(p=>`<g ${G(a.x+p[0],a.y+p[1]-6,0)}>${SHAPE.curd(sh,40)}</g>`).join('');
+    return [[-120,-40],[-20,-48],[86,-38],[-60,14],[46,16]].map(p=>`<g ${G(a.x+p[0],a.y+p[1],0)}>${SHAPE.curd(sh,52)}</g>`).join('')},
+  curdsoup(a,sh,o){let s='';
+    for(let i=0;i<10;i++){s+=`<ellipse cx="${(a.x-116+i*26+rnd(i)*10).toFixed(1)}" cy="${(a.y-18-rnd(i+9)*9).toFixed(1)}" rx="${(15+rnd(i+2)*11).toFixed(1)}" ry="${(9+rnd(i+5)*6).toFixed(1)}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1"/>`}
+    return s},
+  bone(a,sh,o){return [[-136,-46,-10],[92,-62,7],[4,-8,3]].map(p=>`<g ${G(a.x+p[0],a.y+p[1],p[2],.86)}>${SHAPE.bone(sh,200)}</g>`).join('')},
+  tripe(a,sh,o){return `<g ${G(a.x,a.y-52,0)}>${SHAPE.tripe(sh)}</g>`},
+  tendon(a,sh,o){return [[-10,-22],[-2,-44],[8,-18]].map((p,i)=>`<g ${G(a.x+p[0]*(i-1),a.y+p[1],[0,0,0][i])}>${SHAPE.strip(sh,214,34)}</g>`).join('')},
+  segments(a,sh,o){return [[-128,-24,-8],[-42,-34,4],[46,-28,-3],[132,-32,8]].map(p=>`<g ${G(a.x+p[0],a.y+p[1],p[2])}>${SHAPE.seg(sh,74,54)}</g>`).join('')},
+  steak(a,sh,o){return `<g ${G(a.x,a.y-50,-4)}>
+    <path d="M -150 6 C -156 -24 -120 -46 -60 -48 C 6 -52 90 -46 140 -30 C 166 -20 170 6 152 22 C 120 44 20 48 -60 44 C -116 40 -146 28 -150 6 Z" fill="${sh.a}" stroke="${sh.c}" stroke-width="2.2"/>
+    <path d="M -146 -26 C -80 -50 60 -48 140 -26 C 148 -20 150 -12 146 -6 C 70 -28 -70 -28 -140 -8 Z" fill="${sh.f}" opacity=".85"/>
+    <path d="M -40 -10 C -10 -22 30 -18 60 -6" fill="none" stroke="${sh.f}" stroke-width="4" opacity=".5" stroke-linecap="round"/></g>`},
+  brick(a,sh,o){return `<g ${G(a.x-52,a.y-74,-3)}>${SHAPE.brick(sh,196,98)}</g><g ${G(a.x+126,a.y-32,14)}>${SHAPE.brick(sh,66,46)}</g>`}
+};
+
+const FX={
+  flame(a,o){const by=o.v==='grill'?478:({pot:522,pan:492,hotpot:508,bowl:490,plate:470,board:490,mold:494,sunrack:470,rack:520}[o.v]||500);
+    const sc=o.v==='grill'?.8:1;
+    return [-96,-32,32,96].map((x,i)=>`<g ${G(a.x+x,by,0,sc)}><path class="fl" style="animation-delay:${i*.13}s" d="M 0 0 C -16 -20 -10 -38 2 -54 C 6 -40 20 -32 18 -16 C 17 -6 10 0 0 0 Z" fill="#D9743A"/>
+      <path class="fl" style="animation-delay:${i*.13+.08}s" d="M 0 -2 C -8 -14 -4 -24 2 -32 C 4 -24 10 -20 9 -10 C 9 -5 5 -2 0 -2 Z" fill="#F0AE62"/></g>`).join('')},
+  steam(a,o){const y0=a.y-46;return [-74,0,74].map((x,i)=>`<path class="steam" style="animation-delay:${i*.9}s" d="M ${a.x+x} ${y0} q -16 -26 0 -52 q 16 -26 0 -52"/>`).join('')},
+  knife(a,o){
+    return `<g><g class="fx-knife" transform="translate(${a.x-46},${a.y-158}) rotate(22)">
+      <path d="M 0 -16 L 128 -16 L 172 -4 L 172 16 L 0 16 Z" fill="#DDD7C5" stroke="${CINK}" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M 8 -10 L 146 -10" stroke="rgba(255,255,255,.7)" stroke-width="3"/>
+      <rect x="-62" y="-14" width="64" height="28" rx="8" fill="#5A4630" stroke="${CINK}" stroke-width="2.2"/>
+      </g>
+      <path d="M ${a.x+62} ${a.y-118} L ${a.x+126} ${a.y-96}" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    </g>`},
+  salt(a,o){let s='';for(let i=0;i<14;i++){const x=a.x-132+((i*53)%264);
+    s+=`<rect class="drop" style="animation-delay:${((i%6)*.17).toFixed(2)}s" x="${x}" y="${a.y-160-((i*37)%40)}" width="5" height="5" rx="1.2" fill="#FFFDF4" stroke="rgba(31,28,21,.35)" stroke-width=".8"/>`}return s},
+  bubble(a,o){let s='';for(let i=0;i<8;i++){const x=a.x-104+rnd(i)*208,y=a.y-16-rnd(i+4)*8;
+    s+=`<circle class="bub" style="animation-delay:${(i*.27).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(4+rnd(i+9)*6).toFixed(1)}" fill="rgba(255,255,255,.32)" stroke="rgba(255,255,255,.55)" stroke-width="1"/>`}return s},
+  wind(){let s='';for(let i=0;i<3;i++){s+=`<path class="wind" style="animation-delay:${i*.6}s" d="M 236 ${232+i*62} q 60 -20 120 0 t 120 0 t 120 0 t 120 0"/>`}return s},
+  oil(a,o){return [[-124,-6],[12,2],[-62,8],[92,-4],[150,6]].map(p=>`<path d="M ${a.x+p[0]} ${a.y+p[1]} q 12 -8 24 0" fill="none" stroke="#E8D197" stroke-width="2.4" opacity=".85" stroke-linecap="round"/>`).join('')},
+  chop(a,o){return `<g><line x1="${a.x+156}" y1="${a.y-196}" x2="${a.x-4}" y2="${a.y-62}" stroke="#4A3A25" stroke-width="5" stroke-linecap="round"/>
+    <line x1="${a.x+192}" y1="${a.y-188}" x2="${a.x+10}" y2="${a.y-54}" stroke="#4A3A25" stroke-width="5" stroke-linecap="round"/>
+    <g ${G(a.x-4,a.y-56,-8)}>${SHAPE.slice(SH.raw,120,40)}</g></g>`},
+  swirl(a,o){return `<g ${G(a.x,a.y-62,0)}><path class="swirl" d="M 0 -88 A 88 88 0 1 1 -74 48" fill="none" stroke="rgba(31,28,21,.32)" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/>
+    <path d="M -74 48 l -3 -22 M -74 48 l 22 -3" fill="none" stroke="rgba(31,28,21,.4)" stroke-width="3" stroke-linecap="round"/></g>`},
+  frost(a,o){return [[-116,-62],[112,-74],[-44,-112]].map(p=>`<g ${G(a.x+p[0],a.y+p[1],0)} opacity=".6" stroke="#93AAB0" stroke-width="2" stroke-linecap="round" fill="none"><line x1="-9" y1="0" x2="9" y2="0"/><line x1="0" y1="-9" x2="0" y2="9"/><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/></g>`).join('')},
+  pour(a,o){return `<g class="stream">
+    <path d="M 646 132 C 636 216 566 272 524 336" fill="none" stroke="#C6B497" stroke-width="23" stroke-linecap="round" opacity=".9"/>
+    <path d="M 646 132 C 636 216 566 272 524 336" fill="none" stroke="#FFF8E6" stroke-width="17" stroke-linecap="round"/>
+    <g ${G(678,126,-52)}>
+      <path d="M -40 -38 C -34 -76 34 -76 40 -38" fill="none" stroke="${CINK}" stroke-width="4.5"/>
+      <path d="M -40 -38 L 40 -38 L 32 40 L -32 40 Z" fill="#D8C4A0" stroke="${CINK}" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M -40 -38 L 40 -38 L 38 -14 L -38 -14 Z" fill="#FFF9EA"/>
+      <path d="M -36 10 L 34 10" stroke="${CINK}" stroke-width="2" opacity=".45"/>
+    </g></g>
+    <ellipse cx="500" cy="396" rx="62" ry="15" fill="rgba(255,250,235,.45)"/>`},
+  dust(a,o){let s='';for(let i=0;i<18;i++){s+=`<circle class="drop" style="animation-delay:${((i%6)*.18).toFixed(2)}s" cx="${(a.x-108+rnd(i)*216).toFixed(1)}" cy="${(a.y-152-rnd(i+3)*34).toFixed(1)}" r="${(2+rnd(i+7)*3).toFixed(1)}" fill="rgba(255,252,240,.95)" stroke="rgba(31,28,21,.22)" stroke-width=".6"/>`}return s},
+  specks(a,o,arg){const col=arg||'#8B5E2A';let s='';for(let i=0;i<24;i++){s+=`<circle cx="${(a.x-132+rnd(i+1)*264).toFixed(1)}" cy="${(a.y-104+rnd(i+11)*84).toFixed(1)}" r="${(1.6+rnd(i+5)*1.7).toFixed(1)}" fill="${col}" opacity=".82"/>`}return s},
+  dots(a,o,arg){const col=arg||'#5C7A3F';let s='';for(let i=0;i<11;i++){const x=(a.x-108+rnd(i+2)*216).toFixed(1),y=(a.y-96+rnd(i+12)*76).toFixed(1);
+    s+=`<ellipse cx="${x}" cy="${y}" rx="5.4" ry="2.6" fill="${col}" opacity=".9" transform="rotate(${(rnd(i)*180).toFixed(0)} ${x} ${y})"/>`}return s}
+};
+
+function workSVG(){
+  const d=DISH[S.dish], st=d.steps[S.step], a=Object.assign({},ANCHOR[st.v]||{x:500,y:400});
+  const list=st.fx||[];
+  const back=list.filter(f=>f.split(':')[0]==='flame').map(f=>FX.flame(a,st)).join('');
+  const front=list.filter(f=>f.split(':')[0]!=='flame').map(f=>{const p=f.split(':');const k=p[0],arg=p.slice(1).join(':');return (FX[k]||(()=>''))(a,st,arg)}).join('');
+  const sh=SH[st.shade]||SH.raw;
+  const vessel=(VESSEL[st.v]||VESSEL.board)(st);
+  const content=(st.c&&st.c!=='none')?(CONTENT[st.c]||(()=>''))(a,sh,st):'';
+  return `<g class="anim2">${back}</g>
+    <g class="anim" style="animation-delay:.02s">${vessel}</g>
+    <g class="anim" style="animation-delay:.09s">${content}</g>
+    <g class="anim2" style="animation-delay:.14s">${front}</g>`;
+}
+
+/* ---------------- 图标 ---------------- */
+function glyph(kind,cls){
+  const p={
+    allium:'<path d="M 20 35 V 21"/><path d="M 20 23 C 14 19 11 13 12 6 C 16 10 19 15 20 21"/><path d="M 20 23 C 26 18 29 12 28 5 C 24 9 21 15 20 21"/><ellipse cx="20" cy="34" rx="6" ry="4.5"/>',
+    grain:'<path d="M 20 36 V 14"/><ellipse cx="20" cy="10" rx="3.4" ry="5.6"/><ellipse cx="14" cy="18" rx="3" ry="4.6" transform="rotate(-32 14 18)"/><ellipse cx="26" cy="18" rx="3" ry="4.6" transform="rotate(32 26 18)"/><ellipse cx="14" cy="26" rx="3" ry="4.6" transform="rotate(-32 14 26)"/><ellipse cx="26" cy="26" rx="3" ry="4.6" transform="rotate(32 26 26)"/>',
+    berry:'<path d="M 20 36 V 18"/><path d="M 20 22 C 14 20 12 16 12 12"/><circle cx="12" cy="9" r="5"/><circle cx="24" cy="12" r="5"/><circle cx="18" cy="25" r="5"/>',
+    seed:'<ellipse cx="14" cy="14" rx="5" ry="3" transform="rotate(-30 14 14)"/><ellipse cx="27" cy="12" rx="5" ry="3" transform="rotate(24 27 12)"/><ellipse cx="20" cy="24" rx="5" ry="3" transform="rotate(-12 20 24)"/><ellipse cx="14" cy="32" rx="5" ry="3" transform="rotate(30 14 32)"/><ellipse cx="28" cy="30" rx="5" ry="3" transform="rotate(-20 28 30)"/>',
+    tuber:'<path d="M 8 22 C 8 14 15 11 22 12 C 31 13 35 18 33 25 C 31 32 22 34 15 32 C 10 30 8 27 8 22 Z"/><circle cx="15" cy="20" r="1.4" fill="currentColor"/><circle cx="24" cy="25" r="1.4" fill="currentColor"/><circle cx="27" cy="18" r="1.2" fill="currentColor"/>',
+    flower:'<path d="M 20 36 V 16"/><circle cx="20" cy="11" r="3.4"/><circle cx="14" cy="15" r="2.6"/><circle cx="26" cy="15" r="2.6"/><circle cx="20" cy="20" r="2.6"/><path d="M 20 30 C 14 28 10 24 9 19 C 14 21 18 25 20 29"/>',
+    pod:'<path d="M 12 30 C 10 20 16 10 26 8 C 29 18 24 28 14 32 Z"/><path d="M 15 28 C 17 20 20 14 24 11"/>',
+    leek:'<path d="M 20 36 V 18"/><path d="M 20 20 C 13 16 10 10 12 4"/><path d="M 20 20 C 22 12 25 7 30 5"/><path d="M 20 20 V 5"/><path d="M 20 20 C 27 16 30 12 31 7"/>',
+    tuft:'<path d="M 20 36 C 14 28 10 18 8 8"/><path d="M 20 36 C 16 26 15 16 15 6"/><path d="M 20 36 V 4"/><path d="M 20 36 C 24 26 25 16 25 6"/><path d="M 20 36 C 26 28 30 18 32 8"/>',
+    panicle:'<path d="M 20 36 V 12"/><path d="M 20 14 C 15 16 12 20 12 25"/><path d="M 20 14 C 25 16 28 20 28 25"/><path d="M 20 22 C 16 24 14 28 14 32"/><path d="M 20 22 C 24 24 26 28 26 32"/><circle cx="12" cy="26" r="2.2"/><circle cx="28" cy="26" r="2.2"/><circle cx="14" cy="32" r="2.2"/><circle cx="26" cy="32" r="2.2"/><circle cx="20" cy="11" r="2.6"/>',
+    buckwheat:'<path d="M 20 36 V 16"/><path d="M 20 19 C 15 21 13 25 13 29"/><path d="M 20 19 C 25 21 27 25 27 29"/><path d="M 11 30 L 17 24 L 17 33 Z"/><path d="M 31 30 L 25 24 L 25 33 Z"/><path d="M 20 21 L 14 15 L 26 15 Z"/>',
+    tea:'<path d="M 20 36 V 14"/><path d="M 20 20 C 12 16 9 10 10 4 C 17 8 20 14 20 20"/><path d="M 20 24 C 28 20 31 14 30 8 C 23 12 20 18 20 24"/>',
+    fungus:'<path d="M 20 34 V 24"/><path d="M 8 24 C 8 14 14 8 20 8 C 26 8 32 14 32 24 Z"/><path d="M 12 20 H 28"/>',
+    mineral:'<path d="M 20 7 L 30 18 L 20 35 L 10 18 Z"/><path d="M 10 18 H 30"/><path d="M 20 7 V 35"/>'
+  };
+  return `<svg class="${cls||''}" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p[kind]||p.seed}</svg>`;
+}
+const pairsNames=d=>d.pairs.map(p=>p.startsWith('s:')?SIDE[p.slice(2)]:DISH[p].name);
+const forageName=id=>FORAGE[id]?FORAGE[id].n:id;
+
+/* ---------------- 面板 ---------------- */
+function introHTML(){
+  return `<div class="p-head"><span class="p-num">图版说明</span><span class="p-tag">NOTE</span></div>
+    <p class="lead">一头牛，站在锡林郭勒的草场上。</p>
+    <p class="p-desc">它吃下的沙葱、莜麦、胡麻、砖茶，最后都进了人的盘子。蒙古族把食物分作白食（察干伊德）与红食（乌兰伊德），炒米、面食一类又常单列，称“棕食”。一头牛，恰好横跨这三类。</p>
+    <div class="stats"><div><b>13</b><span>部位</span></div><div><b>14</b><span>道菜</span></div><div><b>19</b><span>种草料</span></div><div><b>5</b><span>桌席面</span></div></div>
+    <div class="sec-k">索引 <i>INDEX</i></div>
+    <div class="idx">${CUTS.map(c=>`<button class="${c.cls}" data-cut="${c.id}"><i>${c.num}</i>${c.name}</button>`).join('')}</div>
+    <div class="sec-k">怎么用 <i>HOW</i></div>
+    <ol class="howto">
+      <li><b>1</b><span>点牛身上的数字，或点上面的索引，取一个部位。</span></li>
+      <li><b>2</b><span>右侧每一步都有一个动词按钮（切、腌、晾、烤……）。点它一下，或者点底部深色的「下一步」，也可以直接按 <kbd>空格</kbd>。</span></li>
+      <li><b>3</b><span>走完最后一步就成菜。中途点「← 回到牛身」或按 <kbd>Esc</kbd> 可以换部位。</span></li>
+    </ol>`;
+}
+function cutHTML(){
+  const c=CUT[S.cut], d=DISH[S.dish], n=d.steps.length, st=d.steps[S.step], done=S.done>=n;
+  const rows=d.steps.map((s,i)=>{
+    const cls=i<S.done?'done':(i===S.done?'cur':'todo');
+    const ar=i<S.done?'✓':(i===S.done?'→':'');
+    return `<li><button class="op ${cls}${c.cls==='milk'?' r-milk-cur':''}" data-op="${i}" ${cls==='todo'?'disabled':''}>
+      <span class="op-n">${String(i+1).padStart(2,'0')}</span>
+      <span class="op-v">${s.vb}</span>
+      <span class="op-b"><b>${s.label}</b><em>${s.note}</em></span>
+      <span class="op-a">${ar}</span></button></li>`;
+  }).join('');
+  const stateWord=st.state||'生';
+  const pos=stateWord==='藏'?.93:stateWord==='熟'?.5:.08;
+  const stopOn=w=>stateWord===w?' on':'';
+  const nx=d.steps[S.done];
+  const nextBar=done?'':`<div class="nextbar">
+      <button class="nextbtn${c.cls==='milk'?' r-milk':''}" data-op="${S.done}">
+        <span class="next-v">${nx.vb}</span>
+        <span class="next-txt"><em>下一步 · 第 ${S.done+1} 步 / 共 ${n} 步</em><b>${nx.label}</b></span>
+        <span class="next-a">→</span>
+      </button>
+      <div class="next-s">按 <kbd>空格</kbd> 也可以 · 点这一块就行</div>
+    </div>`;
+  let html=`<div class="p-back"><button data-act="again">← 回到牛身</button></div>
+    <div class="p-head"><span class="p-num">${c.num} / 13</span><span class="p-tag">${c.cls==='meat'?'红食 · 肌':c.cls==='milk'?'白食 · 乳':'红食 · 骨脏'}</span></div>
+    <h2 class="p-name">${c.name}</h2>
+    <p class="p-alias">${c.alias}</p>
+    <p class="p-desc">${c.desc}</p>`;
+  if(c.dishes.length>1){
+    html+=`<div class="sec-k">这个部位可做 <i>WAYS</i></div><div class="chips">${c.dishes.map(id=>`<button class="chip${id===S.dish?' now':''}" data-dish="${id}" data-cut="${c.id}">${DISH[id].name}</button>`).join('')}</div>`;
+  }
+  const doneBar=`<div class="sec-k has-r"><span>工序 <i>OPERATIONS</i></span><span class="k-line"></span><span class="dbar-k">点一个字，回看那一步</span></div>
+      <div class="dbar">${d.steps.map((s,i)=>`<button class="${i===S.step?'on':''}" data-op="${i}" title="${s.label}">${s.vb}</button>`).join('<i>→</i>')}</div>`;
+  const dishCard=done?`<div class="dish">
+      <div class="dish-k">成菜 · ${d.tag}</div>
+      <div class="dish-name">${d.name}</div>
+      <div class="dish-mn">${d.mn}</div>
+      <p class="dish-note">${d.blurb}</p>
+      <div class="chain"><b>${d.forage.length?d.forage.map(forageName).join(' · '):'草 · 水 · 时间'}</b><i>→</i><b>${c.name}</b><i>→</i>${d.steps.map(s=>s.vb).join('·')}<i>→</i><b>${d.name}</b></div>
+      <button class="btn-ghost" data-act="again">换一个部位</button>
+    </div>`:'';
+  html+=done?dishCard+doneBar:`<div class="sec-k has-r"><span>工序 <i>OPERATIONS</i></span><span class="k-line"></span>
+      <button class="auto${autoTimer?' on':''}" data-act="auto">${autoTimer?'■ 停':'▶ 连做'}</button></div>
+    <ol class="ops">${rows}</ol>`;
+  html+=`
+    <div class="axis">
+      <div class="axis-k">物性 <i>RAW · COOKED · KEPT</i></div>
+      <div class="axis-track">
+        <span class="axis-line"></span>
+        <span class="axis-stop${stopOn('生')}" style="left:0">生</span>
+        <span class="axis-stop${stopOn('熟')}" style="left:50%;transform:translateX(-50%)">熟</span>
+        <span class="axis-stop${stopOn('藏')}" style="left:100%;transform:translateX(-100%)">藏</span>
+        <span class="axis-dot${c.cls==='milk'?' milk':''}" style="left:${Math.round(pos*100)}%"></span>
+      </div>
+      <p class="axis-note">生 → 熟 → 藏：列维-斯特劳斯说烹饪就是这三者之间的转换。在这头牛身上，转换靠的是盐、火和时间。</p>
+    </div>
+    <dl class="kv" style="margin-top:16px">
+      <dt>草料</dt><dd>${d.forage.length?d.forage.map(f=>`<button class="chip" data-forage="${f}">${glyph(FORAGE[f].kind,'g')}${FORAGE[f].n}</button>`).join(''):'<span style="font-size:12px;color:var(--muted)">没有一株植物</span>'}</dd>
+      <dt>搭配</dt><dd>${d.pairs.map(p=>p.startsWith('s:')?`<span class="chip side">${SIDE[p.slice(2)]}</span>`:`<button class="chip" data-dish="${p}" data-cut="${DISH[p].cut}">${DISH[p].name}</button>`).join('')}</dd>
+    </dl>`+nextBar;
+  return html;
+}
+function renderPanel(){const pn=$('#panel');pn.innerHTML=S.cut?cutHTML():introHTML();pn.classList.toggle('with-next',!!pn.querySelector('.nextbar'));}
+function renderRail(){
+  const d=S.dish?DISH[S.dish]:null, used=d?d.forage:[];
+  $('#railList').innerHTML=FORAGE_IDS.map(id=>{const f=FORAGE[id], on=used.indexOf(id)>=0;
+    return `<button class="rchip${on?' on':''}${d&&!on?' dim':''}" data-forage="${id}">${glyph(f.kind)}<span>${f.n}</span></button>`}).join('');
+}
+function renderOrgans(){
+  $('#organs').innerHTML=`<span class="ol-k">骨与脏</span>`+CUTS.filter(c=>c.cls==='offal').map(c=>`<button data-cut="${c.id}" aria-pressed="${S.cut===c.id}">${c.name}</button>`).join('')
+    +`<span style="margin-left:8px;font-size:11px;color:var(--faint)">取用 →</span>`;
+}
+function renderStage(){
+  const cowMode=!S.dish;
+  $('#gCow').style.display=cowMode?'':'none';
+  $('#gWork').style.display=cowMode?'none':'';
+  const cap=$('#caption'), hint=$('#hint');
+  if(cowMode){$('#gWork').innerHTML='';cap.classList.remove('on');
+    hint.innerHTML='<i>1</i>点牛身上的数字，或右侧索引，选一个部位';hint.classList.add('on');
+    $('#figK').textContent='图 01';$('#figT').textContent='一头草原牛，侧视';
+    $('#figS').textContent='十三个可食部位 · 点身上的数字，或点右侧索引';
+  }else{
+    $('#gWork').innerHTML=workSVG();
+    const d=DISH[S.dish], c=CUT[S.cut], n=d.steps.length;
+    cap.textContent=d.steps[S.step].note;cap.classList.add('on');
+    $('#figK').textContent='工序 '+String(S.step+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+    $('#figT').textContent=`${c.num} ${c.name} → ${d.name}`;
+    $('#figS').textContent=(S.done>=n?'已成菜 · 点右侧的字可回看':'第 '+(S.step+1)+' 步 · 右侧按钮就是对食材的操作');
+    if(S.done>=n){hint.innerHTML='';hint.classList.remove('on')}
+    else{const nx=d.steps[S.done];hint.innerHTML='<i>2</i>点右侧的 <b>'+nx.vb+'</b> ，或底部大按钮<span class="ar">→</span>';hint.classList.add('on')}
+  }
+}
+function renderAll(){paintCow();renderStage();renderPanel();renderRail();renderOrgans();}
+
+/* ---------------- 交互 ---------------- */
+function pickCut(id,dishId){
+  const c=CUT[id];if(!c)return;
+  stopAuto();hidePop();S.cut=id;S.dish=dishId&&DISH[dishId]?dishId:c.dishes[0];S.step=0;S.done=0;
+  go('body',true);renderAll();
+}
+function jumpDish(id){
+  const d=DISH[id];if(!d)return;
+  stopAuto();hidePop();S.cut=d.cut;S.dish=id;S.step=d.steps.length-1;S.done=d.steps.length;
+  go('body',true);renderAll();
+  const p=$('#panel');requestAnimationFrame(()=>p.scrollTo({top:p.scrollHeight,behavior:'smooth'}));
+}
+function doStep(i){
+  const d=DISH[S.dish],n=d.steps.length;
+  if(i<S.done){S.step=i;renderAll();return}
+  if(i!==S.done)return;
+  S.done=Math.min(n,S.done+1);S.step=Math.min(n-1,S.done);
+  renderAll();
+  if(S.done>=n){const p=$('#panel');requestAnimationFrame(()=>p.scrollTo({top:p.scrollHeight,behavior:'smooth'}))}
+}
+function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null}}
+function toggleAuto(){
+  if(autoTimer){stopAuto();renderPanel();return}
+  doStep(S.done);
+  autoTimer=setInterval(()=>{
+    const d=DISH[S.dish];if(!d||S.done>=d.steps.length){stopAuto();renderPanel();return}
+    doStep(S.done);
+  },1250);
+  renderPanel();
+}
+function go(view,silent){
+  S.view=view;$('#app').dataset.view=view;
+  $$('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===view?'true':'false'));
+  if(view!=='body'){renderSheet(view);hidePop()}
+  else if(!silent)renderAll();
+}
+function renderSheet(v){
+  const sh=$('#sheet');
+  if(v==='forage')sh.innerHTML=forageHTML();
+  else if(v==='table')sh.innerHTML=tableHTML();
+  else sh.innerHTML=guideHTML();
+  sh.scrollTop=0;
+}
+function forageHTML(){
+  const list=FORAGE_IDS.filter(id=>S.filter==='all'||FORAGE[id].orig===S.filter);
+  const cards=list.map(id=>{const f=FORAGE[id],uses=Object.keys(DISH).filter(k=>DISH[k].forage.indexOf(id)>=0);
+    return `<article class="fcard">
+      <div class="fcard-h">${glyph(f.kind)}<span class="fnum">${String(FORAGE_IDS.indexOf(id)+1).padStart(2,'0')}</span></div>
+      <h3>${f.n}<span>${f.latin}</span></h3>
+      <div class="fmeta"><b>${ORIG_LABEL[f.orig]}</b>${f.fam}${f.g?' · '+f.g:''}</div>
+      <p>${f.note}</p>
+      <div class="fuse">入菜 ${uses.length?uses.map(k=>`<button data-dish="${k}">${DISH[k].name}</button>`).join(''):'<span>—</span>'}</div>
+    </article>`}).join('');
+  return `<div class="sheet-in">
+    <div class="vh"><h2>草料谱</h2><p>这头牛吃下的，和这桌菜用掉的十九株——<br/>有野生的，有种的，也有走了千里路来的。</p><span class="vh-r">PL. 02 — FORAGE</span></div>
+    <p class="vlead">把配菜、香料、主食一起当“草料”看，一盘菜的来处就露出来了：哪一株长在隔壁草场，哪一株是明代才传进来的，哪一株要过黄河、出长江。</p>
+    <div class="filters">${[['all','全部 19'],['wild','野生'],['grown','栽培'],['brought','远来'],['mineral','矿物']].map(p=>`<button data-filter="${p[0]}" aria-pressed="${S.filter===p[0]}">${p[1]}</button>`).join('')}</div>
+    <div class="fgrid">${cards}</div>
+  </div>`;
+}
+function tableHTML(){
+  const seats=TABLE.map((t,i)=>`<div class="seat">
+      <div class="seat-l">
+        <div class="seat-n">席 ${String(i+1).padStart(2,'0')}</div>
+        <div class="seat-name">${t.name}</div>
+        <div class="seat-when">${t.when}</div>
+        <div class="flav">${t.flav.map(f=>`<span>${f}</span>`).join('')}</div>
+      </div>
+      <div class="seat-r"><p>${t.note}</p><div class="seat-items">${t.items.map(it=>it.startsWith('s:')?`<span class="chip side">${SIDE[it.slice(2)]}</span>`:`<button class="chip" data-dish="${it}">${DISH[it].name}</button>`).join('')}</div></div>
+    </div>`).join('');
+  return `<div class="sheet-in">
+    <div class="vh"><h2>成席</h2><p>菜与菜怎么配：咸压腥，酸解腻，脆配软。<br/>五桌席面，五种场合。</p><span class="vh-r">PL. 03 — TABLE</span></div>
+    <p class="vlead">单个菜是物性，几个菜摆在一起才是文化。一桌席面的顺序与配比，和一头牛的身体一样，是有分工的。</p>
+    <div class="seats">${seats}</div>
+  </div>`;
+}
+function guideHTML(){
+  return `<div class="sheet-in">
+    <div class="vh"><h2>凡例</h2><p>这张网页是怎么做出来的、数据从哪来、还差什么。</p><span class="vh-r">PL. 04 — NOTES</span></div>
+    <div class="guide">
+      <div>
+        <p class="vlead" style="margin-top:0">它是一个数据集的一张视图。数据只有四样东西：一头牛身上的十三个部位、十四道菜、十九种草料（含盐与砖茶）、五桌席面。网页不解释菜谱，只把“草料 → 牛 → 部位 → 工法 → 菜 → 席”这条链摊开给人看。</p>
+        <h3>三条线索</h3>
+        <ol>
+          <li><b>物性</b>：生 → 熟 → 藏。每道工序都标着这块肉此刻在哪儿。风干牛肉干走到“藏”，涮肉停在“熟”——同一头牛身上，时间被分成两种。</li>
+          <li><b>草料</b>：把配菜、香料、主食都算作草料，分三格——野生（沙葱、沙棘、口蘑）、栽培（莜麦、糜子、马铃薯）、远来（小麦、孜然、辣椒、砖茶、卤料）。草原的餐桌不是本地的，是几层时间叠起来的。</li>
+          <li><b>共食</b>：席不是菜单，是味觉的分工。奶茶的咸压住腥，沙棘汁的酸截住腻，炒米的脆配奶豆腐的软。</li>
+        </ol>
+        <h3>数据</h3>
+        <table class="schema"><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody>
+          <tr><td>部位 → 菜</td><td>十三个部位，每个一至两道菜</td></tr>
+          <tr><td>菜 → 草料</td><td>十四道菜共用十九种草料，可双向检索</td></tr>
+          <tr><td>菜 → 搭配</td><td>同席出现的菜与配角（炒米、焙子、韭菜花酱……）</td></tr>
+          <tr><td>席 → 菜</td><td>五桌席面及其味觉结构</td></tr>
+        </tbody></table>
+        <div class="export"><button class="btn-ghost" data-act="csv" style="margin-top:0">导出关系表 CSV</button><span style="font-size:11.5px;color:var(--muted)">四条关系，可直接导入 Gephi 看二部图</span></div>
+        <h3>出处</h3>
+        <ul class="srcs">
+          <li><b>内蒙古自治区人民政府《内蒙古味道 · 锡林郭勒蒙餐八绝》2019-07-16</b>白食、红食、棕食；查干伊德、乌兰伊德</li>
+          <li><b>中国非物质文化遗产网《非遗里的中国 · 内蒙古》</b>奶制品制作技艺（察干伊德）2014 年列入国家级非遗；乌兰伊德</li>
+          <li><b>内蒙古日报《一缕奶香飘千年》2026-05-12</b>正蓝旗“察干伊德之乡”；2014 年国家级非遗</li>
+          <li><b>通辽市民族事务委员会《牛肉干：“一缕肉香，千里情长”》2026-01</b>牛肉干，蒙古语称“勃日乌查”</li>
+          <li><b>内蒙古营养学会《科普：内蒙古特色野菜沙葱/蒙古韭》2019-05-15</b>沙葱＝蒙古韭 Allium mongolicum；锡盟草场优势草种</li>
+          <li><b>中共巴彦淖尔市委员会《河套饮食文化概说》</b>炒米以糜子为原料，煮、炒、碾三道工序</li>
+          <li><b>内蒙古区情网《蒙古族饮茶习俗》2018（自治区级非遗 NMX-112）</b>苏台茄；“蒙古语中没有早点之类的词汇，却有早茶之说”</li>
+          <li><b>阜新市人民政府《蒙古馅饼》</b>明末蒙古勒津部落定居后创制，荞麦面为皮、牛羊肉为馅、干烙水煎</li>
+          <li><b>农产品地理标志</b>乌兰察布马铃薯（2008，AGI00034）；武川莜面；河套枸杞</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:0">还差什么</h3>
+        <ul class="todo">
+          <li>每道菜的实拍图与田野照片（现在全是矢量示意图）</li>
+          <li>蒙古语词条现在只有六个（勃日乌查、察干伊德、乌兰伊德、苏台茄、胡穆利、胡乳达），转写还需逐一核对</li>
+          <li>访谈：找一位会做奶豆腐或馅饼的人，把口述步骤与这里写的对照</li>
+          <li>地域变体：同一部位在锡林郭勒与通辽的做法差异</li>
+          <li>把关系表导入 Gephi，看“草料—菜”二部图的社区结构</li>
+          <li>加一张“一头牛能喂多少人”的换算（出肉率 × 席面人数）</li>
+        </ul>
+        <h3>怎么念</h3>
+        <p style="font-size:12.5px">生 → 熟 → 藏 的三角来自列维-斯特劳斯《生食与熟食》（Le Cru et le Cuit, 1964）。把“草料”当作食材的上游来看，是饮食人类学里“食物链”一路的写法。</p>
+        <p style="font-size:12.5px">物质文化史一路：Jack Goody《烹饪、菜肴与阶级》讨论“高级菜肴”如何靠远距离贸易形成；西敏司《甜与权力》把糖放进帝国贸易。砖茶进草原，正是同一条线索。</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* CSV */
+function csvString(){
+  const rows=[['源','关系','目标','备注']];
+  CUTS.forEach(c=>c.dishes.forEach(d=>rows.push([c.name,'部位→菜',DISH[d].name,DISH[d].mn])));
+  Object.keys(DISH).forEach(k=>{const d=DISH[k];
+    d.forage.forEach(f=>rows.push([d.name,'菜→草料',FORAGE[f].n,FORAGE[f].use]));
+    d.pairs.forEach(p=>rows.push([d.name,'菜→搭配',p.startsWith('s:')?SIDE[p.slice(2)]:DISH[p].name,'']));
+  });
+  TABLE.forEach(t=>t.items.forEach(it=>rows.push([t.name,it.startsWith('s:')?'席→配角':'席→菜',it.startsWith('s:')?SIDE[it.slice(2)]:DISH[it].name,t.when])));
+  return rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+}
+function exportCSV(){
+  const blob=new Blob(['\ufeff'+csvString()],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='一头牛_关系表.csv';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+
+/* popover */
+function showPop(id,rect){
+  const f=FORAGE[id];if(!f)return;
+  const uses=Object.keys(DISH).filter(k=>DISH[k].forage.indexOf(id)>=0);
+  const pop=$('#pop');
+  pop.innerHTML=`<button class="pop-x" data-act="closepop" aria-label="关闭">×</button>
+    <div class="pop-h"><b>${f.n}</b><span>${f.fam} · ${ORIG_LABEL[f.orig]}</span></div>
+    <div class="pop-l">${f.latin}${f.g?' · '+f.g:''}</div>
+    <p class="pop-p">${f.note}</p>
+    <div class="pop-u"><em>入菜</em>${uses.length?uses.map(k=>`<button class="chip" data-dish="${k}">${DISH[k].name}</button>`).join(''):'<span style="font-size:11.5px;color:var(--muted)">还没有菜用到它</span>'}</div>`;
+  pop.hidden=false;
+  const w=326,h=pop.offsetHeight;
+  let x=Math.min(Math.max(12,rect.left+rect.width/2-w/2),innerWidth-w-12);
+  let y=Math.max(12,rect.top-h-14);
+  pop.style.left=x+'px';pop.style.top=y+'px';
+}
+
+/* 事件 */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go],[data-cut],[data-op],[data-dish],[data-forage],[data-filter],[data-act]');
+  if(!t){if(!e.target.closest('#pop'))hidePop();return}
+  if(t.dataset.go){
+    if(t.dataset.go==='body'&&S.view==='body'&&S.cut){stopAuto();hidePop();S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
+    go(t.dataset.go);return}
+  if(t.dataset.act){const a=t.dataset.act;
+    if(a==='auto')toggleAuto();
+    else if(a==='again'){stopAuto();hidePop();S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll()}
+    else if(a==='csv')exportCSV();
+    else if(a==='closepop')hidePop();
+    return}
+  if(t.dataset.filter!==undefined&&t.dataset.filter){S.filter=t.dataset.filter;renderSheet('forage');return}
+  if(t.dataset.dish){jumpDish(t.dataset.dish);return}
+  if(t.dataset.forage){const id=t.dataset.forage,r=t.getBoundingClientRect();
+    if(!$('#pop').hidden&&$('#pop').dataset.p===id){hidePop();return}
+    $('#pop').dataset.p=id;showPop(id,r);return}
+  if(t.dataset.op!==undefined&&t.dataset.op!==''){doStep(+t.dataset.op);return}
+  if(t.dataset.cut){pickCut(t.dataset.cut)}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&S.cut){stopAuto();S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const t=e.target.closest('[data-cut],[data-go],[data-op],[data-act],[data-dish],[data-forage]');
+  if(t){e.preventDefault();t.click();return}
+  if(e.key===' '&&S.dish){const d=DISH[S.dish];if(S.done<d.steps.length){e.preventDefault();doStep(S.done)}}
+});
+
+/* 给外部脚本用的数据接口（数字人文：数据可被二次取用） */
+window.ONE_COW={CUTS,DISH,FORAGE,TABLE,SIDE,csvString,S,jumpDish,pickCut,renderAll};
+
+/* 初始化 */
+buildCow();renderOrgans();renderAll();
+if(location.search.indexOf('csv=1')>=0){document.documentElement.innerHTML='<pre id="csvout">'+csvString().replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>'}
+</script>
+</body>
+</html>
