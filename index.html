@@ -87,6 +87,8 @@ body::after{
 /* cow drawing */
 .cow-photo{filter:none}
 .plate-line{fill:none;stroke:var(--ink);stroke-width:2;opacity:.8}
+.feet .fp{cursor:pointer;overflow:visible;opacity:.95;filter:drop-shadow(0 1px 1.5px rgba(20,16,10,.75)) drop-shadow(0 0 6px rgba(20,16,10,.35));transition:opacity .15s}
+.feet .fp:hover{opacity:1}
 .cow-line{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
 .patch{fill:#2E2A24}
 .blaze{fill:#F4EDDD}
@@ -345,6 +347,7 @@ button:disabled{cursor:default}
 .filters button:hover{color:var(--ink)}
 .filters button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink);font-weight:600}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:1px;background:var(--rule-2);border:1px solid var(--rule-2)}
+.fhab{font-size:11px;color:var(--faint);letter-spacing:.03em;margin:-2px 0 8px;line-height:1.5}
 .fcard{background:var(--paper-3);padding:19px 20px 20px;display:flex;flex-direction:column;transition:background .18s}
 .fcard:hover{background:var(--paper-4)}
 .fcard-h{display:flex;align-items:flex-start;justify-content:space-between}
@@ -439,7 +442,7 @@ button:disabled{cursor:default}
         <div class="fig">
           <div class="fig-k" id="figK">图 01</div>
           <div class="fig-t" id="figT">一头草原牛，侧视</div>
-          <div class="fig-s" id="figS">十三个可食部位 · 点身上的数字，或点右侧索引</div>
+          <div class="fig-s" id="figS">十三个可食部位 · 点数字或右侧索引 · 牛脚边的草也能点</div>
         </div>
         <div class="legend" aria-hidden="true">
           <span><i class="d d-meat"></i>红食 · 肉</span>
@@ -529,44 +532,48 @@ const SIDE={
 
 /* 草料谱：orig = wild 野生 / grown 栽培 / brought 远来 / mineral 矿物 */
 const FORAGE={
-  shacong:{n:'沙葱',latin:'Allium mongolicum',fam:'葱属',g:'胡穆利',orig:'wild',kind:'allium',
-    note:'锡林郭勒草场上的优势草种。牛羊吃它，肉不膻；人吃它，解腻。草场上沙葱太多，牛羊吃多了还会胀肚。',use:'解腻 · 提鲜'},
-  jiucai:{n:'野韭',latin:'Allium ramosum',fam:'葱属',orig:'wild',kind:'tuft',
-    note:'夏天开花，采下来加盐捣成酱，是涮锅与手把肉的蘸料底。',use:'蘸料'},
-  dacong:{n:'大葱',latin:'Allium fistulosum',fam:'葱属',orig:'grown',kind:'leek',
-    note:'拌进牛羊肉馅里，压腥、提甜；也垫在卤汤底下。',use:'去腥 · 提甜'},
-  qiaomai:{n:'荞麦',latin:'Fagopyrum esculentum',fam:'蓼科',orig:'grown',kind:'buckwheat',
-    note:'东部旱作区的老作物。最早的蒙古馅饼以荞面为皮——后来换成了小麦面。',use:'面皮'},
-  xiaomai:{n:'小麦',latin:'Triticum aestivum',fam:'禾本科',orig:'brought',kind:'grain',
-    note:'西亚起源，经河西走廊东来。今天内蒙古的馅饼、焙子、面条都靠它——草料换了一茬，菜也跟着变。',use:'面皮'},
-  youmai:{n:'莜麦',latin:'Avena nuda',fam:'禾本科',orig:'grown',kind:'panicle',
-    note:'裸燕麦。武川莜面是国家地理标志产品；耐寒耐旱，炒熟磨粉，讲究“三熟”。',use:'主食'},
-  mizi:{n:'糜子',latin:'Panicum miliaceum',fam:'禾本科',orig:'grown',kind:'grain',
-    note:'蒸（煮）、炒、碾三道工序成炒米。蒙古语称“蒙古勒巴达”，意思是“蒙古饭”。不可一日无茶，不可一日无米。',use:'主食'},
-  malingshu:{n:'马铃薯',latin:'Solanum tuberosum',fam:'茄科',orig:'brought',kind:'tuber',
-    note:'乌兰察布马铃薯，2008 年农产品地理标志。明代传入中国，今天成了炖牛肉的另一半。',use:'吸汁'},
-  huma:{n:'胡麻',latin:'Linum usitatissimum',fam:'亚麻科',orig:'brought',kind:'seed',
-    note:'胡麻油，河套人的食用油。烙馅饼、炸油饼、拌凉菜都取它。',use:'油'},
-  ziran:{n:'孜然',latin:'Cuminum cyminum',fam:'伞形科',orig:'brought',kind:'seed',
-    note:'原产地中海到中亚，随丝路东来。草原烤肉最外层那股香，就是它。',use:'香辛'},
-  lajiao:{n:'辣椒',latin:'Capsicum annuum',fam:'茄科',orig:'brought',kind:'pod',
-    note:'明代传入。烤肋排上那层红，是四百年内的新事。',use:'辣'},
-  huajiao:{n:'花椒',latin:'Zanthoxylum',fam:'芸香科',orig:'grown',kind:'berry',
-    note:'卤、炖、腌的去腥底味。青花椒麻，红花椒香。',use:'去腥 · 麻'},
-  luliao:{n:'卤料',latin:'八角 · 桂皮 · 小茴香 · 草果',fam:'复合',g:'一包',orig:'brought',kind:'seed',
+  shacong:{n:'沙葱',latin:'Allium mongolicum',fam:'葱属',g:'胡穆利',orig:'wild',kind:'allium',hab:'锡林郭勒 · 乌兰察布沙地草场',
+    note:'石缝与沙地里长出来的一丛细叶葱，六月抽薹开淡紫花。锡盟草场的优势草种，牛羊终年放牧就吃它——肉不膻，是草给的。人吃得更早：凉拌、做馅、腌成咸菜，解牛羊之腻。草场上沙葱太多，牛羊吃过了头还会胀肚。',use:'解腻 · 提鲜'},
+  jiucai:{n:'野韭',latin:'Allium ramosum',fam:'葱属',orig:'wild',kind:'tuft',hab:'沙地草场 · 路边与田埂',
+    note:'叶比沙葱宽，带细齿，七月一开白花。采花加盐捣成酱，就是涮锅与手把肉的蘸料底——韭菜花酱。草原上的吃法是把花封进坛子过冬，等到下雪涮肉时舀一勺。',use:'蘸料'},
+  dacong:{n:'大葱',latin:'Allium fistulosum',fam:'葱属',orig:'grown',kind:'leek',hab:'河套灌区 · 土默川菜园',
+    note:'河套与土默川的菜园里种的。拌进牛肉馅里压腥提甜；也垫在卤汤底下——葱白铺底，蹄筋牛腱搁上去，不粘锅、不糊底。',use:'去腥 · 提甜'},
+  qiaomai:{n:'荞麦',latin:'Fagopyrum esculentum',fam:'蓼科',orig:'grown',kind:'buckwheat',hab:'东部旱作区 · 赤峰、通辽',
+    note:'东部旱作区的老作物：耐旱、耐贫、生长期短，蒙古人早就种它。最早的蒙古馅饼以荞面为皮，后来小麦进来才换成白面。荞面发暗、微苦，配牛羊肉馅正好。',use:'面皮'},
+  xiaomai:{n:'小麦',latin:'Triticum aestivum',fam:'禾本科',orig:'brought',kind:'grain',hab:'河套灌区（汉代已种）',
+    note:'西亚起源，经河西走廊东来，河套一带有两千年种麦史。今天内蒙古的馅饼、焙子、面条都靠它——草料换了一茬，菜也跟着变。',use:'面皮'},
+  youmai:{n:'莜麦',latin:'Avena nuda',fam:'禾本科',orig:'grown',kind:'panicle',hab:'阴山北麓 · 武川',
+    note:'裸燕麦，耐寒耐旱。武川莜面是国家地理标志产品；讲究“三熟”：炒熟、烫熟、蒸熟。一笼窝窝只靠燕麦与开水，不放一滴油。',use:'主食'},
+  mizi:{n:'糜子',latin:'Panicum miliaceum',fam:'禾本科',orig:'grown',kind:'grain',hab:'敕勒川 · 土默川旱地',
+    note:'蒸（煮）、炒、碾三道工序成炒米。蒙古语称“蒙古勒巴达”，意思是“蒙古饭”；“不可一日无茶，不可一日无米”。炒米是行囊里的东西：一把炒米配一碗奶茶，就是路上的饭。',use:'主食'},
+  malingshu:{n:'马铃薯',latin:'Solanum tuberosum',fam:'茄科',orig:'brought',kind:'tuber',hab:'乌兰察布 · 武川后山',
+    note:'明代传入中国；乌兰察布马铃薯 2003 年列入国家地理标志农产品（原产地保护）。阴山北麓土薄气冷，只适合土豆与莜麦。土豆切块下锅，吸了牛腩的汁，最后比肉先化在汤里。',use:'吸汁'},
+  huma:{n:'胡麻',latin:'Linum usitatissimum',fam:'亚麻科',orig:'brought',kind:'seed',hab:'河套 · 阴山南麓',
+    note:'胡麻油，河套人的食用油，油香重。烙馅饼、炸油饼、拌凉菜、刷烤架都取它。名称里的“胡”字，意思是从西边来的。',use:'油'},
+  ziran:{n:'孜然',latin:'Cuminum cyminum',fam:'伞形科',orig:'brought',kind:'seed',hab:'中亚 · 沿丝路东来',
+    note:'原产地中海到中亚，随丝路东来；今天新疆是主产区。草原烤肉最外层那股香就是它——孜然不遮肉味，只把肉味放大一层。',use:'香辛'},
+  lajiao:{n:'辣椒',latin:'Capsicum annuum',fam:'茄科',orig:'brought',kind:'pod',hab:'明代传入 · 今河套、赤峰种植',
+    note:'明代才传入中国。烤肋排上那层红，是四百年内的新事。内蒙西部把干辣椒炒香再碾成面，与孜然一起撒在炭火上。',use:'辣'},
+  huajiao:{n:'花椒',latin:'Zanthoxylum',fam:'芸香科',orig:'grown',kind:'berry',hab:'阴山以南 · 山西陕西一路北上',
+    note:'卤、炖、腌的去腥底味。青花椒麻，红花椒香。炖牛腩、卤牛腱都先下花椒炒香，再下肉。',use:'去腥 · 麻'},
+  luliao:{n:'卤料',latin:'八角 · 桂皮 · 小茴香 · 草果',fam:'复合',g:'一包',orig:'brought',kind:'seed',hab:'南方（八角、桂皮）＋ 西部（小茴香、草果）',
     note:'一包配好的香料：八角、桂皮来自南方，小茴香、草果来自西边。卤一锅牛腱，等于把半张贸易地图煮进去。',use:'卤'},
-  zhima:{n:'芝麻',latin:'Sesamum indicum',fam:'脂麻科',orig:'brought',kind:'seed',
-    note:'磨成酱，是涮锅蘸料的主心骨。',use:'蘸料'},
-  gouqi:{n:'枸杞',latin:'Lycium barbarum',fam:'茄科',orig:'grown',kind:'berry',
-    note:'河套枸杞，国家地理标志。丢几粒进清汤，汤色转甜。',use:'汤底'},
-  shaji:{n:'沙棘',latin:'Hippophae rhamnoides',fam:'胡颓子科',orig:'wild',kind:'berry',
-    note:'酸得发涩的野生浆果。榨汁配烤肉，是草原的解腻法。',use:'解腻'},
-  koumo:{n:'口蘑',latin:'Tricholoma mongolicum',fam:'口蘑科',orig:'wild',kind:'fungus',
-    note:'草原白蘑。张家口集散，所以叫口蘑。涮锅汤底的一口鲜。',use:'汤底'},
-  zhuancha:{n:'砖茶',latin:'Camellia sinensis',fam:'山茶科',orig:'brought',kind:'tea',
-    note:'湖北青砖茶，经万里茶道北上，在归化城（今呼和浩特）集散。它不是草料，是树叶——牛吃本地的草，人喝远方的茶。',use:'奶茶'},
-  yan:{n:'盐',latin:'吉兰泰盐湖 · 青盐',fam:'矿物',orig:'mineral',kind:'mineral',
-    note:'阿拉善吉兰泰盐湖的盐，还有更远的青海青盐。盐不是植物，但没有它，白食和红食都立不住。',use:'盐'},
+  zhima:{n:'芝麻',latin:'Sesamum indicum',fam:'脂麻科',orig:'brought',kind:'seed',hab:'经西域入华 · 今北方广泛种植',
+    note:'磨成酱，是涮锅蘸料的主心骨。芝麻酱要兑水澥开，再搅进韭菜花酱与腐乳，咸、酸、香三层一起上。',use:'蘸料'},
+  gouqi:{n:'枸杞',latin:'Lycium barbarum',fam:'茄科',orig:'grown',kind:'berry',hab:'河套 · 乌拉特',
+    note:'河套枸杞，国家地理标志。丢几粒进清汤，汤色转甜；炖牛肉时放几粒，压酸提甜。',use:'汤底'},
+  shaji:{n:'沙棘',latin:'Hippophae rhamnoides',fam:'胡颓子科',orig:'wild',kind:'berry',hab:'锡林郭勒沙地 · 浑善达克',
+    note:'带刺的灌木，酸得发涩的野生浆果，冬天挂果不落。榨汁配烤肉，是草原的解腻法；也有人兑进奶茶。',use:'解腻'},
+  koumo:{n:'口蘑',latin:'Tricholoma mongolicum',fam:'口蘑科',orig:'wild',kind:'fungus',hab:'锡林郭勒草原 · 雨后',
+    note:'草原白蘑，雨后成圈长出来。张家口集散，所以叫口蘑。涮锅汤底的一口鲜——先下口蘑熬汤，再涮肉。',use:'汤底'},
+  zhuancha:{n:'砖茶',latin:'Camellia sinensis',fam:'山茶科',orig:'brought',kind:'tea',hab:'湖北羊楼洞 → 万里茶道 → 归化城（今呼和浩特）',
+    note:'湖北青砖茶，经万里茶道北上，在归化城集散。它不是草料，是树叶——牛吃本地的草，人喝远方的茶。掰一块砸碎，与奶同煮，就是苏台茄。',use:'奶茶'},
+  shami:{n:'沙米',latin:'Agriophyllum squarrosum',fam:'苋科（沙蓬）',orig:'wild',kind:'grain',hab:'库布其 · 乌兰布和沙地',
+    note:'沙蓬的籽。一年生沙生草本，秋天割回来晒干筛出籽粒。沙米粒小而黄，熬粥、做沙米凉粉，是西北沙地人家的冬储。牛不吃它——它是人在沙里捡的粮。',use:'粮'},
+  shajie:{n:'沙芥',latin:'Pugionium cornutum',fam:'十字花科',orig:'wild',kind:'tuft',hab:'阿拉善 · 鄂尔多斯沙地',
+    note:'沙芥，沙生的十字花科植物，叶肉质、带辛味。秋天采回腌在坛里，冬天配羊肉、配面汤。能在沙地里活下来，靠的是根扎得深。',use:'腌菜'},
+  yan:{n:'盐',latin:'吉兰泰盐湖 · 青盐',fam:'矿物',orig:'mineral',kind:'mineral',hab:'阿拉善吉兰泰盐湖 · 青海青盐',
+    note:'阿拉善吉兰泰盐湖的盐，还有更远的青海青盐。盐不是植物，但没有它，白食和红食都立不住：腌、卤、风干，第一步都是盐。',use:'盐'},
 };
 const FORAGE_IDS=Object.keys(FORAGE);
 const ORIG_LABEL={wild:'野生',grown:'栽培',brought:'远来',mineral:'矿物'};
@@ -748,13 +755,28 @@ const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
 const G=(x,y,r,s)=>`transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${r||0})${s?` scale(${s})`:''}"`;
 
 /* ---------------- 牛 ---------------- */
+/* 牛脚下的草：画在草地上，点开看它进了哪盘菜（示意——不是这帧照片里真有的） */
+const FEET=[
+  {id:'shacong',x:126,y:556,s:2.05,c:'#F6EFDC'},
+  {id:'jiucai',x:54,y:486,s:1.55,c:'#EDE6CF'},
+  {id:'koumo',x:870,y:562,s:1.55,c:'#F6EFDC'},
+  {id:'shami',x:928,y:494,s:1.45,c:'#EFE5CC'},
+  {id:'shaji',x:792,y:600,s:1.55,c:'#F1E8D2'}
+];
 function buildCow(){
   const regions=CUTS.filter(c=>c.e).map(c=>`<ellipse class="region r-${c.cls}" cx="${c.e[0]}" cy="${c.e[1]}" rx="${c.e[2]}" ry="${c.e[3]}" data-cut="${c.id}" tabindex="0" role="button" aria-label="${c.name}"/>`).join('');
   const mks=CUTS.filter(c=>c.mk).map(c=>`<g class="mk r-${c.cls}-mk" data-cut="${c.id}" transform="translate(${c.mk[0]},${c.mk[1]})" tabindex="0" role="button" aria-label="${c.num} ${c.name}"><circle class="ring" r="13"/><circle r="13"/><text y="3.9">${c.num}</text></g>`).join('');
+  const feet=FEET.map(f=>{
+    const fo=FORAGE[f.id]; if(!fo) return '';
+    let g=glyph(fo.kind,'fp');
+    g=g.replace('<svg ',`<svg x="${f.x-20*f.s}" y="${f.y-20*f.s}" width="${40*f.s}" height="${40*f.s}" style="color:${f.c}" data-forage="${f.id}" `);
+    return `<g><title>${fo.n} · ${fo.hab}（点开看）</title>${g}</g>`;
+  }).join('');
   $('#gCow').innerHTML=`
    <defs><clipPath id="clipPlate"><rect x="14" y="12" width="972" height="596" rx="9"/></clipPath></defs>
    <image class="cow-photo" href="${COW_IMG}" x="0" y="0" width="1000" height="620" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipPlate)" />
    <rect class="plate-line" x="14" y="12" width="972" height="596" rx="9"/>
+   <g class="feet">${feet}</g>
    <g class="regions">${regions}</g>
    ${mks}`;
 }
@@ -778,117 +800,205 @@ const SH={
   tendon:{a:'#E8D6A8',b:'#F6EAC6',c:'#A98B4C',f:'#FFF8E0'},
   brick:{a:'#4A3A2A',b:'#6B573E',c:'#2A1F14',f:'#9C8664'}
 };
+/* 渐变：给每一档肉色生成一个顶亮底暗的渐变，供 SHAPE 用 */
+Object.keys(SH).forEach(k=>{SH[k].gid='gm_'+k});
+const SK_DEFS=(()=>{
+  let g='';
+  Object.keys(SH).forEach(k=>{const c=SH[k];
+    g+=`<linearGradient id="gm_${k}" x1=".1" y1="0" x2=".78" y2="1"><stop offset="0" stop-color="${c.b}"/><stop offset=".42" stop-color="${c.a}"/><stop offset="1" stop-color="${c.c}"/></linearGradient>`});
+  return `<defs>
+  ${g}
+  <linearGradient id="gIron" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="#70665A"/><stop offset=".3" stop-color="#463F35"/><stop offset=".72" stop-color="#2C2621"/><stop offset="1" stop-color="#1D1915"/></linearGradient>
+  <linearGradient id="gIronRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#928676"/><stop offset="1" stop-color="#4C4438"/></linearGradient>
+  <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBD8B4"/><stop offset=".55" stop-color="#DCC49B"/><stop offset="1" stop-color="#C4A776"/></linearGradient>
+  <linearGradient id="gWoodEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BC9A68"/><stop offset="1" stop-color="#9A794C"/></linearGradient>
+  <radialGradient id="gCeramic" cx=".4" cy=".34" r=".82"><stop offset="0" stop-color="#FFFCF4"/><stop offset=".55" stop-color="#F4EBD8"/><stop offset="1" stop-color="#DCCFB2"/></radialGradient>
+  <linearGradient id="gCeramicRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EFDD"/><stop offset="1" stop-color="#E2D5B9"/></linearGradient>
+  <radialGradient id="gCeramicIn" cx=".44" cy=".38" r=".78"><stop offset="0" stop-color="#FFFEF8"/><stop offset=".66" stop-color="#FCF6E8"/><stop offset="1" stop-color="#EDE1C7"/></radialGradient>
+  <linearGradient id="gCopper" x1="0" y1="0" x2=".24" y2="1"><stop offset="0" stop-color="#E2B071"/><stop offset=".34" stop-color="#BB8B4A"/><stop offset=".74" stop-color="#8E6330"/><stop offset="1" stop-color="#6E4A22"/></linearGradient>
+  <linearGradient id="gCopperRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEC078"/><stop offset="1" stop-color="#AE7E3C"/></linearGradient>
+  <linearGradient id="gCopperLid" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#E7B874"/><stop offset="1" stop-color="#B07E3D"/></linearGradient>
+  <radialGradient id="gPanIn" cx=".46" cy=".42" r=".78"><stop offset="0" stop-color="#7E725C"/><stop offset=".62" stop-color="#5F5645"/><stop offset="1" stop-color="#433B2F"/></radialGradient>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A332A"/><stop offset=".38" stop-color="#6B6253"/><stop offset=".55" stop-color="#7C7362"/><stop offset="1" stop-color="#39322A"/></linearGradient>
+  <linearGradient id="gBamboo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFDDB9"/><stop offset=".5" stop-color="#E3CCA2"/><stop offset="1" stop-color="#CAAF7F"/></linearGradient>
+  <radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFC46B" stop-opacity=".9"/><stop offset=".55" stop-color="#E2742B" stop-opacity=".45"/><stop offset="1" stop-color="#B4491F" stop-opacity="0"/></radialGradient>
+  <filter id="fBlur8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="fBlur3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="fGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="fDrop" x="-25%" y="-30%" width="150%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1F1C15" flood-opacity=".26"/></filter>
+  <filter id="fGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.62" numOctaves="4" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 0.34  0 0 0 0 0.23  0 0 0 0 0.11  0 0 0 .45 0"/><feComposite operator="in" in2="SourceGraphic"/></filter>
+  </defs>`;
+})();
+
 const SHAPE={
-  strip(sh,w,h){const rr=Math.min(h*.28,9);return `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${rr}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.5"/>
-    <rect x="${-w/2+7}" y="${-h/2+4}" width="${w-14}" height="${h*.26}" rx="${h*.13}" fill="${sh.b}" opacity=".65"/>
-    <path d="M ${-w/2+14} 4 H ${w/2-14}" stroke="${sh.c}" stroke-width="1" opacity=".26"/>`},
-  chunk(sh,s){s=s||58;return `<rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="${s*.3}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.5"/>
-    <rect x="${-s/2+5}" y="${-s/2+5}" width="${s-16}" height="${s*.28}" rx="${s*.14}" fill="${sh.b}" opacity=".85"/>
-    <path d="M ${-s/2+8} ${s*.16} H ${s/2-10}" stroke="${sh.c}" stroke-width="1" opacity=".28"/>`},
-  slice(sh,w,h){w=w||112;h=h||44;return `<ellipse rx="${w/2}" ry="${h/2}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.4"/>
-    <ellipse rx="${w/2-4}" ry="${h/2-4}" fill="none" stroke="${sh.f}" stroke-width="2" opacity=".55"/>
-    <path d="M ${-w*.3} ${-h*.06} C ${-w*.1} ${-h*.26} ${w*.12} ${-h*.22} ${w*.28} ${-h*.02}" fill="none" stroke="${sh.f}" stroke-width="3.5" opacity=".7" stroke-linecap="round"/>`},
-  pie(sh,r){r=r||42;return `<circle r="${r}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/>
-    <circle r="${r*.66}" fill="none" stroke="${sh.b}" stroke-width="2.4" opacity=".8"/>
-    <circle cx="${-r*.22}" cy="${-r*.14}" r="3.2" fill="${sh.c}" opacity=".5"/>
-    <circle cx="${r*.26}" cy="${r*.2}" r="2.6" fill="${sh.c}" opacity=".45"/>
-    <circle cx="${r*.08}" cy="${-r*.36}" r="2" fill="${sh.c}" opacity=".4"/>`},
-  ball(sh,r){return `<circle r="${r}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/><ellipse cx="${-r*.3}" cy="${-r*.36}" rx="${r*.34}" ry="${r*.2}" fill="${sh.b}" opacity=".8"/>`},
-  rib(sh,w){w=w||180;const b=SH.bone;return `<path d="M ${-w/2} 24 C ${-w/4} 4 ${w/4} 4 ${w/2} 24" fill="none" stroke="${b.c}" stroke-width="16" stroke-linecap="round"/>
-    <path d="M ${-w/2} 24 C ${-w/4} 4 ${w/4} 4 ${w/2} 24" fill="none" stroke="${b.a}" stroke-width="11" stroke-linecap="round"/>
-    <path d="M ${-w/2+8} -26 C ${-w/5} -50 ${w/5} -50 ${w/2-8} -26 C ${w/2+2} -6 ${w/2-4} -2 ${w/2-14} -4 C ${w/4} 6 ${-w/4} 6 ${-w/2+14} -4 C ${-w/2+4} -2 ${-w/2-2} -6 ${-w/2+8} -26 Z" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.5"/>
-    <path d="M ${-w/4} -34 C ${-w/8} -42 ${w/8} -42 ${w/4} -34" fill="none" stroke="${sh.f}" stroke-width="4" opacity=".5" stroke-linecap="round"/>`},
-  bone(sh,w){w=w||200;const kn=18;const cap=(cx,cy)=>`<circle cx="${cx}" cy="${cy-15}" r="${kn}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/><circle cx="${cx}" cy="${cy+15}" r="${kn}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/>`;
-    return `<rect x="${-w/2}" y="-12" width="${w}" height="24" rx="12" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/>${cap(-w/2+4,0)}${cap(w/2-4,0)}
-    <path d="M ${-w/2+22} -4 H ${w/2-22}" stroke="${sh.f}" stroke-width="4" opacity=".6" stroke-linecap="round"/>`},
-  seg(sh,w,h){w=w||74;h=h||54;return `<path d="M ${-w/2} ${-h/2} V ${h/2} C ${-w/2} ${h/2+w*.24} ${w/2} ${h/2+w*.24} ${w/2} ${h/2} V ${-h/2} Z" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.5"/>
+  strip(sh,w,h){const rr=Math.min(h*.28,9);
+    return `<rect x="${-w/2}" y="${-h/2+3}" width="${w}" height="${h}" rx="${rr}" fill="rgba(31,28,21,.18)"/>
+    <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${rr}" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.5"/>
+    <rect x="${-w/2+7}" y="${-h/2+3}" width="${w-14}" height="${h*.16}" rx="${h*.08}" fill="#FFF3DF" opacity=".2"/>
+    <path d="M ${-w/2+12} ${h*.14} H ${w/2-12}" stroke="${sh.c}" stroke-width="1" opacity=".22"/>
+    <path d="M ${-w/2+30} ${-h*.04} q ${w*.18} ${-h*.11} ${w*.36} 0" fill="none" stroke="${sh.f}" stroke-width="2.6" opacity=".45" stroke-linecap="round"/>`},
+  chunk(sh,s){s=s||58;
+    return `<rect x="${-s/2}" y="${-s/2+3}" width="${s}" height="${s}" rx="${s*.3}" fill="rgba(31,28,21,.18)"/>
+    <rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="${s*.3}" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.5"/>
+    <path d="M ${-s*.34} ${-s*.3} q ${s*.3} ${-s*.06} ${s*.5} ${s*.04}" fill="none" stroke="#FFF3DF" stroke-width="${s*.09}" opacity=".26" stroke-linecap="round"/>
+    <path d="M ${-s/2+8} ${s*.2} H ${s/2-10}" stroke="${sh.c}" stroke-width="1.2" opacity=".24"/>
+    <ellipse cx="${s*.12}" cy="${-s*.06}" rx="${s*.07}" ry="${s*.05}" fill="#FFF8EC" opacity=".35"/>`},
+  slice(sh,w,h){w=w||112;h=h||44;
+    return `<ellipse rx="${w/2}" ry="${h/2}" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.4"/>
+    <ellipse rx="${w*.31}" ry="${h*.26}" fill="${sh.f}" opacity=".30"/>
+    <ellipse rx="${w/2-4}" ry="${h/2-4}" fill="none" stroke="${sh.f}" stroke-width="2" opacity=".5"/>
+    <path d="M ${-w*.3} ${-h*.06} C ${-w*.1} ${-h*.26} ${w*.12} ${-h*.22} ${w*.28} ${-h*.02}" fill="none" stroke="${sh.f}" stroke-width="3.2" opacity=".6" stroke-linecap="round"/>
+    <ellipse cx="${-w*.16}" cy="${-h*.24}" rx="${w*.12}" ry="${h*.07}" fill="#FFF8EC" opacity=".3"/>`},
+  pie(sh,r){r=r||42;
+    return `<circle cy="3" r="${r}" fill="rgba(31,28,21,.2)"/>
+    <circle r="${r}" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.6"/>
+    <circle r="${r*.86}" fill="none" stroke="${sh.c}" stroke-width="2" opacity=".38" stroke-dasharray="${r*.14} ${r*.12}" stroke-linecap="round"/>
+    <circle r="${r*.62}" fill="none" stroke="${sh.b}" stroke-width="2.4" opacity=".8"/>
+    <ellipse cx="${-r*.26}" cy="${-r*.32}" rx="${r*.34}" ry="${r*.2}" fill="#FFF6E2" opacity=".35"/>
+    <circle cx="${-r*.22}" cy="${-r*.14}" r="3" fill="${sh.c}" opacity=".45"/>
+    <circle cx="${r*.26}" cy="${r*.2}" r="2.4" fill="${sh.c}" opacity=".4"/>
+    <circle cx="${r*.08}" cy="${-r*.36}" r="1.8" fill="${sh.c}" opacity=".35"/>`},
+  ball(sh,r){
+    return `<circle cy="3" r="${r}" fill="rgba(31,28,21,.16)"/>
+    <circle r="${r}" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.6"/>
+    <ellipse cx="${-r*.3}" cy="${-r*.36}" rx="${r*.34}" ry="${r*.2}" fill="#FFFBEF" opacity=".6"/>
+    <path d="M ${-r*.5} ${r*.36} q ${r*.5} ${r*.16} ${r} -.04" fill="none" stroke="${sh.c}" stroke-width="1.2" opacity=".22"/>`},
+  rib(sh,w){w=w||180;const b=SH.bone;
+    return `<path d="M ${-w/2} 24 C ${-w/4} 4 ${w/4} 4 ${w/2} 24" fill="none" stroke="${b.c}" stroke-width="17" stroke-linecap="round"/>
+    <path d="M ${-w/2} 24 C ${-w/4} 4 ${w/4} 4 ${w/2} 24" fill="none" stroke="url(#${b.gid})" stroke-width="11" stroke-linecap="round"/>
+    <path d="M ${-w/2+10} 22 C ${-w/4} 6 ${w/4} 6 ${w/2-12} 22" fill="none" stroke="#FFF6E6" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+    <path d="M ${-w/2+8} -26 C ${-w/5} -50 ${w/5} -50 ${w/2-8} -26 C ${w/2+2} -6 ${w/2-4} -2 ${w/2-14} -4 C ${w/4} 6 ${-w/4} 6 ${-w/2+14} -4 C ${-w/2+4} -2 ${-w/2-2} -6 ${-w/2+8} -26 Z" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.5"/>
+    <path d="M ${-w/4} -36 C ${-w/8} -44 ${w/8} -44 ${w/4} -36" fill="none" stroke="${sh.f}" stroke-width="4" opacity=".5" stroke-linecap="round"/>
+    <path d="M ${-w*.3} -12 h ${w*.2} M ${w*.08} -8 h ${w*.18}" stroke="${sh.c}" stroke-width="2" opacity=".3" stroke-linecap="round"/>`},
+  bone(sh,w){w=w||200;const kn=18;
+    const cap=(cx,cy)=>`<circle cx="${cx}" cy="${cy-15}" r="${kn}" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.6"/><circle cx="${cx}" cy="${cy-19}" r="${kn*.34}" fill="#FFF8EA" opacity=".35"/><circle cx="${cx}" cy="${cy+15}" r="${kn}" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.6"/>`;
+    return `<rect x="${-w/2}" y="-12" width="${w}" height="24" rx="12" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.6"/>${cap(-w/2+4,0)}${cap(w/2-4,0)}
+    <path d="M ${-w/2+26} -4 H ${w/2-26}" stroke="${sh.f}" stroke-width="4" opacity=".55" stroke-linecap="round"/>`},
+  seg(sh,w,h){w=w||74;h=h||54;
+    return `<path d="M ${-w/2} ${-h/2} V ${h/2} C ${-w/2} ${h/2+w*.24} ${w/2} ${h/2+w*.24} ${w/2} ${h/2} V ${-h/2} Z" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.5"/>
     <ellipse cy="${-h/2}" rx="${w/2}" ry="${w*.24}" fill="${sh.b}" stroke="${sh.c}" stroke-width="1.5"/>
-    <ellipse cy="${-h/2}" rx="${w*.17}" ry="${w*.08}" fill="${SH.bone.a}"/>`},
+    <ellipse cy="${-h/2}" rx="${w*.17}" ry="${w*.08}" fill="${SH.bone.a}"/>
+    <ellipse cx="${-w*.16}" cy="${h*.16}" rx="${w*.1}" ry="${h*.2}" fill="#FFF6E6" opacity=".22"/>`},
   tripe(sh){const rows=[[-96,-22],[-24,-26],[44,-24],[-60,6],[8,4],[80,6]];let hc='';
-    rows.forEach(r=>{for(let c=0;c<5;c++){const x=r[0]+c*30,y=r[1]+Math.abs(c-2)*4;hc+=`<path d="M ${x} ${y} q 8 -11 16 0" fill="none" stroke="${sh.c}" stroke-width="1.4" opacity=".45"/>`}});
-    return `<path d="M -152 6 C -138 -40 -66 -54 0 -50 C 70 -46 132 -30 154 2 C 162 26 122 46 60 48 C -12 50 -112 46 -148 28 C -160 20 -160 12 -152 6 Z" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/>${hc}`},
-  curd(sh,s){s=s||54;return `<rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="8" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.5"/>
-    <rect x="${-s/2+6}" y="${-s/2+6}" width="${s-14}" height="${s*.26}" rx="5" fill="${sh.b}" opacity=".9"/>
-    <path d="M ${-s/4} 2 h ${s/2} M 0 ${-s/5} v ${s*.42}" stroke="${sh.c}" stroke-width="1.1" opacity=".32"/>`},
-  brick(sh,w,h){w=w||190;h=h||96;return `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="4" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/>
-    <rect x="${-w/2+8}" y="${-h/2+8}" width="${w-16}" height="${h-16}" rx="2" fill="none" stroke="${sh.f}" stroke-width="2" opacity=".35"/>
-    <text x="0" y="${h*.16}" text-anchor="middle" font-family="var(--f-d)" font-size="${h*.46}" fill="${sh.f}" opacity=".8">茶</text>`}
+    rows.forEach(r=>{for(let c=0;c<5;c++){const x=r[0]+c*30,y=r[1]+Math.abs(c-2)*4;hc+=`<path d="M ${x} ${y} q 8 -11 16 0" fill="none" stroke="${sh.c}" stroke-width="1.4" opacity=".42"/>`}});
+    return `<path d="M -152 6 C -138 -40 -66 -54 0 -50 C 70 -46 132 -30 154 2 C 162 26 122 46 60 48 C -12 50 -112 46 -148 28 C -160 20 -160 12 -152 6 Z" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.6"/>
+    <path d="M -128 -16 C -80 -40 -10 -44 40 -40" fill="none" stroke="#FFF2E0" stroke-width="3" opacity=".25" stroke-linecap="round"/>${hc}`},
+  curd(sh,s){s=s||54;
+    return `<rect x="${-s/2}" y="${-s/2+3}" width="${s}" height="${s}" rx="8" fill="rgba(31,28,21,.14)"/>
+    <rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="8" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.5"/>
+    <rect x="${-s/2+5}" y="${-s/2+5}" width="${s-12}" height="${s*.24}" rx="4" fill="#FFFDF6" opacity=".75"/>
+    <path d="M ${-s/4} 3 h ${s/2} M ${-s*.06} ${-s*.18} v ${s*.4}" stroke="${sh.c}" stroke-width="1.1" opacity=".3"/>
+    <path d="M ${s*.2} ${-s*.08} l ${s*.14} ${s*.1}" stroke="${sh.c}" stroke-width=".9" opacity=".22"/>`},
+  brick(sh,w,h){w=w||190;h=h||96;
+    return `<rect x="${-w/2}" y="${-h/2+4}" width="${w}" height="${h}" rx="4" fill="rgba(31,28,21,.18)"/>
+    <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="4" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.6"/>
+    <rect x="${-w/2+8}" y="${-h/2+8}" width="${w-16}" height="${h-16}" rx="2" fill="none" stroke="${sh.f}" stroke-width="2" opacity=".3"/>
+    <path d="M ${-w/2+22} ${-h/2+16} h ${w-44}" stroke="#FFF3E0" stroke-width="2" opacity=".18"/>
+    <text x="0" y="${h*.16}" text-anchor="middle" font-family="var(--f-d)" font-size="${h*.46}" fill="${sh.f}" opacity=".82">茶</text>`}
 };
 
 const ANCHOR={board:{x:500,y:392},pot:{x:500,y:418},pan:{x:500,y:423},grill:{x:500,y:418},plate:{x:500,y:428},bowl:{x:500,y:397},hotpot:{x:500,y:408},rack:{x:500,y:238},mold:{x:500,y:414},sunrack:{x:500,y:436}};
 
 const VESSEL={
   board(){return `
-    <ellipse cx="500" cy="514" rx="286" ry="15" fill="rgba(31,28,21,.07)"/>
-    <rect x="246" y="392" width="508" height="86" rx="5" fill="#DCC6A0"/>
-    <rect x="246" y="464" width="508" height="14" rx="5" fill="#C6AC80"/>
+    <ellipse cx="500" cy="520" rx="300" ry="18" fill="rgba(31,28,21,.18)" filter="url(#fBlur8)"/>
+    <rect x="246" y="392" width="508" height="86" rx="5" fill="url(#gWood)"/>
+    <rect x="250" y="396" width="500" height="78" rx="4" fill="#000" filter="url(#fGrain)" opacity=".75"/>
+    <rect x="246" y="464" width="508" height="14" rx="5" fill="url(#gWoodEdge)"/>
     <rect x="246" y="392" width="508" height="86" rx="5" fill="none" stroke="${CINK}" stroke-width="2.4"/>
-    <path d="M 276 410 H 722 M 286 430 H 700 M 268 448 H 640" stroke="rgba(31,28,21,.13)" stroke-width="1.4" fill="none"/>`},
+    <path d="M 256 398 H 744" stroke="#FFF9EC" stroke-width="2.2" opacity=".45" stroke-linecap="round"/>
+    <path d="M 262 482 C 330 486 470 486 540 484" fill="none" stroke="rgba(31,28,21,.18)" stroke-width="2" opacity=".5"/>
+    <path d="M 276 410 H 722 M 286 430 H 700 M 268 448 H 640" stroke="rgba(31,28,21,.14)" stroke-width="1.4" fill="none"/>`},
   pot(st){const l=st.liquid||'#6B5B44';return `
-    <ellipse cx="500" cy="534" rx="168" ry="13" fill="rgba(31,28,21,.1)"/>
-    <path d="M 344 392 C 344 474 380 522 500 522 C 620 522 656 474 656 392 Z" fill="#3E3830" stroke="${CINK}" stroke-width="2.4"/>
-    <path d="M 358 402 C 360 462 390 504 466 514" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="7" stroke-linecap="round"/>
-    <path d="M 330 406 C 306 406 300 430 312 444" fill="none" stroke="${CINK}" stroke-width="9" stroke-linecap="round"/>
-    <path d="M 670 406 C 694 406 700 430 688 444" fill="none" stroke="${CINK}" stroke-width="9" stroke-linecap="round"/>
-    <ellipse cx="500" cy="392" rx="156" ry="27" fill="#4A443A" stroke="${CINK}" stroke-width="2.4"/>
-    <ellipse cx="500" cy="394" rx="138" ry="20" fill="${l}" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/>`},
+    <ellipse cx="500" cy="536" rx="176" ry="16" fill="rgba(31,28,21,.2)" filter="url(#fBlur8)"/>
+    <path d="M 344 392 C 344 474 380 522 500 522 C 620 522 656 474 656 392 Z" fill="url(#gIron)" stroke="${CINK}" stroke-width="2.4"/>
+    <path d="M 357 402 C 359 462 388 506 464 516" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 640 404 C 636 452 612 494 566 513" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 349 404 C 324 404 316 430 330 447" fill="none" stroke="${CINK}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 651 404 C 676 404 684 430 670 447" fill="none" stroke="${CINK}" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="500" cy="392" rx="156" ry="27" fill="url(#gIronRim)" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="394" rx="138" ry="20" fill="${l}" stroke="rgba(0,0,0,.3)" stroke-width="1.2"/>
+    <path d="M 392 390 C 430 380 566 379 616 388" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round"/>`},
   pan(st){return `
-    <ellipse cx="500" cy="500" rx="214" ry="13" fill="rgba(31,28,21,.08)"/>
-    <path d="M 292 420 C 296 462 350 486 500 486 C 650 486 704 462 708 420 Z" fill="#3E3830" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="504" rx="226" ry="16" fill="rgba(31,28,21,.18)" filter="url(#fBlur8)"/>
+    <path d="M 292 420 C 296 462 350 488 500 488 C 650 488 704 462 708 420 Z" fill="url(#gIron)" stroke="${CINK}" stroke-width="2.4"/>
     <path d="M 706 414 L 872 396" stroke="${CINK}" stroke-width="16" stroke-linecap="round"/>
     <path d="M 712 410 L 866 393" stroke="#6B5A44" stroke-width="9" stroke-linecap="round"/>
-    <ellipse cx="500" cy="420" rx="208" ry="34" fill="#4A443A" stroke="${CINK}" stroke-width="2.4"/>
-    <ellipse cx="500" cy="423" rx="188" ry="27" fill="#6E6350"/>`},
-  grill(){let bars='';for(let x=274;x<=726;x+=46)bars+=`<line x1="${x}" y1="418" x2="${x}" y2="452" stroke="${CINK}" stroke-width="4"/>`;
+    <path d="M 720 407 L 862 391" stroke="#9A8763" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+    <path d="M 316 436 C 340 470 396 486 470 488" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="500" cy="420" rx="208" ry="34" fill="url(#gIronRim)" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="423" rx="188" ry="27" fill="url(#gPanIn)"/>
+    <path d="M 372 424 C 420 408 580 408 628 424" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="4" stroke-linecap="round"/>`},
+  grill(){let bars='';for(let x=274;x<=726;x+=46)bars+=`<line x1="${x}" y1="418" x2="${x}" y2="452" stroke="${CINK}" stroke-width="4"/><line x1="${x-1}" y1="419" x2="${x-1}" y2="451" stroke="rgba(255,255,255,.1)" stroke-width="1.2"/>`;
     const cols=['#B4491F','#D0712C','#8E3A22','#C25B22','#7A6A5A'];let em='';
-    for(let i=0;i<14;i++){const x=304+i*30,y=460+(i%3)*5;em+=`<ellipse cx="${x}" cy="${y}" rx="${(10-rnd(i)*3).toFixed(1)}" ry="5.2" fill="${cols[i%4]}" class="pulse" style="animation-delay:${(i%5)*.3}s"/>`}
-    return `<ellipse cx="500" cy="546" rx="246" ry="13" fill="rgba(31,28,21,.08)"/>
-    <rect x="300" y="468" width="38" height="72" rx="4" fill="#3E3830" stroke="${CINK}" stroke-width="2.2"/>
-    <rect x="662" y="468" width="38" height="72" rx="4" fill="#3E3830" stroke="${CINK}" stroke-width="2.2"/>
+    for(let i=0;i<16;i++){const x=300+i*27,y=460+(i%3)*5;em+=`<ellipse cx="${x}" cy="${y}" rx="${(11-rnd(i)*3).toFixed(1)}" ry="5.4" fill="${cols[i%4]}" class="pulse" style="animation-delay:${(i%5)*.3}s"/>`}
+    return `<ellipse cx="500" cy="548" rx="250" ry="16" fill="rgba(31,28,21,.16)" filter="url(#fBlur8)"/>
+    <rect x="300" y="468" width="38" height="72" rx="4" fill="url(#gIron)" stroke="${CINK}" stroke-width="2.2"/>
+    <rect x="662" y="468" width="38" height="72" rx="4" fill="url(#gIron)" stroke="${CINK}" stroke-width="2.2"/>
+    <rect x="304" y="472" width="6" height="62" rx="3" fill="rgba(255,255,255,.14)"/>
     <rect x="268" y="464" width="464" height="14" rx="4" fill="#2E2820"/>
-    ${em}
+    <ellipse cx="500" cy="464" rx="236" ry="24" fill="url(#gGlow)" opacity=".9"/>
+    <g filter="url(#fGlow)">${em}</g>
     <line x1="256" y1="418" x2="744" y2="418" stroke="${CINK}" stroke-width="5" stroke-linecap="round"/>
     <line x1="256" y1="452" x2="744" y2="452" stroke="${CINK}" stroke-width="5" stroke-linecap="round"/>
+    <line x1="262" y1="416" x2="738" y2="416" stroke="rgba(255,255,255,.12)" stroke-width="1.4" stroke-linecap="round"/>
     ${bars}`},
   plate(){return `
-    <ellipse cx="500" cy="488" rx="256" ry="17" fill="rgba(31,28,21,.07)"/>
-    <ellipse cx="500" cy="446" rx="252" ry="62" fill="#F1E7D2" stroke="${CINK}" stroke-width="2.4"/>
-    <ellipse cx="500" cy="446" rx="234" ry="55" fill="none" stroke="rgba(31,28,21,.12)" stroke-width="1.4"/>
-    <ellipse cx="500" cy="440" rx="196" ry="44" fill="#FBF5E6" stroke="rgba(31,28,21,.22)" stroke-width="1.4"/>`},
+    <ellipse cx="500" cy="492" rx="262" ry="20" fill="rgba(31,28,21,.16)" filter="url(#fBlur8)"/>
+    <ellipse cx="500" cy="446" rx="252" ry="62" fill="url(#gCeramic)" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="446" rx="234" ry="55" fill="none" stroke="rgba(31,28,21,.14)" stroke-width="1.4"/>
+    <ellipse cx="500" cy="440" rx="196" ry="44" fill="url(#gCeramicIn)" stroke="rgba(31,28,21,.22)" stroke-width="1.4"/>
+    <path d="M 322 420 C 356 396 430 384 500 383" fill="none" stroke="#FFFFFF" stroke-width="5" opacity=".5" stroke-linecap="round"/>
+    <path d="M 596 470 C 650 462 692 448 712 432" fill="none" stroke="rgba(31,28,21,.09)" stroke-width="4" stroke-linecap="round"/>`},
   bowl(st){const l=st.liquid||'#C79A63';return `
-    <ellipse cx="500" cy="494" rx="118" ry="11" fill="rgba(31,28,21,.08)"/>
-    <path d="M 388 394 C 392 456 432 490 500 490 C 568 490 608 456 612 394 Z" fill="#F1E7D2" stroke="${CINK}" stroke-width="2.4"/>
-    <path d="M 404 404 C 410 446 440 472 486 480" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="7" stroke-linecap="round" opacity=".5"/>
-    <ellipse cx="500" cy="394" rx="112" ry="23" fill="#E6DAC0" stroke="${CINK}" stroke-width="2.4"/>
-    <ellipse cx="500" cy="396" rx="99" ry="17" fill="${l}" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/>`},
+    <ellipse cx="500" cy="498" rx="126" ry="14" fill="rgba(31,28,21,.18)" filter="url(#fBlur8)"/>
+    <path d="M 388 394 C 392 456 432 492 500 492 C 568 492 608 456 612 394 Z" fill="url(#gCeramic)" stroke="${CINK}" stroke-width="2.4"/>
+    <path d="M 402 404 C 408 446 438 474 486 482" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+    <path d="M 596 400 C 592 440 570 470 534 484" fill="none" stroke="rgba(31,28,21,.1)" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="500" cy="394" rx="112" ry="23" fill="url(#gCeramicRim)" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="396" rx="99" ry="17" fill="${l}" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>
+    <path d="M 424 392 C 452 384 548 384 576 392" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2.6" stroke-linecap="round"/>`},
   hotpot(st){const l=st.liquid||'#D8BE91';return `
-    <ellipse cx="500" cy="528" rx="170" ry="13" fill="rgba(31,28,21,.1)"/>
-    <path d="M 322 392 C 322 466 378 508 500 508 C 622 508 678 466 678 392 Z" fill="#B98B4A" stroke="${CINK}" stroke-width="2.4"/>
-    <path d="M 342 408 C 346 458 384 490 448 500" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+    <ellipse cx="500" cy="530" rx="180" ry="16" fill="rgba(31,28,21,.2)" filter="url(#fBlur8)"/>
+    <path d="M 322 392 C 322 466 378 508 500 508 C 622 508 678 466 678 392 Z" fill="url(#gCopper)" stroke="${CINK}" stroke-width="2.4"/>
+    <path d="M 344 406 C 348 456 386 492 450 502" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 662 400 C 660 444 632 484 584 500" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6" stroke-linecap="round"/>
     <path d="M 320 400 C 292 400 286 428 300 444" fill="none" stroke="${CINK}" stroke-width="10" stroke-linecap="round"/>
     <path d="M 680 400 C 708 400 714 428 700 444" fill="none" stroke="${CINK}" stroke-width="10" stroke-linecap="round"/>
-    <ellipse cx="500" cy="392" rx="178" ry="30" fill="#C99A56" stroke="${CINK}" stroke-width="2.4"/>
-    <ellipse cx="500" cy="394" rx="160" ry="24" fill="${l}" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>
-    <path d="M 476 392 L 486 244 L 514 244 L 524 392 Z" fill="#D9AE6A" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="392" rx="178" ry="30" fill="url(#gCopperRim)" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="394" rx="160" ry="24" fill="${l}" stroke="rgba(0,0,0,.24)" stroke-width="1.2"/>
+    <path d="M 380 390 C 424 378 570 378 620 388" fill="none" stroke="rgba(255,255,255,.34)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 476 392 L 486 244 L 514 244 L 524 392 Z" fill="url(#gCopperLid)" stroke="${CINK}" stroke-width="2.4"/>
+    <path d="M 494 384 V 250" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-linecap="round"/>
     <ellipse cx="500" cy="244" rx="16" ry="5" fill="#6B4A2A" stroke="${CINK}" stroke-width="2"/>`},
   rack(){return `
-    <ellipse cx="500" cy="548" rx="230" ry="11" fill="rgba(31,28,21,.07)"/>
+    <ellipse cx="500" cy="550" rx="236" ry="13" fill="rgba(31,28,21,.14)" filter="url(#fBlur8)"/>
     <line x1="296" y1="540" x2="296" y2="196" stroke="${CINK}" stroke-width="7" stroke-linecap="round"/>
     <line x1="704" y1="540" x2="704" y2="196" stroke="${CINK}" stroke-width="7" stroke-linecap="round"/>
+    <line x1="293" y1="530" x2="293" y2="210" stroke="rgba(255,255,255,.14)" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="701" y1="530" x2="701" y2="210" stroke="rgba(255,255,255,.14)" stroke-width="1.6" stroke-linecap="round"/>
     <line x1="272" y1="200" x2="728" y2="200" stroke="${CINK}" stroke-width="8" stroke-linecap="round"/>
+    <line x1="276" y1="197" x2="724" y2="197" stroke="rgba(255,255,255,.16)" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M 296 540 H 268 M 704 540 H 732" stroke="${CINK}" stroke-width="6" stroke-linecap="round"/>`},
   mold(){return `
-    <ellipse cx="500" cy="506" rx="196" ry="13" fill="rgba(31,28,21,.08)"/>
-    <rect x="346" y="396" width="308" height="86" rx="6" fill="#DCC6A0" stroke="${CINK}" stroke-width="2.4"/>
-    <rect x="346" y="468" width="308" height="14" rx="6" fill="#C6AC80"/>
-    <ellipse cx="420" cy="412" rx="40" ry="12" fill="#C3A87B" stroke="${CINK}" stroke-width="1.5"/>
-    <ellipse cx="500" cy="412" rx="40" ry="12" fill="#C3A87B" stroke="${CINK}" stroke-width="1.5"/>
-    <ellipse cx="580" cy="412" rx="40" ry="12" fill="#C3A87B" stroke="${CINK}" stroke-width="1.5"/>`},
+    <ellipse cx="500" cy="510" rx="204" ry="16" fill="rgba(31,28,21,.18)" filter="url(#fBlur8)"/>
+    <rect x="346" y="396" width="308" height="86" rx="6" fill="url(#gWood)"/>
+    <rect x="350" y="400" width="300" height="78" rx="5" fill="#000" filter="url(#fGrain)" opacity=".7"/>
+    <rect x="346" y="468" width="308" height="14" rx="6" fill="url(#gWoodEdge)"/>
+    <rect x="346" y="396" width="308" height="86" rx="6" fill="none" stroke="${CINK}" stroke-width="2.4"/>
+    <path d="M 354 402 H 646" stroke="#FFF9EC" stroke-width="2" opacity=".4" stroke-linecap="round"/>
+    <ellipse cx="420" cy="412" rx="40" ry="12" fill="#BFA374" stroke="${CINK}" stroke-width="1.5"/>
+    <ellipse cx="500" cy="412" rx="40" ry="12" fill="#BFA374" stroke="${CINK}" stroke-width="1.5"/>
+    <ellipse cx="580" cy="412" rx="40" ry="12" fill="#BFA374" stroke="${CINK}" stroke-width="1.5"/>
+    <ellipse cx="420" cy="409" rx="34" ry="8" fill="rgba(31,28,21,.12)"/>
+    <ellipse cx="500" cy="409" rx="34" ry="8" fill="rgba(31,28,21,.12)"/>
+    <ellipse cx="580" cy="409" rx="34" ry="8" fill="rgba(31,28,21,.12)"/>`},
   sunrack(){return `
-    <ellipse cx="500" cy="508" rx="238" ry="14" fill="rgba(31,28,21,.07)"/>
-    <ellipse cx="500" cy="442" rx="236" ry="66" fill="#E2CFA6" stroke="${CINK}" stroke-width="2.4"/>
-    <ellipse cx="500" cy="434" rx="202" ry="52" fill="#EBDCB8" stroke="rgba(31,28,21,.2)" stroke-width="1.4"/>
-    <path d="M 330 434 C 382 470 618 470 670 434 M 370 458 C 420 484 580 484 630 458" fill="none" stroke="rgba(31,28,21,.13)" stroke-width="1.2"/>`}
+    <ellipse cx="500" cy="512" rx="246" ry="17" fill="rgba(31,28,21,.17)" filter="url(#fBlur8)"/>
+    <ellipse cx="500" cy="442" rx="236" ry="66" fill="url(#gBamboo)" stroke="${CINK}" stroke-width="2.4"/>
+    <ellipse cx="500" cy="434" rx="202" ry="52" fill="#F0E1BE" stroke="rgba(31,28,21,.2)" stroke-width="1.4"/>
+    <path d="M 330 434 C 382 470 618 470 670 434 M 370 458 C 420 484 580 484 630 458" fill="none" stroke="rgba(31,28,21,.13)" stroke-width="1.2"/>
+    <path d="M 320 414 C 380 386 620 386 680 414" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>`}
 };
 
 const CONTENT={
@@ -941,7 +1051,7 @@ const FX={
     const sc=o.v==='grill'?.8:1;
     return [-96,-32,32,96].map((x,i)=>`<g ${G(a.x+x,by,0,sc)}><path class="fl" style="animation-delay:${i*.13}s" d="M 0 0 C -16 -20 -10 -38 2 -54 C 6 -40 20 -32 18 -16 C 17 -6 10 0 0 0 Z" fill="#D9743A"/>
       <path class="fl" style="animation-delay:${i*.13+.08}s" d="M 0 -2 C -8 -14 -4 -24 2 -32 C 4 -24 10 -20 9 -10 C 9 -5 5 -2 0 -2 Z" fill="#F0AE62"/></g>`).join('')},
-  steam(a,o){const y0=a.y-46;return [-74,0,74].map((x,i)=>`<path class="steam" style="animation-delay:${i*.9}s" d="M ${a.x+x} ${y0} q -16 -26 0 -52 q 16 -26 0 -52"/>`).join('')},
+  steam(a,o){const y0=a.y-46;return `<ellipse cx="${a.x}" cy="${y0-40}" rx="120" ry="70" fill="url(#gGlow)" opacity=".16"/>`+[-74,0,74].map((x,i)=>`<path class="steam" filter="url(#fBlur3)" style="animation-delay:${i*.9}s" d="M ${a.x+x} ${y0} q -16 -26 0 -52 q 16 -26 0 -52"/>`).join('')},
   knife(a,o){
     return `<g><g class="fx-knife" transform="translate(${a.x-46},${a.y-158}) rotate(22)">
       <path d="M 0 -16 L 128 -16 L 172 -4 L 172 16 L 0 16 Z" fill="#DDD7C5" stroke="${CINK}" stroke-width="2.2" stroke-linejoin="round"/>
@@ -986,9 +1096,9 @@ function workSVG(){
   const sh=SH[st.shade]||SH.raw;
   const vessel=(VESSEL[st.v]||VESSEL.board)(st);
   const content=(st.c&&st.c!=='none')?(CONTENT[st.c]||(()=>''))(a,sh,st):'';
-  return `<g class="anim2">${back}</g>
+  return SK_DEFS+`<g class="anim2">${back}</g>
     <g class="anim" style="animation-delay:.02s">${vessel}</g>
-    <g class="anim" style="animation-delay:.09s">${content}</g>
+    <g class="anim" style="animation-delay:.09s" filter="url(#fDrop)">${content}</g>
     <g class="anim2" style="animation-delay:.14s">${front}</g>`;
 }
 
@@ -1020,7 +1130,7 @@ function introHTML(){
   return `<div class="p-head"><span class="p-num">图版说明</span><span class="p-tag">NOTE</span></div>
     <p class="lead">一头牛，站在锡林郭勒的草场上。</p>
     <p class="p-desc">它吃下的沙葱、莜麦、胡麻、砖茶，最后都进了人的盘子。蒙古族把食物分作白食（察干伊德）与红食（乌兰伊德），炒米、面食一类又常单列，称“棕食”。一头牛，恰好横跨这三类。</p>
-    <div class="stats"><div><b>13</b><span>部位</span></div><div><b>14</b><span>道菜</span></div><div><b>19</b><span>种草料</span></div><div><b>5</b><span>桌席面</span></div></div>
+    <div class="stats"><div><b>13</b><span>部位</span></div><div><b>14</b><span>道菜</span></div><div><b>21</b><span>种草料</span></div><div><b>5</b><span>桌席面</span></div></div>
     <div class="sec-k">索引 <i>INDEX</i></div>
     <div class="idx">${CUTS.map(c=>`<button class="${c.cls}" data-cut="${c.id}"><i>${c.num}</i>${c.name}</button>`).join('')}</div>
     <div class="sec-k">怎么用 <i>HOW</i></div>
@@ -1111,7 +1221,7 @@ function renderStage(){
   if(cowMode){$('#gWork').innerHTML='';cap.classList.remove('on');
     hint.innerHTML='<i>1</i>点牛身上的数字，或右侧索引，选一个部位';hint.classList.add('on');
     $('#figK').textContent='图 01';$('#figT').textContent='一头草原牛，侧视';
-    $('#figS').textContent='十三个可食部位 · 点身上的数字，或点右侧索引';
+    $('#figS').textContent='十三个可食部位 · 点数字或右侧索引 · 牛脚边的草也能点';
   }else{
     $('#gWork').innerHTML=workSVG();
     const d=DISH[S.dish], c=CUT[S.cut], n=d.steps.length;
@@ -1175,13 +1285,14 @@ function forageHTML(){
       <div class="fcard-h">${glyph(f.kind)}<span class="fnum">${String(FORAGE_IDS.indexOf(id)+1).padStart(2,'0')}</span></div>
       <h3>${f.n}<span>${f.latin}</span></h3>
       <div class="fmeta"><b>${ORIG_LABEL[f.orig]}</b>${f.fam}${f.g?' · '+f.g:''}</div>
+      <div class="fhab">${f.hab||''}</div>
       <p>${f.note}</p>
       <div class="fuse">入菜 ${uses.length?uses.map(k=>`<button data-dish="${k}">${DISH[k].name}</button>`).join(''):'<span>—</span>'}</div>
     </article>`}).join('');
   return `<div class="sheet-in">
-    <div class="vh"><h2>草料谱</h2><p>这头牛吃下的，和这桌菜用掉的十九株——<br/>有野生的，有种的，也有走了千里路来的。</p><span class="vh-r">PL. 02 — FORAGE</span></div>
+    <div class="vh"><h2>草料谱</h2><p>这头牛吃下的，和这桌菜用掉的二十一株——<br/>有野生的，有种的，也有走了千里路来的。</p><span class="vh-r">PL. 02 — FORAGE</span></div>
     <p class="vlead">把配菜、香料、主食一起当“草料”看，一盘菜的来处就露出来了：哪一株长在隔壁草场，哪一株是明代才传进来的，哪一株要过黄河、出长江。</p>
-    <div class="filters">${[['all','全部 19'],['wild','野生'],['grown','栽培'],['brought','远来'],['mineral','矿物']].map(p=>`<button data-filter="${p[0]}" aria-pressed="${S.filter===p[0]}">${p[1]}</button>`).join('')}</div>
+    <div class="filters">${[['all','全部 21'],['wild','野生'],['grown','栽培'],['brought','远来'],['mineral','矿物']].map(p=>`<button data-filter="${p[0]}" aria-pressed="${S.filter===p[0]}">${p[1]}</button>`).join('')}</div>
     <div class="fgrid">${cards}</div>
   </div>`;
 }
@@ -1206,7 +1317,7 @@ function guideHTML(){
     <div class="vh"><h2>凡例</h2><p>这张网页是怎么做出来的、数据从哪来、还差什么。</p><span class="vh-r">PL. 04 — NOTES</span></div>
     <div class="guide">
       <div>
-        <p class="vlead" style="margin-top:0">它是一个数据集的一张视图。数据只有四样东西：一头牛身上的十三个部位、十四道菜、十九种草料（含盐与砖茶）、五桌席面。网页不解释菜谱，只把“草料 → 牛 → 部位 → 工法 → 菜 → 席”这条链摊开给人看。</p>
+        <p class="vlead" style="margin-top:0">它是一个数据集的一张视图。数据只有四样东西：一头牛身上的十三个部位、十四道菜、二十一种草料（含盐与砖茶）、五桌席面。网页不解释菜谱，只把“草料 → 牛 → 部位 → 工法 → 菜 → 席”这条链摊开给人看。</p>
         <h3>三条线索</h3>
         <ol>
           <li><b>物性</b>：生 → 熟 → 藏。每道工序都标着这块肉此刻在哪儿。风干牛肉干走到“藏”，涮肉停在“熟”——同一头牛身上，时间被分成两种。</li>
@@ -1216,7 +1327,7 @@ function guideHTML(){
         <h3>数据</h3>
         <table class="schema"><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody>
           <tr><td>部位 → 菜</td><td>十三个部位，每个一至两道菜</td></tr>
-          <tr><td>菜 → 草料</td><td>十四道菜共用十九种草料，可双向检索</td></tr>
+          <tr><td>菜 → 草料</td><td>十四道菜共用二十一种草料，可双向检索</td></tr>
           <tr><td>菜 → 搭配</td><td>同席出现的菜与配角（炒米、焙子、韭菜花酱……）</td></tr>
           <tr><td>席 → 菜</td><td>五桌席面及其味觉结构</td></tr>
         </tbody></table>
@@ -1279,6 +1390,7 @@ function showPop(id,rect){
   pop.innerHTML=`<button class="pop-x" data-act="closepop" aria-label="关闭">×</button>
     <div class="pop-h"><b>${f.n}</b><span>${f.fam} · ${ORIG_LABEL[f.orig]}</span></div>
     <div class="pop-l">${f.latin}${f.g?' · '+f.g:''}</div>
+    <div class="pop-l" style="margin-top:2px">${f.hab||''}</div>
     <p class="pop-p">${f.note}</p>
     <div class="pop-u"><em>入菜</em>${uses.length?uses.map(k=>`<button class="chip" data-dish="${k}">${DISH[k].name}</button>`).join(''):'<span style="font-size:11.5px;color:var(--muted)">还没有菜用到它</span>'}</div>`;
   pop.hidden=false;

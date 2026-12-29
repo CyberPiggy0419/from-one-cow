@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>iframe{width:800px;height:600px;border:0}</style></head>
+<body><iframe id="f"></iframe><pre id="out"></pre><script>
+(async function(){
+  const html=await (await fetch('../index.html')).text();
+  const f=document.getElementById('f'), d=f.contentDocument;
+  d.open(); d.write(html.replace('<head>','<head><base href="../">')); d.close();
+  await new Promise(r=>setTimeout(r,400));
+  const api=f.contentWindow.ONE_COW;
+  const out={CUTS:api.CUTS.map(c=>({id:c.id,num:c.num,name:c.name,alias:c.alias,cls:c.cls,dishes:c.dishes})),
+    DISH:Object.fromEntries(Object.entries(api.DISH).map(([k,v])=>[k,{cut:v.cut,name:v.name,mn:v.mn,tag:v.tag,blurb:v.blurb,forage:v.forage,pairs:v.pairs,steps:v.steps.map(s=>({vb:s.vb,label:s.label}))}])),
+    FORAGE:Object.fromEntries(Object.entries(api.FORAGE).map(([k,v])=>[k,{n:v.n,latin:v.latin,fam:v.fam,orig:v.orig,hab:v.hab,use:v.use,note:v.note}])),
+    SIDE:api.SIDE,TABLE:api.TABLE};
+  document.getElementById('out').textContent=JSON.stringify(out);
+})();
+</script></body></html>
