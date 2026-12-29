@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}iframe{width:var(--w,1440px);height:var(--h,900px);border:0;display:block}</style></head>
+<!DOCTYPE html><html><head><meta charset="utf-8"><base href="../"><style>html,body{margin:0;overflow:hidden}iframe{width:var(--w,1440px);height:var(--h,900px);border:0;display:block}</style></head>
 <body><script>
 (async function(){
   const p=new URLSearchParams(location.search);
@@ -6,7 +6,7 @@
   const f=document.createElement('iframe');
   f.style.width=(p.get('w')||1440)+'px'; f.style.height=(p.get('h')||900)+'px';
   document.body.appendChild(f);
-  const d=f.contentDocument; d.open(); d.write(html); d.close();
+  const d=f.contentDocument; d.open(); d.write(html.replace('<head>','<head><base href="../">')); d.close();
   await new Promise(r=>setTimeout(r,250));
   const w=f.contentWindow, api=w.ONE_COW;
   if(p.get('cut')) api.pickCut(p.get('cut'), p.get('dish')||null);

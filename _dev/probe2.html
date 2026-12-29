@@ -6,7 +6,7 @@
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   try{
     const html=await (await fetch('../index.html')).text();
-    const f=document.getElementById('f'); const d=f.contentDocument; d.open(); d.write(html); d.close();
+    const f=document.getElementById('f'); const d=f.contentDocument; d.open(); d.write(html.replace('<head>','<head><base href="../">')); d.close();
     await sleep(300);
     const w=f.contentWindow, api=w.ONE_COW, q=s=>d.querySelector(s), qa=s=>[...d.querySelectorAll(s)];
     let bad=0;
@@ -53,6 +53,8 @@
           if(!q('#gWork')||!q('#gWork').innerHTML.length){log('FAIL empty stage '+dk+' '+s);bad++}
         }
         if(!q('.dish-name')||q('.dish-name').textContent.trim()!==api.DISH[dk].name){log('FAIL dish card '+dk);bad++}
+        const pic=q('.dish-pic img');
+        if(!pic||!pic.complete||pic.naturalWidth<600){log('FAIL dish photo '+dk+' '+(pic?pic.naturalWidth:'noimg'));bad++}
         if(!q('.dbar')||qa('.dbar button').length!==n){log('FAIL dbar '+dk);bad++}
         // review step via dbar
         qa('.dbar button')[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
@@ -68,6 +70,8 @@
       if(q('#app').dataset.view!==v){log('FAIL view '+v);bad++}
     }
     log('views ok');
+    const cowImg=qa('#gCow image')[0];
+    log('cow photo: '+(cowImg?cowImg.getAttribute('href'):'none'));
     // 3b. rail forage popover
     const rf=qa('#railList [data-forage]');
     log('rail forage: '+rf.length);

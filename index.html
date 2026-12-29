@@ -85,7 +85,8 @@ body::after{
 .caption.on{opacity:1}
 
 /* cow drawing */
-.cow-body{fill:#F4EDDD}
+.cow-photo{filter:none}
+.plate-line{fill:none;stroke:var(--ink);stroke-width:2;opacity:.8}
 .cow-line{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
 .patch{fill:#2E2A24}
 .blaze{fill:#F4EDDD}
@@ -117,12 +118,13 @@ body::after{
 .hit .tail-hit{fill:none;stroke:transparent;stroke-width:28;stroke-linecap:round}
 
 .region{fill:transparent;stroke:none;cursor:pointer;transition:fill .18s ease;outline:none}
-.region:hover{fill:rgba(196,92,44,.16)}
+.region:hover{fill:rgba(178,72,36,.2)}
 .r-meat:hover,.r-meat:focus-visible{fill:rgba(162,69,42,.17)}
 .r-meat.sel{fill:rgba(162,69,42,.34)}
 .r-milk:hover,.r-milk:focus-visible{fill:rgba(169,130,47,.2)}
 .r-milk.sel{fill:rgba(169,130,47,.4)}
-.region.sel{fill:rgba(196,92,44,.2);stroke:#B4542C;stroke-width:1.6;stroke-dasharray:6 5}
+.region.sel{fill:rgba(178,72,36,.26);stroke:rgba(255,250,240,.9);stroke-width:2;stroke-dasharray:7 6}
+.region.r-milk:hover,.region.r-milk.sel{fill:rgba(196,150,52,.3)}
 .mk{cursor:pointer;outline:none}
 .mk circle{fill:var(--paper-3);stroke:var(--ink);stroke-width:1.6;transition:fill .16s,stroke .16s}
 .mk text{font:600 10.5px var(--f-m);text-anchor:middle;fill:var(--ink-2);pointer-events:none;transition:fill .16s}
@@ -280,6 +282,11 @@ button:disabled{cursor:default}
 .dbar button.on{background:var(--rust);border-color:var(--rust);color:#FFF8EE}
 .dbar i{font-style:normal;color:var(--faint);font-size:11px}
 .dbar-k{font-family:var(--f-body);font-size:10.5px;letter-spacing:.04em;color:var(--faint)}
+.dish-pic{margin:12px 0 0;border:1px solid var(--rule);background:var(--paper-3);padding:6px;position:relative}
+.dish-pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.94) contrast(1.02)}
+.dish-pic::after{content:"";position:absolute;inset:6px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(31,28,21,.12)}
+.dish-pic figcaption{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--muted);margin-top:5px;letter-spacing:.04em}
+.dish-pic figcaption i{font-style:normal;color:var(--faint)}
 .dish+.sec-k{margin-top:18px}
 .btn-ghost{margin-top:14px;background:none;border:1px solid var(--ink);padding:6px 14px;font-size:12.5px;letter-spacing:.06em;cursor:pointer;border-radius:2px;transition:.16s}
 .btn-ghost:hover{background:var(--ink);color:var(--paper-3)}
@@ -467,52 +474,40 @@ button:disabled{cursor:default}
    ============================================================ */
 
 /* 牛身轮廓（viewBox 1000×620，头朝左） */
-const BODY_D="M 78 252 C 78 242 84 234 96 226 C 112 214 132 204 152 198 C 172 191 190 187 206 188 C 244 186 296 184 350 190 C 412 196 470 202 530 204 C 600 206 660 206 702 208 C 742 210 778 214 796 222 C 814 230 824 248 826 270 C 828 290 820 308 808 322 C 796 336 786 354 782 374 C 778 390 776 402 774 414 C 772 446 768 494 764 556 L 706 556 C 706 512 708 470 704 438 C 702 422 698 412 692 402 C 668 392 636 384 600 380 C 540 374 480 370 432 366 C 408 364 382 356 364 344 C 354 372 346 402 344 432 C 342 470 339 512 336 556 L 270 556 C 268 520 266 486 264 454 C 262 428 256 404 248 386 C 242 370 238 354 236 340 C 228 326 218 316 208 306 C 192 312 170 314 148 312 C 126 310 106 304 96 294 C 90 286 78 270 78 252 Z";
-const FAR_F="M 234 316 L 302 316 L 300 542 L 238 542 Z";
-const FAR_H="M 664 330 L 726 330 L 724 542 L 664 542 Z";
-const UDDER_D="M 638 378 C 634 400 638 420 648 429 C 660 436 684 436 694 429 C 702 420 704 400 700 378 Z";
-const TAIL_D="M 800 222 C 818 240 826 280 822 330 C 819 374 813 412 807 444";
-/* 荷斯坦花斑：裁在牛身里，越界自动切掉 */
-const PATCHES=[
- "M 232 226 C 252 210 288 204 320 212 C 348 220 366 240 372 268 C 378 296 368 330 344 350 C 320 370 286 376 262 360 C 242 346 230 320 226 292 C 222 270 224 240 232 226 Z",
- "M 404 210 C 440 200 492 202 524 216 C 554 230 566 256 556 280 C 544 306 506 318 470 310 C 434 302 410 276 402 248 C 398 232 398 218 404 210 Z",
- "M 470 306 C 508 296 556 302 586 320 C 612 336 614 360 590 372 C 560 386 514 382 486 364 C 462 348 454 324 470 306 Z",
- "M 706 220 C 744 212 784 220 804 240 C 822 258 826 288 814 310 C 802 332 774 342 748 334 C 724 326 706 302 700 274 C 696 252 698 230 706 220 Z",
- "M 132 214 C 148 206 172 204 190 210 C 202 218 208 232 206 246 C 202 262 186 272 168 272 C 148 272 132 262 126 244 C 121 232 124 220 132 214 Z"
-];
-const BLAZE="M 152 192 C 136 202 118 218 106 236 C 101 243 95 241 96 233 C 106 212 128 196 150 187 Z";
+/* 牛的实拍照片（Pexels 免费授权，见 CREDITS.md） */
+const COW_IMG="assets/cow.jpg";
 
 const CUTS=[
   {id:'head',num:'01',name:'牛头',alias:'脸肉 · 舌 · 耳',cls:'meat',dishes:['face'],
    desc:'皮、肉、筋、胶质长在一处。毛要燎，缝要洗，火要匀——一头牛身上最费手的部位。',
-   mk:[128,268],d:'M 28 100 L 198 92 C 222 134 236 184 240 230 C 244 262 236 290 224 316 L 224 360 L 28 400 Z'},
+   e:[372,300,90,84],mk:[372,300]},
   {id:'neck',num:'02',name:'牛脖',alias:'颈肉',cls:'meat',dishes:['pie'],
    desc:'颈肉筋多油少，活动量大。剁成馅最合适：粗纤维在刀下变成黏性。',
-   mk:[256,246],d:'M 198 100 L 352 100 L 380 420 L 198 420 Z'},
+   e:[455,282,44,82],mk:[455,282]},
   {id:'chuck',num:'03',name:'上脑',alias:'肩背 · 肩胛上',cls:'meat',dishes:['hotpot'],
    desc:'肩背之间那块肥瘦相间的肉，油花像霜。切薄片，在沸汤里一晃就熟。',
-   mk:[386,232],d:'M 342 100 L 470 100 L 484 400 L 356 400 Z'},
+   e:[520,282,56,82],mk:[520,282]},
   {id:'loin',num:'04',name:'外脊',alias:'西冷 · 背最长肌',cls:'meat',dishes:['steak','hotpot'],
    desc:'沿着脊背最长的一条肉，嫩、形整、结缔组织少。草原上过去多切条做肉干，如今也切厚片来煎。',
-   mk:[540,216],d:'M 460 100 L 690 100 L 690 262 L 470 250 Z'},
+   e:[642,272,86,60],mk:[642,272]},
   {id:'rib',num:'05',name:'牛肋',alias:'肋条 · 排骨',cls:'meat',dishes:['ribs'],
    desc:'肋骨之间的条肉，油花密，贴骨处最香；筋膜遇火收缩，把肉往骨头上收。',
-   mk:[562,306],d:'M 466 244 L 690 252 L 700 386 L 470 378 Z'},
+   e:[616,376,80,58],mk:[616,376]},
   {id:'brisket',num:'06',name:'牛腩',alias:'腹肋 · 胸腹肉',cls:'meat',dishes:['stew'],
    desc:'腹部的肉，一层筋膜一层油。久炖不柴，越炖越软，汤汁也最厚。',
-   mk:[466,344],d:'M 350 366 L 700 376 L 730 470 L 336 470 Z'},
+   e:[496,424,70,52],mk:[496,424]},
   {id:'rump',num:'07',name:'牛后腿',alias:'臀腿 · 米龙',cls:'meat',dishes:['borts'],
    desc:'臀腿肌，纤维粗长、脂肪少。正因为它干、它瘦，才经得起风吹七日。',
-   mk:[740,286],d:'M 678 96 L 960 96 L 960 620 L 700 620 L 700 390 L 680 258 Z'},
+   e:[742,338,80,92],mk:[742,338]},
   {id:'shank',num:'08',name:'牛腱',alias:'前腿腱子 · 金钱腱',cls:'meat',dishes:['braise'],
    desc:'腿上的腱子，筋络贯穿，切开是一朵花。卤透放凉，筋变透明。',
-   mk:[302,470],d:'M 226 330 L 372 330 L 372 620 L 226 620 Z'},
+   e:[516,560,44,72],mk:[516,560]},
   {id:'tail',num:'09',name:'牛尾',alias:'尾 · 尾骨',cls:'meat',dishes:['tailstew'],
    desc:'骨多肉少，胶质厚。没有别的做法，只有久炖。',
-   mk:[830,350]},
+   e:[776,450,28,86],mk:[776,450]},
   {id:'udder',num:'10',name:'牛乳',alias:'白食之源 · 奶',cls:'milk',dishes:['milk','curd'],
    desc:'一头奶牛一天两挤。奶先成茶，再成豆腐；白食（察干伊德）从这一处开始。',
-   mk:[672,412]},
+   e:[692,468,40,40],mk:[692,468]},
   {id:'tripe',num:'11',name:'牛肚',alias:'瘤胃 · 毛肚',cls:'offal',dishes:['tripe'],
    desc:'第一个胃，内壁一层层褶皱最挂汤。洗不净就全是味，洗净了就是脆。',
    mk:null},
@@ -753,61 +748,14 @@ const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
 const G=(x,y,r,s)=>`transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${r||0})${s?` scale(${s})`:''}"`;
 
 /* ---------------- 牛 ---------------- */
-function ringSVG(){
-  const cx=500,cy=296,r=262;let t='';
-  for(let i=0;i<72;i++){const a=i*5*Math.PI/180,r1=(i%6===0)?250:258,r2=262;
-    t+=`<line class="tk" x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}"/>`}
-  return `<circle cx="${cx}" cy="${cy}" r="${r}"/>${t}`;
-}
-function grassSVG(){
-  let s=`<line x1="14" y1="560" x2="986" y2="560" stroke="rgba(31,28,21,.22)" stroke-width="1.2"/>`;
-  for(let i=0;i<44;i++){
-    const x=22+i*22+rnd(i)*12, h=5+rnd(i+7)*11, lean=(rnd(i+3)-.5)*8;
-    s+=`<line x1="${x.toFixed(1)}" y1="560" x2="${(x+lean).toFixed(1)}" y2="${(560-h).toFixed(1)}"/>`;
-  }
-  return s;
-}
-function hidePop(){const p=$('#pop');if(p)p.hidden=true;}
-function cowDetails(){
-  return `
-  <path class="udder-v" d="${UDDER_D}"/>
-  <path class="teat" d="M 652 428 q -4 18 6 21 q 10 -5 6 -21 z"/>
-  <path class="teat" d="M 682 430 q -4 18 6 21 q 10 -5 6 -21 z"/>
-  <g class="hit" data-cut="udder"><path d="${UDDER_D}"/><path d="M 652 428 q -4 18 6 21 q 10 -5 6 -21 z"/><path d="M 682 430 q -4 18 6 21 q 10 -5 6 -21 z"/></g>
-  <path class="tail" d="${TAIL_D}"/>
-  <ellipse class="tuft" cx="806" cy="458" rx="7" ry="16"/>
-  <g class="hit" data-cut="tail"><path class="tail-hit" d="${TAIL_D}"/><circle cx="806" cy="458" r="22"/></g>
-  <path class="horn" d="M 218 192 C 216 172 206 158 190 150 C 182 145 177 154 185 158 C 199 166 206 178 208 196 Z"/>
-  <path class="horn" d="M 204 194 C 200 176 188 162 170 156 C 162 152 158 161 166 165 C 180 172 188 184 192 200 Z"/>
-  <path class="ear" d="M 204 208 C 222 202 246 208 262 222 C 252 236 224 240 204 232 Z"/>
-  <path class="earline" d="M 216 216 C 230 216 244 220 254 224"/>
-  <path class="muzzle" d="M 80 252 C 86 246 100 245 108 252 C 114 262 112 278 103 288 C 95 296 86 292 82 282 C 79 272 78 262 80 252 Z"/>
-  <circle class="eye-w" cx="152" cy="234" r="6.4"/>
-  <circle class="eye" cx="152" cy="234" r="3.9"/><circle class="eye-hi" cx="154" cy="232" r="1.4"/>
-  <ellipse class="nostril" cx="92" cy="266" rx="5" ry="3.4" transform="rotate(-18 92 266)"/>
-  <path class="mouth" d="M 86 286 C 96 292 110 295 124 293"/>
-  <path class="hoof" d="M 272 532 H 334 L 336 556 H 266 Z"/>
-  <path class="hoof" d="M 708 532 H 762 L 764 556 H 702 Z"/>
-  <path d="M 304 534 V 554 M 736 534 V 554" stroke="rgba(250,246,236,.28)" stroke-width="1.6"/>`;
-}
 function buildCow(){
-  const regions=CUTS.filter(c=>c.d).map(c=>`<path class="region r-${c.cls}" d="${c.d}" data-cut="${c.id}" tabindex="0" role="button" aria-label="${c.name}"/>`).join('');
+  const regions=CUTS.filter(c=>c.e).map(c=>`<ellipse class="region r-${c.cls}" cx="${c.e[0]}" cy="${c.e[1]}" rx="${c.e[2]}" ry="${c.e[3]}" data-cut="${c.id}" tabindex="0" role="button" aria-label="${c.name}"/>`).join('');
   const mks=CUTS.filter(c=>c.mk).map(c=>`<g class="mk r-${c.cls}-mk" data-cut="${c.id}" transform="translate(${c.mk[0]},${c.mk[1]})" tabindex="0" role="button" aria-label="${c.num} ${c.name}"><circle class="ring" r="13"/><circle r="13"/><text y="3.9">${c.num}</text></g>`).join('');
   $('#gCow').innerHTML=`
-   <defs><clipPath id="clipBody"><path d="${BODY_D}"/></clipPath></defs>
-   <g class="ground">${grassSVG()}</g>
-   <ellipse class="cow-shadow" cx="520" cy="568" rx="292" ry="13"/>
-   <path class="far-leg" d="${FAR_F}"/><path class="far-leg" d="${FAR_H}"/>
-   <path class="hoof far" d="M 236 522 H 300 V 542 H 234 Z"/>
-   <path class="hoof far" d="M 664 522 H 724 V 542 H 662 Z"/>
-   <path class="cow-body" d="${BODY_D}"/>
-   <g clip-path="url(#clipBody)">
-     ${PATCHES.map(d=>`<path class="patch" d="${d}"/>`).join('')}
-     <g class="marks"><path d="M 352 196 C 364 248 370 300 366 342"/><path d="M 700 226 C 718 270 714 330 694 388"/><path d="M 212 206 C 228 238 242 282 248 334"/></g>
-     ${regions}
-   </g>
-   <path class="cow-line" d="${BODY_D}"/>
-   ${cowDetails()}
+   <defs><clipPath id="clipPlate"><rect x="14" y="12" width="972" height="596" rx="9"/></clipPath></defs>
+   <image class="cow-photo" href="${COW_IMG}" x="0" y="0" width="1000" height="620" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipPlate)" />
+   <rect class="plate-line" x="14" y="12" width="972" height="596" rx="9"/>
+   <g class="regions">${regions}</g>
    ${mks}`;
 }
 function paintCow(){
@@ -1119,6 +1067,7 @@ function cutHTML(){
       <div class="dish-k">成菜 · ${d.tag}</div>
       <div class="dish-name">${d.name}</div>
       <div class="dish-mn">${d.mn}</div>
+      <figure class="dish-pic"><img src="assets/dishes/${S.dish}.jpg" alt="${d.name}"><figcaption><span>图 · ${d.name}</span><i>示意照片 · Pexels 授权</i></figcaption></figure>
       <p class="dish-note">${d.blurb}</p>
       <div class="chain"><b>${d.forage.length?d.forage.map(forageName).join(' · '):'草 · 水 · 时间'}</b><i>→</i><b>${c.name}</b><i>→</i>${d.steps.map(s=>s.vb).join('·')}<i>→</i><b>${d.name}</b></div>
       <button class="btn-ghost" data-act="again">换一个部位</button>
@@ -1288,13 +1237,15 @@ function guideHTML(){
       <div>
         <h3 style="margin-top:0">还差什么</h3>
         <ul class="todo">
-          <li>每道菜的实拍图与田野照片（现在全是矢量示意图）</li>
+          <li>田野实拍：现在牛体与成菜用的都是 Pexels 免费授权的示意照片（见 CREDITS.md），还缺自己到锡盟拍的一组</li>
           <li>蒙古语词条现在只有六个（勃日乌查、察干伊德、乌兰伊德、苏台茄、胡穆利、胡乳达），转写还需逐一核对</li>
           <li>访谈：找一位会做奶豆腐或馅饼的人，把口述步骤与这里写的对照</li>
           <li>地域变体：同一部位在锡林郭勒与通辽的做法差异</li>
           <li>把关系表导入 Gephi，看“草料—菜”二部图的社区结构</li>
           <li>加一张“一头牛能喂多少人”的换算（出肉率 × 席面人数）</li>
         </ul>
+        <h3>图片</h3>
+        <p style="font-size:12.5px">牛体照片与十四张成菜图来自 Pexels，按其免费授权（Pexels License）使用，可自由用于非商业与商业项目，无需署名；此处仍逐张记下原图编号与链接，见仓库里的 CREDITS.md。除牛体照外的成菜图是“示意照片”——拍的是同类做法，不是草原上的那一盘；工序一栏仍是原来的矢量示意图。</p>
         <h3>怎么念</h3>
         <p style="font-size:12.5px">生 → 熟 → 藏 的三角来自列维-斯特劳斯《生食与熟食》（Le Cru et le Cuit, 1964）。把“草料”当作食材的上游来看，是饮食人类学里“食物链”一路的写法。</p>
         <p style="font-size:12.5px">物质文化史一路：Jack Goody《烹饪、菜肴与阶级》讨论“高级菜肴”如何靠远距离贸易形成；西敏司《甜与权力》把糖放进帝国贸易。砖茶进草原，正是同一条线索。</p>
@@ -1336,6 +1287,8 @@ function showPop(id,rect){
   let y=Math.max(12,rect.top-h-14);
   pop.style.left=x+'px';pop.style.top=y+'px';
 }
+
+function hidePop(){const pop=$('#pop');if(!pop)return;pop.hidden=true;delete pop.dataset.p}
 
 /* 事件 */
 document.addEventListener('click',e=>{
