@@ -87,7 +87,7 @@ body::after{
 /* cow drawing */
 .cow-photo{filter:none}
 .plate-line{fill:none;stroke:var(--ink);stroke-width:2;opacity:.8}
-.feet .fp{cursor:pointer;overflow:visible;opacity:.95;filter:drop-shadow(0 1px 1.5px rgba(20,16,10,.75)) drop-shadow(0 0 6px rgba(20,16,10,.35));transition:opacity .15s}
+.feet .fp{cursor:pointer;overflow:visible;opacity:.96;filter:saturate(.82) drop-shadow(0 1px 2px rgba(20,16,10,.7)) drop-shadow(0 0 7px rgba(20,16,10,.3));transition:opacity .15s}
 .feet .fp:hover{opacity:1}
 .cow-line{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
 .patch{fill:#2E2A24}
@@ -351,7 +351,7 @@ button:disabled{cursor:default}
 .fcard{background:var(--paper-3);padding:19px 20px 20px;display:flex;flex-direction:column;transition:background .18s}
 .fcard:hover{background:var(--paper-4)}
 .fcard-h{display:flex;align-items:flex-start;justify-content:space-between}
-.fcard-h svg{width:44px;height:44px;color:var(--grass);opacity:.85}
+.fcard-h svg{width:54px;height:54px;opacity:1}
 .fcard-h .fnum{font-family:var(--f-m);font-size:10px;color:var(--faint);letter-spacing:.1em}
 .fcard h3{margin:10px 0 0;font-family:var(--f-d);font-size:19px;font-weight:700;letter-spacing:.04em;line-height:1.3}
 .fcard h3 span{display:block;font-family:var(--f-m);font-weight:400;font-size:10.5px;font-style:italic;color:var(--muted);letter-spacing:.01em;margin-top:2px}
@@ -532,47 +532,47 @@ const SIDE={
 
 /* 草料谱：orig = wild 野生 / grown 栽培 / brought 远来 / mineral 矿物 */
 const FORAGE={
-  shacong:{n:'沙葱',latin:'Allium mongolicum',fam:'葱属',g:'胡穆利',orig:'wild',kind:'allium',hab:'锡林郭勒 · 乌兰察布沙地草场',
+  shacong:{n:'沙葱',latin:'Allium mongolicum',fam:'葱属',g:'胡穆利',orig:'wild',kind:'shacong',hab:'锡林郭勒 · 乌兰察布沙地草场',
     note:'石缝与沙地里长出来的一丛细叶葱，六月抽薹开淡紫花。锡盟草场的优势草种，牛羊终年放牧就吃它——肉不膻，是草给的。人吃得更早：凉拌、做馅、腌成咸菜，解牛羊之腻。草场上沙葱太多，牛羊吃过了头还会胀肚。',use:'解腻 · 提鲜'},
-  jiucai:{n:'野韭',latin:'Allium ramosum',fam:'葱属',orig:'wild',kind:'tuft',hab:'沙地草场 · 路边与田埂',
+  jiucai:{n:'野韭',latin:'Allium ramosum',fam:'葱属',orig:'wild',kind:'jiucai',hab:'沙地草场 · 路边与田埂',
     note:'叶比沙葱宽，带细齿，七月一开白花。采花加盐捣成酱，就是涮锅与手把肉的蘸料底——韭菜花酱。草原上的吃法是把花封进坛子过冬，等到下雪涮肉时舀一勺。',use:'蘸料'},
-  dacong:{n:'大葱',latin:'Allium fistulosum',fam:'葱属',orig:'grown',kind:'leek',hab:'河套灌区 · 土默川菜园',
+  dacong:{n:'大葱',latin:'Allium fistulosum',fam:'葱属',orig:'grown',kind:'dacong',hab:'河套灌区 · 土默川菜园',
     note:'河套与土默川的菜园里种的。拌进牛肉馅里压腥提甜；也垫在卤汤底下——葱白铺底，蹄筋牛腱搁上去，不粘锅、不糊底。',use:'去腥 · 提甜'},
-  qiaomai:{n:'荞麦',latin:'Fagopyrum esculentum',fam:'蓼科',orig:'grown',kind:'buckwheat',hab:'东部旱作区 · 赤峰、通辽',
+  qiaomai:{n:'荞麦',latin:'Fagopyrum esculentum',fam:'蓼科',orig:'grown',kind:'qiaomai',hab:'东部旱作区 · 赤峰、通辽',
     note:'东部旱作区的老作物：耐旱、耐贫、生长期短，蒙古人早就种它。最早的蒙古馅饼以荞面为皮，后来小麦进来才换成白面。荞面发暗、微苦，配牛羊肉馅正好。',use:'面皮'},
-  xiaomai:{n:'小麦',latin:'Triticum aestivum',fam:'禾本科',orig:'brought',kind:'grain',hab:'河套灌区（汉代已种）',
+  xiaomai:{n:'小麦',latin:'Triticum aestivum',fam:'禾本科',orig:'brought',kind:'xiaomai',hab:'河套灌区（汉代已种）',
     note:'西亚起源，经河西走廊东来，河套一带有两千年种麦史。今天内蒙古的馅饼、焙子、面条都靠它——草料换了一茬，菜也跟着变。',use:'面皮'},
-  youmai:{n:'莜麦',latin:'Avena nuda',fam:'禾本科',orig:'grown',kind:'panicle',hab:'阴山北麓 · 武川',
+  youmai:{n:'莜麦',latin:'Avena nuda',fam:'禾本科',orig:'grown',kind:'youmai',hab:'阴山北麓 · 武川',
     note:'裸燕麦，耐寒耐旱。武川莜面是国家地理标志产品；讲究“三熟”：炒熟、烫熟、蒸熟。一笼窝窝只靠燕麦与开水，不放一滴油。',use:'主食'},
-  mizi:{n:'糜子',latin:'Panicum miliaceum',fam:'禾本科',orig:'grown',kind:'grain',hab:'敕勒川 · 土默川旱地',
+  mizi:{n:'糜子',latin:'Panicum miliaceum',fam:'禾本科',orig:'grown',kind:'mizi',hab:'敕勒川 · 土默川旱地',
     note:'蒸（煮）、炒、碾三道工序成炒米。蒙古语称“蒙古勒巴达”，意思是“蒙古饭”；“不可一日无茶，不可一日无米”。炒米是行囊里的东西：一把炒米配一碗奶茶，就是路上的饭。',use:'主食'},
-  malingshu:{n:'马铃薯',latin:'Solanum tuberosum',fam:'茄科',orig:'brought',kind:'tuber',hab:'乌兰察布 · 武川后山',
+  malingshu:{n:'马铃薯',latin:'Solanum tuberosum',fam:'茄科',orig:'brought',kind:'malingshu',hab:'乌兰察布 · 武川后山',
     note:'明代传入中国；乌兰察布马铃薯 2003 年列入国家地理标志农产品（原产地保护）。阴山北麓土薄气冷，只适合土豆与莜麦。土豆切块下锅，吸了牛腩的汁，最后比肉先化在汤里。',use:'吸汁'},
-  huma:{n:'胡麻',latin:'Linum usitatissimum',fam:'亚麻科',orig:'brought',kind:'seed',hab:'河套 · 阴山南麓',
+  huma:{n:'胡麻',latin:'Linum usitatissimum',fam:'亚麻科',orig:'brought',kind:'huma',hab:'河套 · 阴山南麓',
     note:'胡麻油，河套人的食用油，油香重。烙馅饼、炸油饼、拌凉菜、刷烤架都取它。名称里的“胡”字，意思是从西边来的。',use:'油'},
-  ziran:{n:'孜然',latin:'Cuminum cyminum',fam:'伞形科',orig:'brought',kind:'seed',hab:'中亚 · 沿丝路东来',
+  ziran:{n:'孜然',latin:'Cuminum cyminum',fam:'伞形科',orig:'brought',kind:'ziran',hab:'中亚 · 沿丝路东来',
     note:'原产地中海到中亚，随丝路东来；今天新疆是主产区。草原烤肉最外层那股香就是它——孜然不遮肉味，只把肉味放大一层。',use:'香辛'},
-  lajiao:{n:'辣椒',latin:'Capsicum annuum',fam:'茄科',orig:'brought',kind:'pod',hab:'明代传入 · 今河套、赤峰种植',
+  lajiao:{n:'辣椒',latin:'Capsicum annuum',fam:'茄科',orig:'brought',kind:'lajiao',hab:'明代传入 · 今河套、赤峰种植',
     note:'明代才传入中国。烤肋排上那层红，是四百年内的新事。内蒙西部把干辣椒炒香再碾成面，与孜然一起撒在炭火上。',use:'辣'},
-  huajiao:{n:'花椒',latin:'Zanthoxylum',fam:'芸香科',orig:'grown',kind:'berry',hab:'阴山以南 · 山西陕西一路北上',
+  huajiao:{n:'花椒',latin:'Zanthoxylum',fam:'芸香科',orig:'grown',kind:'huajiao',hab:'阴山以南 · 山西陕西一路北上',
     note:'卤、炖、腌的去腥底味。青花椒麻，红花椒香。炖牛腩、卤牛腱都先下花椒炒香，再下肉。',use:'去腥 · 麻'},
-  luliao:{n:'卤料',latin:'八角 · 桂皮 · 小茴香 · 草果',fam:'复合',g:'一包',orig:'brought',kind:'seed',hab:'南方（八角、桂皮）＋ 西部（小茴香、草果）',
+  luliao:{n:'卤料',latin:'八角 · 桂皮 · 小茴香 · 草果',fam:'复合',g:'一包',orig:'brought',kind:'luliao',hab:'南方（八角、桂皮）＋ 西部（小茴香、草果）',
     note:'一包配好的香料：八角、桂皮来自南方，小茴香、草果来自西边。卤一锅牛腱，等于把半张贸易地图煮进去。',use:'卤'},
-  zhima:{n:'芝麻',latin:'Sesamum indicum',fam:'脂麻科',orig:'brought',kind:'seed',hab:'经西域入华 · 今北方广泛种植',
+  zhima:{n:'芝麻',latin:'Sesamum indicum',fam:'脂麻科',orig:'brought',kind:'zhima',hab:'经西域入华 · 今北方广泛种植',
     note:'磨成酱，是涮锅蘸料的主心骨。芝麻酱要兑水澥开，再搅进韭菜花酱与腐乳，咸、酸、香三层一起上。',use:'蘸料'},
-  gouqi:{n:'枸杞',latin:'Lycium barbarum',fam:'茄科',orig:'grown',kind:'berry',hab:'河套 · 乌拉特',
+  gouqi:{n:'枸杞',latin:'Lycium barbarum',fam:'茄科',orig:'grown',kind:'gouqi',hab:'河套 · 乌拉特',
     note:'河套枸杞，国家地理标志。丢几粒进清汤，汤色转甜；炖牛肉时放几粒，压酸提甜。',use:'汤底'},
-  shaji:{n:'沙棘',latin:'Hippophae rhamnoides',fam:'胡颓子科',orig:'wild',kind:'berry',hab:'锡林郭勒沙地 · 浑善达克',
+  shaji:{n:'沙棘',latin:'Hippophae rhamnoides',fam:'胡颓子科',orig:'wild',kind:'shaji',hab:'锡林郭勒沙地 · 浑善达克',
     note:'带刺的灌木，酸得发涩的野生浆果，冬天挂果不落。榨汁配烤肉，是草原的解腻法；也有人兑进奶茶。',use:'解腻'},
-  koumo:{n:'口蘑',latin:'Tricholoma mongolicum',fam:'口蘑科',orig:'wild',kind:'fungus',hab:'锡林郭勒草原 · 雨后',
+  koumo:{n:'口蘑',latin:'Tricholoma mongolicum',fam:'口蘑科',orig:'wild',kind:'koumo',hab:'锡林郭勒草原 · 雨后',
     note:'草原白蘑，雨后成圈长出来。张家口集散，所以叫口蘑。涮锅汤底的一口鲜——先下口蘑熬汤，再涮肉。',use:'汤底'},
-  zhuancha:{n:'砖茶',latin:'Camellia sinensis',fam:'山茶科',orig:'brought',kind:'tea',hab:'湖北羊楼洞 → 万里茶道 → 归化城（今呼和浩特）',
+  zhuancha:{n:'砖茶',latin:'Camellia sinensis',fam:'山茶科',orig:'brought',kind:'zhuancha',hab:'湖北羊楼洞 → 万里茶道 → 归化城（今呼和浩特）',
     note:'湖北青砖茶，经万里茶道北上，在归化城集散。它不是草料，是树叶——牛吃本地的草，人喝远方的茶。掰一块砸碎，与奶同煮，就是苏台茄。',use:'奶茶'},
-  shami:{n:'沙米',latin:'Agriophyllum squarrosum',fam:'苋科（沙蓬）',orig:'wild',kind:'grain',hab:'库布其 · 乌兰布和沙地',
+  shami:{n:'沙米',latin:'Agriophyllum squarrosum',fam:'苋科（沙蓬）',orig:'wild',kind:'shami',hab:'库布其 · 乌兰布和沙地',
     note:'沙蓬的籽。一年生沙生草本，秋天割回来晒干筛出籽粒。沙米粒小而黄，熬粥、做沙米凉粉，是西北沙地人家的冬储。牛不吃它——它是人在沙里捡的粮。',use:'粮'},
-  shajie:{n:'沙芥',latin:'Pugionium cornutum',fam:'十字花科',orig:'wild',kind:'tuft',hab:'阿拉善 · 鄂尔多斯沙地',
+  shajie:{n:'沙芥',latin:'Pugionium cornutum',fam:'十字花科',orig:'wild',kind:'shajie',hab:'阿拉善 · 鄂尔多斯沙地',
     note:'沙芥，沙生的十字花科植物，叶肉质、带辛味。秋天采回腌在坛里，冬天配羊肉、配面汤。能在沙地里活下来，靠的是根扎得深。',use:'腌菜'},
-  yan:{n:'盐',latin:'吉兰泰盐湖 · 青盐',fam:'矿物',orig:'mineral',kind:'mineral',hab:'阿拉善吉兰泰盐湖 · 青海青盐',
+  yan:{n:'盐',latin:'吉兰泰盐湖 · 青盐',fam:'矿物',orig:'mineral',kind:'yan',hab:'阿拉善吉兰泰盐湖 · 青海青盐',
     note:'阿拉善吉兰泰盐湖的盐，还有更远的青海青盐。盐不是植物，但没有它，白食和红食都立不住：腌、卤、风干，第一步都是盐。',use:'盐'},
 };
 const FORAGE_IDS=Object.keys(FORAGE);
@@ -757,11 +757,10 @@ const G=(x,y,r,s)=>`transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate
 /* ---------------- 牛 ---------------- */
 /* 牛脚下的草：画在草地上，点开看它进了哪盘菜（示意——不是这帧照片里真有的） */
 const FEET=[
-  {id:'shacong',x:126,y:556,s:2.05,c:'#F6EFDC'},
-  {id:'jiucai',x:54,y:486,s:1.55,c:'#EDE6CF'},
-  {id:'koumo',x:870,y:562,s:1.55,c:'#F6EFDC'},
-  {id:'shami',x:928,y:494,s:1.45,c:'#EFE5CC'},
-  {id:'shaji',x:792,y:600,s:1.55,c:'#F1E8D2'}
+  {id:'shacong',x:126,y:552,s:2.05,c:'#F6EFDC'},
+  {id:'jiucai',x:56,y:482,s:1.6,c:'#EDE6CF'},
+  {id:'koumo',x:872,y:560,s:1.6,c:'#F6EFDC'},
+  {id:'shaji',x:768,y:574,s:1.75,c:'#F1E8D2'}
 ];
 function buildCow(){
   const regions=CUTS.filter(c=>c.e).map(c=>`<ellipse class="region r-${c.cls}" cx="${c.e[0]}" cy="${c.e[1]}" rx="${c.e[2]}" ry="${c.e[3]}" data-cut="${c.id}" tabindex="0" role="button" aria-label="${c.name}"/>`).join('');
@@ -1130,7 +1129,116 @@ function workSVG(){
 }
 
 /* ---------------- 图标 ---------------- */
+/* 草料图标：21 株，各画各的，带颜色（viewBox 0 0 40 40） */
+const FICON={
+  shacong:`<path d="M20 33 C17 25 12 17 8 11" stroke="#5E8C46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M20 33 C19 24 18 14 16 6" stroke="#6FA24D" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M20 33 C21 24 22 14 24 6" stroke="#7FAE58" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M20 33 C23 25 28 17 32 12" stroke="#5E8C46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="20" cy="6" r="4.2" fill="#A98BC4" stroke="#8668A3" stroke-width=".7"/>
+    <circle cx="20" cy="6" r="1.5" fill="#EFE4F7"/>
+    <path d="M14.5 34 C16 31.4 24 31.4 25.5 34 C24 36.6 16 36.6 14.5 34 Z" fill="#CDBFA2"/>`,
+  jiucai:`<path d="M20 35 C15 27 11 19 8 11 C13 18 18 27 20 33 Z" fill="#6FA24D"/>
+    <path d="M20 35 C20 26 20 15 19 7 C22 14 22 26 21 33 Z" fill="#7FAE58"/>
+    <path d="M20 35 C24 27 28 19 32 12 C27 19 23 27 21 33 Z" fill="#5E8C46"/>
+    <g fill="#F7F3E6" stroke="#CFC6B0" stroke-width=".6"><circle cx="20" cy="6" r="3.3"/><circle cx="15.4" cy="8.8" r="2.5"/><circle cx="24.6" cy="8.8" r="2.5"/></g>
+    <circle cx="20" cy="6" r="1.2" fill="#E4C96A"/>`,
+  dacong:`<path d="M20 36 V24" stroke="#F4EFE2" stroke-width="7" stroke-linecap="round"/>
+    <path d="M23.6 34 V26" stroke="#DBD3BF" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M20 24 C18 17 15 11 12 6" stroke="#5E8C46" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M20 24 C20 17 20 11 20 5" stroke="#6FA24D" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M20 24 C22 17 25 11 28 6" stroke="#7FAE58" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
+  qiaomai:`<path d="M20 31 C14 27 11 20 12 14 C16 17 20 23 20 30 Z" fill="#6FA24D"/>
+    <path d="M20 31 C26 27 29 20 28 14 C24 17 20 23 20 30 Z" fill="#7FAE58"/>
+    <path d="M20 6 L26 14 L20 22 L14 14 Z" fill="#8FBF66"/>
+    <path d="M20 31 V36" stroke="#7A9A55" stroke-width="1.8" stroke-linecap="round"/>
+    <g fill="#E6A9BE"><circle cx="31" cy="8" r="2.4"/><circle cx="35" cy="11" r="1.8"/><circle cx="32.5" cy="13.5" r="1.6"/></g>
+    <path d="M27 28 l5 2 l-2.4 4.4 z" fill="#B08A4E"/>`,
+  xiaomai:`<path d="M20 36 V14" stroke="#A98B4C" stroke-width="1.8" stroke-linecap="round"/>
+    <g fill="#DFB86A" stroke="#B08A4E" stroke-width=".6">
+      <ellipse cx="20" cy="9" rx="3" ry="5"/>
+      <ellipse cx="15.4" cy="15.5" rx="2.8" ry="4.6" transform="rotate(-24 15.4 15.5)"/>
+      <ellipse cx="24.6" cy="15.5" rx="2.8" ry="4.6" transform="rotate(24 24.6 15.5)"/>
+      <ellipse cx="15.4" cy="22.5" rx="2.8" ry="4.6" transform="rotate(-24 15.4 22.5)"/>
+      <ellipse cx="24.6" cy="22.5" rx="2.8" ry="4.6" transform="rotate(24 24.6 22.5)"/></g>
+    <path d="M20 4 V1 M17 8 L14.5 3 M23 8 L25.5 3" stroke="#C9A857" stroke-width="1.1" stroke-linecap="round"/>`,
+  youmai:`<path d="M21 36 C20 28 18 18 14 8" stroke="#B08A4E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M19 22 C23 22 26 24 27 28" stroke="#C9A857" stroke-width="1.2" fill="none"/>
+    <path d="M18 15 C22 14 25 15 27 18" stroke="#C9A857" stroke-width="1.2" fill="none"/>
+    <g fill="#D9B26A" stroke="#A9863F" stroke-width=".5">
+      <ellipse cx="14" cy="8" rx="2.2" ry="3.6" transform="rotate(-24 14 8)"/>
+      <ellipse cx="18" cy="12" rx="2" ry="3.4" transform="rotate(-18 18 12)"/>
+      <ellipse cx="22" cy="16" rx="2" ry="3.4" transform="rotate(-14 22 16)"/>
+      <ellipse cx="24" cy="22" rx="2" ry="3.4" transform="rotate(-6 24 22)"/>
+      <ellipse cx="27" cy="29" rx="2" ry="3.4" transform="rotate(8 27 29)"/>
+      <ellipse cx="27" cy="19" rx="1.8" ry="3" transform="rotate(14 27 19)"/></g>`,
+  mizi:`<path d="M22 36 C20 30 18 22 19 12" stroke="#B08A4E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M19 14 C16 16 15 20 16 23" stroke="#C9A857" stroke-width="1.1" fill="none"/>
+    <g fill="#E3C178" stroke="#B4924C" stroke-width=".5">
+      <circle cx="19" cy="9" r="2.6"/><circle cx="15.6" cy="13" r="2.3"/><circle cx="21.8" cy="13.5" r="2.3"/>
+      <circle cx="14.4" cy="19" r="2.2"/><circle cx="19.6" cy="18.4" r="2.2"/><circle cx="22.6" cy="19.6" r="2"/>
+      <circle cx="15.4" cy="24" r="2"/><circle cx="19.4" cy="24.4" r="1.9"/></g>`,
+  malingshu:`<path d="M8 24 C8 17 14 13 21 13 C29 13 33 17 32 23 C31 30 24 33 17 32 C11 31 8 28 8 24 Z" fill="#C9A874" stroke="#9C7E4E" stroke-width="1.4"/>
+    <g fill="#8B6F45"><circle cx="15" cy="21" r="1.6"/><circle cx="24" cy="26" r="1.4"/><circle cx="27" cy="18" r="1.2"/></g>
+    <path d="M13 18 C17 15.4 23 14.6 28 16.4" stroke="#FFF4DC" stroke-width="2" opacity=".35" fill="none" stroke-linecap="round"/>
+    <path d="M27 30 C27 26 29 23 32 22" stroke="#6FA24D" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <g fill="#F6EEDC" stroke="#D8CDB2" stroke-width=".5"><circle cx="30" cy="9" r="2.6"/><circle cx="34" cy="12" r="2"/><circle cx="26.6" cy="7.4" r="1.7"/></g>
+    <circle cx="30" cy="9" r="1.2" fill="#E0B24A"/>`,
+  huma:`<path d="M20 36 V17" stroke="#7A9A55" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M20 30 C16 28 13 25 12 21 C16 22 19 25 20 29 Z" fill="#7FA26B"/>
+    <path d="M20 30 C24 28 27 25 28 21 C24 22 21 25 20 29 Z" fill="#8FB07A"/>
+    <g fill="#7FA6D2" stroke="#5C82AE" stroke-width=".5"><circle cx="20" cy="8" r="2.8"/><circle cx="15.6" cy="11.6" r="2.4"/><circle cx="24.4" cy="11.6" r="2.4"/><circle cx="16.6" cy="16" r="2.2"/><circle cx="23.4" cy="16" r="2.2"/></g>
+    <circle cx="20" cy="12.6" r="1.8" fill="#E8D08A"/>`,
+  ziran:`<path d="M20 36 V22" stroke="#9C8B5A" stroke-width="1.6" stroke-linecap="round"/>
+    <g stroke="#A98F5C" stroke-width="1.1" fill="none"><path d="M20 22 L9 12"/><path d="M20 22 L14 7"/><path d="M20 22 L20 5"/><path d="M20 22 L26 7"/><path d="M20 22 L31 12"/></g>
+    <g fill="#B08A4E" stroke="#8B6A34" stroke-width=".5"><ellipse cx="8.4" cy="11" rx="2.2" ry="1.5"/><ellipse cx="13.4" cy="6" rx="2.2" ry="1.5"/><ellipse cx="20" cy="4.4" rx="2.2" ry="1.5"/><ellipse cx="26.6" cy="6" rx="2.2" ry="1.5"/><ellipse cx="31.6" cy="11" rx="2.2" ry="1.5"/></g>`,
+  lajiao:`<path d="M22 12 C30 14 34 22 31 30 C28 36.5 19 37 16 32.6 C12.6 27.6 14.6 18 22 12 Z" fill="#C63A2A" stroke="#9E2A1E" stroke-width="1.2"/>
+    <path d="M22 12 C20.4 9 21.4 6 24.6 4.6" stroke="#4F7A3A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M25.4 21 C27.2 24.6 27 28.6 24.8 31.6" stroke="#EC9E86" stroke-width="1.8" opacity=".55" fill="none" stroke-linecap="round"/>
+    <ellipse cx="20.4" cy="20" rx="1.6" ry="3" transform="rotate(-24 20.4 20)" fill="#F6C3B4" opacity=".4"/>`,
+  huajiao:`<path d="M9 31 C14 25 21 18 30 11" stroke="#7A5B3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g fill="#A6472C" stroke="#7C3018" stroke-width=".6"><circle cx="13" cy="27" r="4"/><circle cx="20.6" cy="20.6" r="4.2"/><circle cx="28" cy="13" r="3.8"/><circle cx="18" cy="31" r="3.2"/><circle cx="27" cy="22" r="3"/></g>
+    <g fill="#F0C4A8" opacity=".55"><circle cx="12" cy="25.6" r="1.1"/><circle cx="19.4" cy="19.2" r="1.2"/><circle cx="27" cy="11.8" r="1"/></g>`,
+  luliao:`<g fill="#8B5A2B"><ellipse cx="19" cy="19" rx="3" ry="11"/><ellipse cx="19" cy="19" rx="3" ry="11" transform="rotate(45 19 19)"/><ellipse cx="19" cy="19" rx="3" ry="11" transform="rotate(90 19 19)"/><ellipse cx="19" cy="19" rx="3" ry="11" transform="rotate(135 19 19)"/></g>
+    <circle cx="19" cy="19" r="3" fill="#C9A857"/>
+    <path d="M27 30 C31 28 34 25 35 21" stroke="#A67B45" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M27.6 28.6 C31 26.6 33 24 33.6 21" stroke="#D9B47A" stroke-width="1.2" fill="none" stroke-linecap="round"/>`,
+  zhima:`<ellipse cx="20" cy="14" rx="6.4" ry="10" fill="#D9C08A" stroke="#A98B4C" stroke-width="1.2"/>
+    <path d="M20 5 V23" stroke="#B89A5E" stroke-width="1"/>
+    <g fill="#F3E7C6" stroke="#C9B382" stroke-width=".5"><ellipse cx="14" cy="29" rx="3.2" ry="2.1" transform="rotate(-28 14 29)"/><ellipse cx="22" cy="31" rx="3.2" ry="2.1" transform="rotate(18 22 31)"/><ellipse cx="27" cy="27.4" rx="3" ry="2" transform="rotate(-14 27 27.4)"/></g>`,
+  gouqi:`<path d="M10 33 C15 25 22 16 31 9" stroke="#7A5B3A" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+    <ellipse cx="17" cy="26" rx="4.2" ry="6.2" transform="rotate(-28 17 26)" fill="#D2402B" stroke="#A02D1D" stroke-width=".8"/>
+    <ellipse cx="25.6" cy="17" rx="4" ry="5.8" transform="rotate(-32 25.6 17)" fill="#C63A2A" stroke="#A02D1D" stroke-width=".8"/>
+    <g fill="#F3B7A4" opacity=".5"><ellipse cx="15.8" cy="24" rx="1.2" ry="2"/><ellipse cx="24.4" cy="15.4" rx="1.1" ry="1.9"/></g>
+    <path d="M31 27 C34 26 36 23 36.4 19.6 C33 20.6 30.6 23.6 31 27 Z" fill="#6FA24D"/>`,
+  shaji:`<path d="M8 33 C14 25 22 16 32 8" stroke="#8B7A5A" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+    <path d="M20.6 18 L25 12" stroke="#A8956E" stroke-width="1.2" stroke-linecap="round"/>
+    <g fill="#E39A2E" stroke="#B8791C" stroke-width=".6"><circle cx="14" cy="27" r="3.8"/><circle cx="21" cy="19.4" r="3.4"/><circle cx="28" cy="12.6" r="3.2"/><circle cx="18.6" cy="14.6" r="2.6"/></g>
+    <g fill="#F7CB7C" opacity=".65"><circle cx="12.8" cy="25.6" r="1.2"/><circle cx="19.8" cy="18.2" r="1.1"/><circle cx="26.8" cy="11.4" r="1"/></g>`,
+  koumo:`<path d="M20 21 V32" stroke="#E8DDC6" stroke-width="7" stroke-linecap="round"/>
+    <path d="M23.6 30 V22" stroke="#CBBB9C" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M6 21 C6 12.6 12.4 6 20 6 C27.6 6 34 12.6 34 21 Z" fill="#F1E8D4" stroke="#C6B594" stroke-width="1.2"/>
+    <path d="M10 21 C16 17 24 17 30 21" stroke="#D6C7A8" stroke-width="1" fill="none"/>
+    <path d="M11.6 15 C15 11.4 19 9.6 22.6 9.2" stroke="#FFFDF6" stroke-width="2.2" opacity=".8" fill="none" stroke-linecap="round"/>`,
+  zhuancha:`<rect x="6" y="12" width="28" height="18" rx="2" fill="#4A3A2A" stroke="#2E2418" stroke-width="1.2"/>
+    <rect x="9.4" y="15" width="21.2" height="12" rx="1" fill="none" stroke="#C9B27E" stroke-width=".9" opacity=".7"/>
+    <path d="M13 21 H27 M13 24 H23" stroke="#C9B27E" stroke-width="1" opacity=".5"/>
+    <path d="M8 13.4 H32" stroke="#8B7455" stroke-width="1.6" opacity=".8"/>`,
+  shami:`<circle cx="20" cy="18" r="8" fill="none" stroke="#9C8552" stroke-width="1.2"/>
+    <g stroke="#B49A63" stroke-width="1.1" stroke-linecap="round"><path d="M20 10 L20 4"/><path d="M20 26 L20 32"/><path d="M12 18 L6 18"/><path d="M28 18 L34 18"/><path d="M14 12 L10 8"/><path d="M26 12 L30 8"/><path d="M14 24 L10 28"/><path d="M26 24 L30 28"/></g>
+    <g fill="#E3C178" stroke="#B4924C" stroke-width=".5"><circle cx="20" cy="18" r="2.2"/><circle cx="16.4" cy="15.4" r="1.6"/><circle cx="23.6" cy="15.4" r="1.6"/><circle cx="20" cy="22.4" r="1.6"/></g>`,
+  shajie:`<path d="M20 35 C14 31 10 25 8 18 C13 20 18 27 20 33 Z" fill="#89AD72"/>
+    <path d="M20 35 C26 31 30 25 32 18 C27 20 22 27 20 33 Z" fill="#779B62"/>
+    <path d="M20 35 C20 29 19 22 20 14 C23 21 23 29 21 35 Z" fill="#9CBC86"/>
+    <g fill="#F0D96A" stroke="#C9AE4A" stroke-width=".5"><circle cx="20" cy="12" r="2.6"/><circle cx="15.6" cy="25" r="1.9"/><circle cx="24.6" cy="24.4" r="1.9"/></g>`,
+  yan:`<path d="M20 7 L28 15 L24.4 32 L15.6 32 L12 15 Z" fill="#F4F2EC" stroke="#AEB6BE" stroke-width="1.2"/>
+    <path d="M20 7 V32 M12 15 H28 M16 24 H24" stroke="#C7CED6" stroke-width="1"/>
+    <path d="M20 7 L28 15 L20 19 L12 15 Z" fill="#FBF9F3" opacity=".8"/>
+    <g fill="#FFFFFF"><circle cx="33" cy="8" r="1.3"/><circle cx="8" cy="25" r="1"/><circle cx="31" cy="28" r="1.1"/></g>`
+};
+
 function glyph(kind,cls){
+  if(FICON[kind]) return `<svg class="${cls||''}" viewBox="0 0 40 40" aria-hidden="true">${FICON[kind]}</svg>`;
   const p={
     allium:'<path d="M 20 35 V 21"/><path d="M 20 23 C 14 19 11 13 12 6 C 16 10 19 15 20 21"/><path d="M 20 23 C 26 18 29 12 28 5 C 24 9 21 15 20 21"/><ellipse cx="20" cy="34" rx="6" ry="4.5"/>',
     grain:'<path d="M 20 36 V 14"/><ellipse cx="20" cy="10" rx="3.4" ry="5.6"/><ellipse cx="14" cy="18" rx="3" ry="4.6" transform="rotate(-32 14 18)"/><ellipse cx="26" cy="18" rx="3" ry="4.6" transform="rotate(32 26 18)"/><ellipse cx="14" cy="26" rx="3" ry="4.6" transform="rotate(-32 14 26)"/><ellipse cx="26" cy="26" rx="3" ry="4.6" transform="rotate(32 26 26)"/>',
