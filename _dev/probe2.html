@@ -76,7 +76,7 @@
       }
       log('dishes ok: '+Object.keys(api.DISH).length);
       // 3. views
-      for(const v of ['forage','table','guide','body']){
+      for(const v of ['forage','table','diet','guide','body']){
         q('#nav button[data-go="'+v+'"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
         await sleep(60);
         if(q('#app').dataset.view!==v){log('FAIL view '+v);bad++}
@@ -115,6 +115,42 @@
         log('panel overflow: '+(pn.scrollHeight-pn.clientHeight)+' last-kv-bottom '+Math.round(last.bottom)+' bar-top '+Math.round(bar.top));
         if(last.bottom>bar.top+1){log('FAIL nextbar covers kv');bad++}}
     }
+    // 8. 宜忌页（两套菜一起看）
+    const total=Object.keys(api.ANIMALS.cow.dish).length+Object.keys(api.ANIMALS.sheep.dish).length;
+    log('diet rows: '+api.ALLD.length+' / '+total+' · groups '+api.DIET.length);
+    if(api.ALLD.length!==total){log('FAIL nut coverage');bad++}
+    q('#nav button[data-go="diet"]').click(); await sleep(80);
+    if(qa('.gchip').length!==api.DIET.length){log('FAIL diet chips '+qa('.gchip').length);bad++}
+    if(qa('.dsk').length!==total){log('FAIL diet all cards '+qa('.dsk').length);bad++}
+    for(const g of api.DIET){
+      const b=q('.gchip[data-dietg="'+g.id+'"]'); b.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(70);
+      const rec=qa('.dgrid:not(.mute) .dsk').length, tot=qa('.dsk').length;
+      if(rec<2){log('FAIL diet group '+g.id+' rec '+rec);bad++}
+      if(!q('.diet-tip')){log('FAIL diet tip '+g.id);bad++}
+      if(tot<rec){log('FAIL diet split '+g.id);bad++}
+      b.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(50);
+    }
+    log('diet groups ok');
+    // palate filter：选「奶制品」应只剩奶食
+    const dp=q('.pal[data-pal="dairy"]'); dp.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(70);
+    const nD=qa('.dsk').length;
+    if(nD!==6){log('FAIL diet palate dairy '+nD);bad++}
+    q('.pal[data-pal="sour"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(70);
+    const nDS=qa('.dsk').length; log('dairy+sour: '+nDS);
+    if(nDS!==2){log('FAIL diet palate dairy+sour '+nDS);bad++}
+    // 交叉：乳糖不耐 + 奶制品 → 只剩可少量的三样
+    q('.pal[data-pal="__none"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(60);
+    q('.pal[data-pal="dairy"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(60);
+    q('.gchip[data-dietg="lactose"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(70);
+    log('lactose+dairy: main '+qa('.dgrid:not(.mute) .dsk').length+' mute '+qa('.dgrid.mute .dsk').length);
+    q('.pal[data-pal="__none"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(60);
+    q('.gchip[data-dietg="lactose"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(60);
+    // 跨动物跳转：在羊状态下点一道牛菜
+    const cowDish=Object.keys(api.ANIMALS.cow.dish)[0];
+    api.applyAnimal('sheep'); await sleep(150);
+    api.jumpDishAny(cowDish); await sleep(150);
+    if(api.animal!=='cow'||api.S.dish!==cowDish||!q('.dish-name')){log('FAIL jumpDishAny '+cowDish+' '+api.animal+' '+api.S.dish);bad++}
+    else log('jumpDishAny ok');
     log(bad?('FAIL total '+bad):'DONE');
   }catch(e){ log('FATAL '+e.message+'\n'+(e.stack||'')); }
 })();

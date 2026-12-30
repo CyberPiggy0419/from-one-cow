@@ -339,9 +339,9 @@ button:disabled{cursor:default}
 /* ---------- sheet views ---------- */
 .sheet{position:absolute;inset:0;background:var(--paper-3);overflow-y:auto;padding:32px 44px 90px;display:none}
 .sheet-in{max-width:1100px;margin:0 auto}
-[data-view="forage"] .sheet,[data-view="table"] .sheet,[data-view="guide"] .sheet{display:block}
-[data-view="forage"] .main,[data-view="table"] .main,[data-view="guide"] .main{display:none}
-[data-view="forage"] .rail,[data-view="table"] .rail,[data-view="guide"] .rail{display:none}
+[data-view="forage"] .sheet,[data-view="table"] .sheet,[data-view="diet"] .sheet,[data-view="guide"] .sheet{display:block}
+[data-view="forage"] .main,[data-view="table"] .main,[data-view="diet"] .main,[data-view="guide"] .main{display:none}
+[data-view="forage"] .rail,[data-view="table"] .rail,[data-view="diet"] .rail,[data-view="guide"] .rail{display:none}
 .vh{display:flex;align-items:baseline;gap:18px;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
 .vh h2{margin:0;font-family:var(--f-d);font-size:29px;font-weight:700;letter-spacing:.06em}
 .vh p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
@@ -426,6 +426,53 @@ button:disabled{cursor:default}
   .turn.on .veil,.turn.on .char,#gCow.swap,#app.turning .mk{animation:none}
   .turn.on{display:none}
 }
+/* ---------- 宜忌 ---------- */
+.diet-sec{display:flex;align-items:center;gap:12px;margin:26px 0 0;font-family:var(--f-m);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
+.diet-sec::after{content:"";flex:1;height:1px;background:var(--rule-2)}
+.diet-bar{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}
+.gchip{border:1px solid var(--rule);background:var(--paper-3);border-radius:2px;padding:8px 12px 9px;text-align:left;cursor:pointer;min-width:158px;transition:.15s}
+.gchip b{display:block;font-family:var(--f-b);font-size:13.5px;font-weight:600;color:var(--ink)}
+.gchip span{display:block;font-family:var(--f-m);font-size:9.5px;letter-spacing:.02em;color:var(--muted);margin-top:3px;line-height:1.5}
+.gchip:hover{border-color:var(--rust)}
+.gchip[aria-pressed="true"]{border-color:var(--rust);background:var(--rust-2)}
+.gchip[aria-pressed="true"] b{color:var(--rust)}
+.diet-tip{font-family:var(--f-d);font-size:14.5px;line-height:1.85;max-width:830px;margin:16px 0 0;padding-left:15px;border-left:2px solid var(--rust);color:var(--ink-2);text-wrap:pretty}
+
+.palbar{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 0}
+.pal{border:1px solid var(--rule);background:var(--paper-3);border-radius:999px;padding:3px 12px;font-size:12px;color:var(--ink-2);cursor:pointer;transition:.15s}
+.pal:hover{border-color:var(--rust);color:var(--rust)}
+.pal[aria-pressed="true"]{background:var(--ink);color:var(--paper-3);border-color:var(--ink)}
+.pal-clear{border-style:dashed;color:var(--muted)}
+.diet-count{font-family:var(--f-m);font-size:11px;letter-spacing:.04em;color:var(--muted);margin:20px 0 10px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.dsk{background:var(--paper-3);border:1px solid var(--rule-2);border-radius:2px;display:flex;gap:13px;padding:12px 14px 13px;align-items:flex-start}
+.dsk img{width:92px;height:69px;object-fit:cover;flex:none;border-radius:2px;filter:saturate(.92)}
+.dsk-b{flex:1;min-width:0}
+.dsk-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dsk-h b{font-family:var(--f-d);font-size:15.5px;letter-spacing:.02em}
+.dsk-an{font-family:var(--f-m);font-size:9.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--rule);padding:0 4px;border-radius:2px}
+.dsk-cut{font-family:var(--f-m);font-size:10px;color:var(--faint)}
+.dsk-nt{font-size:11px;color:var(--muted);margin-top:5px;display:flex;flex-wrap:wrap;gap:1px 9px;line-height:1.6}
+.nt-i{white-space:nowrap;color:var(--muted)}
+.nt-i b{font-weight:600;color:var(--ink);margin-left:3px}
+.dsk-ft{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;align-items:center}
+.pill{font-size:10.5px;border:1px solid var(--rule);border-radius:2px;padding:1px 6px;color:var(--muted)}
+.lvt{font-size:10.5px;padding:1px 7px;border-radius:2px;letter-spacing:.04em}
+.lvt.lv2{background:var(--grass-2);color:var(--grass)}
+.lvt.lv1{background:var(--gold-2);color:var(--gold)}
+.lvt.lv0{background:var(--rust-2);color:var(--rust)}
+.dsk.lv2{border-left:2px solid var(--grass)}
+.dsk.lv1{border-left:2px solid var(--gold)}
+.dsk.lv0{border-left:2px solid var(--rust-2);opacity:.78}
+.dsk-go{margin-top:9px;border:0;background:none;padding:0;color:var(--rust);font-size:12px;cursor:pointer;letter-spacing:.04em}
+.dsk-go:hover{text-decoration:underline}
+.diet-empty{font-family:var(--f-d);font-size:14.5px;line-height:1.8;color:var(--muted);margin:4px 0 0;padding:14px 16px;border:1px dashed var(--rule);max-width:830px}
+.diet-note{font-size:11.5px;color:var(--muted);line-height:1.8;margin:22px 0 0;max-width:830px}
+@media (max-width:900px){
+  .dgrid{grid-template-columns:1fr}
+  .dsk img{width:76px;height:57px}
+  .gchip{min-width:calc(50% - 4px)}
+}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .main{grid-template-columns:minmax(0,1fr) 340px}
@@ -466,6 +513,7 @@ button:disabled{cursor:default}
       <button data-go="body" aria-selected="true">一身</button>
       <button data-go="forage" aria-selected="false">草料</button>
       <button data-go="table" aria-selected="false">成席</button>
+      <button data-go="diet" aria-selected="false">宜忌</button>
       <button data-go="guide" aria-selected="false">凡例</button>
     </nav>
   </header>
@@ -1036,7 +1084,7 @@ const TABLE_COW=[
    ============================================================ */
 const XHS=kw=>/^https?:\/\//.test(kw)?kw:'https://www.xiaohongshu.com/search_result/?keyword='+encodeURIComponent(kw)+'&source=web_search_result_notes';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const S={view:'body',cut:null,dish:null,step:0,done:0,filter:'all'};
+const S={view:'body',cut:null,dish:null,step:0,done:0,filter:'all',diet:{g:null,pal:[]}};
 let autoTimer=null;
 
 const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -1891,6 +1939,7 @@ function renderSheet(v){
   const sh=$('#sheet');
   if(v==='forage')sh.innerHTML=forageHTML();
   else if(v==='table')sh.innerHTML=tableHTML();
+  else if(v==='diet')sh.innerHTML=dietHTML();
   else sh.innerHTML=guideHTML();
   sh.scrollTop=0;
 }
@@ -1928,12 +1977,53 @@ function tableHTML(){
     <div class="seats">${seats}</div>
   </div>`;
 }
+
+/* ---------------- 宜忌页 ---------------- */
+function jumpDishAny(id){
+  const k=ANIMALS.cow.dish[id]?'cow':(ANIMALS.sheep.dish[id]?'sheep':null);
+  if(!k)return;
+  if(CUR!==k)applyAnimal(k);
+  go('body');jumpDish(id);
+}
+function dietHTML(){
+  const g=S.diet.g?DIET.find(x=>x.id===S.diet.g):null;
+  const pal=S.diet.pal;
+  let list=ALLD.filter(d=>pal.every(t=>d.t.indexOf(t)>=0));
+  if(g) list=list.map(d=>Object.assign({},d,{lv:g.fit(d)})).sort((a,b)=>b.lv-a.lv||b.nt.p-a.nt.p||a.nt.f-b.nt.f);
+  else list=list.slice().sort((a,b)=>b.nt.p-a.nt.p);
+  const main=g?list.filter(d=>d.lv>0):list, bad=g?list.filter(d=>d.lv===0):[];
+  const card=d=>`<article class="dsk${d.lv!==undefined?' lv'+d.lv:''}">
+      <img src="assets/dishes/${d.id}.jpg" alt="${d.name}" loading="lazy">
+      <div class="dsk-b">
+        <div class="dsk-h"><b>${d.name}</b><span class="dsk-an">${d.an}</span><span class="dsk-cut">${d.cut?d.cut.num+' '+d.cut.name:''}</span></div>
+        <div class="dsk-nt">${[["蛋白",d.nt.p],["脂肪",d.nt.f],["碳水",d.nt.c],["钠",d.nt.s],["嘌呤",d.nt.u]].map(x=>`<span class="nt-i">${x[0]}<b>${NLV[x[1]]}</b></span>`).join("")}</div>
+        <div class="dsk-ft">${d.t.map(t=>`<span class="pill">${PALN[t]||t}</span>`).join('')}${d.lv!==undefined?`<span class="lvt lv${d.lv}">${['慎食','可以吃','推荐'][d.lv]}</span>`:''}</div>
+        <button class="dsk-go" data-jump="${d.id}">看做法 →</button>
+      </div>
+    </article>`;
+  const cnt=g?`推荐 ${list.filter(d=>d.lv===2).length} · 可以吃 ${list.filter(d=>d.lv===1).length} · 慎食 ${bad.length}`:`共 ${list.length} 道`;
+  const cowN=Object.keys(ANIMALS.cow.dish).length, sheepN=Object.keys(ANIMALS.sheep.dish).length;
+  return `<div class="sheet-in">
+    <div class="vh"><h2>宜忌</h2><p>谁该吃什么、谁该避开什么；<br/>也可以只按口味挑。</p><span class="vh-r">PL. 05 — DIET</span></div>
+    <p class="vlead">同一块肉，落到不同人身上是不同的事：健身的人看蛋白和脂肪，孕期的人先问生熟和盐，痛风的人只盯嘌呤。这张表把两套菜——牛 ${cowN} 道、羊 ${sheepN} 道——按 0–3 粗分级排开；分级是我按常见食物成分粗估的，不是检测值，更不是医嘱。</p>
+    <div class="diet-sec"><span>人群 · 选一个</span></div>
+    <div class="diet-bar">${DIET.map(x=>`<button class="gchip" data-dietg="${x.id}" aria-pressed="${S.diet.g===x.id}"><b>${x.n}</b><span>${x.sub}</span></button>`).join('')}</div>
+    ${g?`<p class="diet-tip">${g.tip}</p>`:''}
+    <div class="diet-sec"><span>口味 · 可多选</span></div>
+    <div class="palbar">${PAL.map(q=>`<button class="pal" data-pal="${q[0]}" aria-pressed="${pal.indexOf(q[0])>=0}">${q[1]}</button>`).join('')}${pal.length?`<button class="pal pal-clear" data-pal="__none">清空口味</button>`:''}</div>
+    <div class="diet-count">${cnt}${pal.length?' · 口味：'+pal.map(q=>PALN[q]).join(' + '):''}</div>
+    ${main.length?`<div class="dgrid">${main.map(card).join('')}</div>`:`<p class="diet-empty">这一组口味里没有可推荐的菜——换个口味，或少选两个${bad.length?'；下面列出来的都建议避开':''}。</p>`}
+    ${bad.length?`<div class="diet-sec"><span>这一组慎食 / 避开</span></div><div class="dgrid mute">${bad.map(card).join('')}</div>`:''}
+    <p class="diet-note">分级：蛋白 / 脂肪 / 碳水 / 钠 / 嘌呤各按 0–3（无 · 低 · 中 · 高），参照《中国食物成分表》第 6 版的定性印象粗估；同一道菜盐多盐少、撇不撇油，差得很远。孕期、痛风、三高、控糖人群请以医生或营养师的意见为准——这张表用来读这张餐桌，不用来开食谱。</p>
+  </div>`;
+}
+
 function guideHTML(){
   return `<div class="sheet-in">
     <div class="vh"><h2>凡例</h2><p>这张网页是怎么做出来的、数据从哪来、还差什么。</p><span class="vh-r">PL. 04 — NOTES</span></div>
     <div class="guide">
       <div>
-        <p class="vlead" style="margin-top:0">它是一个数据集的一张视图。数据只有四样东西：${A().one}${A().n}身上的${cn(CUTS.length)}个部位、${cn(Object.keys(DISH).length)}道菜、${cn(FORAGE_IDS.length)}种草料（含盐与砖茶）、${cn(TABLE.length)}桌席面。网页不解释菜谱，只把“草料 → ${A().n} → 部位 → 工法 → 菜 → 席”这条链摊开给人看。</p>
+        <p class="vlead" style="margin-top:0">它是一个数据集的一张视图。数据五样：${A().one}${A().n}身上的${cn(CUTS.length)}个部位、${cn(Object.keys(DISH).length)}道菜、${cn(FORAGE_IDS.length)}种草料（含盐与砖茶）、${cn(TABLE.length)}桌席面，再加一份宜忌分级（蛋白 / 脂肪 / 碳水 / 钠 / 嘌呤 与口味标签）。网页不解释菜谱，只把“草料 → ${A().n} → 部位 → 工法 → 菜 → 席 → 人”这条链摊开给人看。</p>
         <h3>三条线索</h3>
         <ol>
           <li><b>物性</b>：生 → 熟 → 藏。每道工序都标着这块肉此刻在哪儿。风干${A().key==='cow'?'牛肉干':'羊肉'}走到“藏”，涮肉停在“熟”——同一${A().key==='cow'?'头牛':'只羊'}身上，时间被分成两种。</li>
@@ -1946,7 +2036,7 @@ function guideHTML(){
           <tr><td>菜 → 草料</td><td>${cn(Object.keys(DISH).length)}道菜共用${cn(FORAGE_IDS.length)}种草料，可双向检索</td></tr>
           <tr><td>菜 → 搭配</td><td>同席出现的菜与配角（炒米、焙子、韭菜花酱……）</td></tr>
           <tr><td>席 → 菜</td><td>五桌席面及其味觉结构</td></tr>
-          <tr><td>菜 → 教程</td><td>成菜卡上的「小红书找教程」打开的是搜索页（关键词在 <code>DISH[].xhs</code>）；换成完整笔记链接就会原样跳转</td></tr>
+          <tr><td>菜 → 教程</td><td>成菜卡上的「小红书找教程」打开的是搜索页（关键词在 <code>DISH[].xhs</code>）；换成完整笔记链接就会原样跳转</td></tr><tr><td>菜 → 宜忌</td><td>${ALLD.length} 道菜各有五项 0–3 分级（蛋白 / 脂肪 / 碳水 / 钠 / 嘌呤）与口味标签（奶制品、咸口、酸口、甜口、辣、清淡、汤、主食、炭烤、风干、卤味）；宜忌页按人群规则给出推荐 / 可以吃 / 慎食</td></tr>
         </tbody></table>
         <div class="export"><button class="btn-ghost" data-act="csv" style="margin-top:0">导出关系表 CSV</button><span style="font-size:11.5px;color:var(--muted)">四条关系，可直接导入 Gephi 看二部图</span></div>
         <h3>出处</h3>
@@ -2021,7 +2111,7 @@ function hidePop(){const pop=$('#pop');if(!pop)return;pop.hidden=true;delete pop
 
 /* 事件 */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go],[data-cut],[data-op],[data-dish],[data-forage],[data-filter],[data-act]');
+  const t=e.target.closest('[data-go],[data-cut],[data-op],[data-dish],[data-forage],[data-filter],[data-act],[data-dietg],[data-pal],[data-jump]');
   if(!t){if(!e.target.closest('#pop'))hidePop();return}
   if(t.dataset.go){
     if(t.dataset.go==='body'&&S.view==='body'&&S.cut){stopAuto();hidePop();S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
@@ -2033,6 +2123,12 @@ document.addEventListener('click',e=>{
     else if(a==='closepop')hidePop();
     else if(a==='turn')turnAnimal();
     return}
+  if(t.dataset.dietg!==undefined&&t.dataset.dietg){const v=t.dataset.dietg;S.diet.g=(S.diet.g===v?null:v);renderSheet('diet');return}
+  if(t.dataset.pal!==undefined&&t.dataset.pal){const v=t.dataset.pal;
+    if(v==='__none')S.diet.pal=[];
+    else{const i=S.diet.pal.indexOf(v);if(i>=0)S.diet.pal.splice(i,1);else S.diet.pal.push(v)}
+    renderSheet('diet');return}
+  if(t.dataset.jump){jumpDishAny(t.dataset.jump);return}
   if(t.dataset.filter!==undefined&&t.dataset.filter){S.filter=t.dataset.filter;renderSheet('forage');return}
   if(t.dataset.dish){jumpDish(t.dataset.dish);return}
   if(t.dataset.forage){const id=t.dataset.forage,r=t.getBoundingClientRect();
@@ -2045,7 +2141,7 @@ document.addEventListener('keydown',e=>{
   if((e.key==='t'||e.key==='T')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();turnAnimal();return}}
   if(e.key==='Escape'&&S.cut){stopAuto();S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
   if(e.key!=='Enter'&&e.key!==' ')return;
-  const t=e.target.closest('[data-cut],[data-go],[data-op],[data-act],[data-dish],[data-forage]');
+  const t=e.target.closest('[data-cut],[data-go],[data-op],[data-act],[data-dish],[data-forage],[data-dietg],[data-pal],[data-jump]');
   if(t){e.preventDefault();t.click();return}
   if(e.key===' '&&S.dish){const d=DISH[S.dish];if(S.done<d.steps.length){e.preventDefault();doStep(S.done)}}
 });
@@ -2105,11 +2201,92 @@ function turnAnimal(){
   setTimeout(()=>ov.classList.remove('on'),900);
 }
 
+
+/* ---------------- 宜忌：每道菜的粗分级 + 口味/类型标签 ---------------- */
+/* 0 无 · 1 低 · 2 中 · 3 高（按常见食物成分表粗分，不是检测值） */
+const NUT={
+  face:{p:3,f:2,c:0,s:3,u:2,t:['salty','braise']},
+  pie:{p:2,f:2,c:3,s:2,u:1,t:['salty','staple']},
+  hotpot:{p:3,f:2,c:1,s:2,u:2,t:['salty','soup']},
+  steak:{p:3,f:3,c:0,s:1,u:1,t:['grill','salty']},
+  ribs:{p:3,f:3,c:0,s:2,u:1,t:['grill','salty','spicy']},
+  stew:{p:2,f:2,c:2,s:2,u:1,t:['salty','soup']},
+  borts:{p:3,f:1,c:0,s:3,u:1,t:['dried','salty']},
+  braise:{p:3,f:1,c:0,s:3,u:1,t:['braise','salty']},
+  tailstew:{p:3,f:3,c:0,s:2,u:3,t:['salty','soup']},
+  milk:{p:1,f:1,c:1,s:3,u:0,t:['dairy','salty']},
+  curd:{p:2,f:2,c:1,s:1,u:0,t:['dairy','sour']},
+  naipi:{p:1,f:3,c:0,s:0,u:0,t:['dairy','sweet']},
+  tarag:{p:1,f:1,c:1,s:0,u:0,t:['dairy','sour']},
+  wurimo:{p:0,f:3,c:0,s:0,u:0,t:['dairy','sweet']},
+  shartos:{p:0,f:3,c:0,s:1,u:0,t:['dairy']},
+  tripe:{p:3,f:2,c:0,s:2,u:3,t:['soup','spicy','organ']},
+  bonesoup:{p:2,f:2,c:0,s:2,u:3,t:['salty','soup']},
+  tendon:{p:3,f:1,c:0,s:3,u:1,t:['braise','salty']},
+  m_head:{p:3,f:2,c:0,s:3,u:2,t:['salty','braise']},
+  m_hand:{p:3,f:2,c:0,s:1,u:1,t:['light','soup']},
+  m_hotpot:{p:3,f:2,c:1,s:2,u:2,t:['salty','soup']},
+  m_chops:{p:3,f:3,c:0,s:2,u:1,t:['grill','salty','spicy']},
+  m_saddle:{p:3,f:2,c:0,s:1,u:1,t:['light','soup']},
+  m_stew:{p:2,f:2,c:0,s:1,u:1,t:['light','soup']},
+  m_leg:{p:3,f:2,c:0,s:2,u:1,t:['grill','salty']},
+  m_tail:{p:0,f:3,c:0,s:2,u:0,t:['grill','salty']},
+  m_shank:{p:3,f:1,c:0,s:3,u:1,t:['braise','salty']},
+  m_offal:{p:3,f:2,c:0,s:2,u:3,t:['soup','spicy','organ']},
+  m_spine:{p:2,f:2,c:0,s:3,u:3,t:['salty','soup','spicy']},
+  m_trotter:{p:3,f:2,c:0,s:3,u:2,t:['salty','braise']},
+  m_shaomai:{p:2,f:2,c:3,s:2,u:1,t:['salty','staple']},
+  m_dried:{p:3,f:1,c:0,s:3,u:1,t:['dried','salty']}
+};
+const PAL=[['dairy','奶制品'],['salty','咸口'],['sour','酸口'],['sweet','甜口'],['spicy','辣'],['light','清淡'],['soup','汤 · 炖'],['staple','主食'],['grill','炭烤'],['dried','风干'],['braise','卤味']];
+const PALN=Object.fromEntries(PAL);
+const NLV=['无','低','中','高'];
+/* 人群 → 规则：fit(d) 返回 2 推荐 / 1 可以吃 / 0 慎食 */
+const DIET=[
+  {id:'gain',n:'健身 · 增肌',sub:'高蛋白 · 低脂 · 配碳水',
+   tip:'蛋白主力挑脂肪低的卤味和风干肉：酱牛肉、酱羊腱、风干羊肉、风干牛肉干、酱焖牛蹄筋。练完那顿再补一份主食——蒙古馅饼、羊肉烧麦或土豆炖牛肉（碳水配蛋白）。',
+   fit:d=> d.nt.p>=3&&d.nt.f<=1?2 : (d.nt.p>=3&&d.nt.f<=2?1 : (d.nt.c>=2&&d.nt.p>=2?1:0))},
+  {id:'cut',n:'健身 · 减脂',sub:'高蛋白 · 低脂 · 低碳水',
+   tip:'减脂期只看两列：蛋白高、脂肪低。酱牛肉、酱羊腱、两样风干肉都能吃；奶皮子、乌日莫、黄油、烤羊尾、肋排便基本是纯脂，先别点。',
+   fit:d=> (d.nt.p>=2&&d.nt.f<=1)?2 : (d.nt.p>=2&&d.nt.f<=2&&d.nt.c<=1?1:0)},
+  {id:'pregnant',n:'孕期',sub:'高蛋白 · 避开生腌与内脏',
+   tip:'风干肉是生肉抹盐晾出来的，孕期别碰；毛肚、羊杂、羊蝎子是内脏与骨髓，适量；奶茶一碗下去约 1 克盐，别当水喝；奶食选煮过或发酵的（奶豆腐、奶皮子、酸奶）更稳。',
+   fit:d=> (d.t.indexOf('dried')>=0||d.t.indexOf('organ')>=0||d.t.indexOf('spicy')>=0||d.nt.s>=3)?0 : (d.nt.p>=3?2:1)},
+  {id:'elder',n:'老人 · 术后',sub:'软烂 · 汤 · 低盐',
+   tip:'牙口和肠胃挑软的：清炖羊肉、羊杂汤（少辣）、蒙古馅饼、酸奶、奶豆腐。炭烤、风干太硬，卤味和风干太咸。',
+   fit:d=> (d.t.indexOf('grill')>=0||d.t.indexOf('dried')>=0||d.t.indexOf('spicy')>=0||d.nt.s>=3)?0 : ((d.t.indexOf('soup')>=0&&d.nt.f<=2)||d.t.indexOf('dairy')>=0?2:1)},
+  {id:'kids',n:'儿童',sub:'不辣 · 低盐 · 有蛋白',
+   tip:'别给辣；奶茶里的砖茶有咖啡因、又咸，不要当饮料给孩子；羊肉烧麦、蒙古馅饼、奶豆腐、清炖羊肉最合适。',
+   fit:d=> (d.t.indexOf('spicy')>=0||d.nt.s>=3)?0 : ((d.t.indexOf('dairy')>=0||d.t.indexOf('staple')>=0)?2:(d.nt.p>=2?1:0))},
+  {id:'bp',n:'三高 · 高血压高血脂',sub:'低钠 · 低脂 · 忌内脏',
+   tip:'这一桌对三高不友好，这是实话：清煮的（手把肉、羊背子、清炖羊肉）少蘸盐能吃；卤味、风干、内脏、浓汤、炭烤都不合适。能放心点的只有酸奶和奶豆腐（不加糖）。',
+   fit:d=> (d.nt.s>=3||d.nt.f>=3||d.t.indexOf('organ')>=0)?0 : ((d.nt.s<=1&&d.nt.f<=2)?2:(d.nt.f<=2?1:0))},
+  {id:'gout',n:'痛风 · 高尿酸',sub:'少嘌呤 · 吃肉不喝汤',
+   tip:'嘌呤最高的是内脏和浓汤：牛杂汤、羊杂汤、牛骨汤、羊蝎子。肉类“吃肉不喝汤”能少一半；奶类几乎零嘌呤，是这一桌最安全的一张牌。',
+   fit:d=> (d.t.indexOf('organ')>=0||d.nt.u>=3||(d.nt.u>=2&&d.t.indexOf('soup')>=0))?0 : (d.nt.u<=1?2:1)},
+  {id:'lactose',n:'乳糖不耐',sub:'避开鲜奶 · 发酵的可少量',
+   tip:'酸奶、奶豆腐发酵之后乳糖去了大半，多数人能少量吃；黄油几乎不含乳糖；鲜奶（奶茶）、奶皮子、乌日莫就别碰了。',
+   fit:d=> (d.t.indexOf('dairy')>=0&&['tarag','curd','shartos'].indexOf(d.id)<0)?0 : (['tarag','curd','shartos'].indexOf(d.id)>=0?1:2)},
+  {id:'iron',n:'贫血 · 经期',sub:'红肉补铁 · 配维C',
+   tip:'红肉补铁，配一杯沙棘汁（维C）吸收更好；同一桌的砖茶含鞣酸，会把铁锁住——茶放到饭后一小时再喝。',
+   fit:d=> (d.nt.p>=3&&d.t.indexOf('dairy')<0)?2 : (d.nt.p>=2?1:0)},
+  {id:'cold',n:'抗寒 · 体力劳动',sub:'高热量 · 油和蛋白都要',
+   tip:'冬天出牧、室外干活：烤羊尾、烤羊腿、羊背子、牛尾汤，油和蛋白都得够；配砖茶解腻，配炒米顶饿。',
+   fit:d=> ((d.nt.f>=2&&d.nt.p>=2)||(d.nt.c>=2&&d.nt.f>=2))?2 : (d.nt.f>=2?1:0)},
+  {id:'sugar',n:'控糖 · 糖尿病',sub:'低碳水 · 不加糖',
+   tip:'碳水集中在主食和奶食的甜口上：烧麦、馅饼、炒米、加糖的奶皮子与乌日莫都要算进总量；肉和汤可以吃，注意卤味里的糖色。',
+   fit:d=> (d.nt.c>=2||d.t.indexOf('sweet')>=0)?0 : (d.nt.s<=2?2:1)}
+];
+/* 两套菜合起来的一张名单（宜忌页同时看牛和羊） */
+const ALLD=(()=>{const out=[];['cow','sheep'].forEach(k=>{const a=ANIMALS[k];
+  Object.keys(a.dish).forEach(id=>{const d=a.dish[id],n=NUT[id];if(!n)return;
+    out.push({id,name:d.name,an:a.n,key:k,cut:a.cuts.find(c=>c.id===d.cut),nt:n,t:n.t||[]});});});return out;})();
+
 /* 给外部脚本用的数据接口（数字人文：数据可被二次取用） */
 window.ONE_COW={
   get animal(){return CUR},
   get CUTS(){return CUTS}, get DISH(){return DISH}, get TABLE(){return TABLE}, get CUT(){return CUT},
-  ANIMALS, FORAGE, SIDE, csvString, S, jumpDish, pickCut, renderAll, applyAnimal, turnAnimal
+  ANIMALS, FORAGE, SIDE, csvString, S, jumpDish, pickCut, renderAll, applyAnimal, turnAnimal, NUT, DIET, ALLD, jumpDishAny
 };
 
 /* 初始化 */

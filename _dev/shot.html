@@ -18,6 +18,12 @@
     api.renderAll();
   }
   if(p.get('view')) w.document.querySelector('#nav button[data-go="'+p.get('view')+'"]').click();
+  if(p.get('dietg')||p.get('pal')||p.get('palclick')){
+    if(p.get('dietg')) api.S.diet.g=p.get('dietg');
+    if(p.get('pal')) api.S.diet.pal=p.get('pal').split(',');
+    if(p.get('palclick')) w.document.querySelector('.pal[data-pal="'+p.get('palclick')+'"]').click();
+    w.document.querySelector('#nav button[data-go="diet"]').click();
+  }
   if(p.get('scroll')){const pn=w.document.querySelector('#panel');pn.scrollTop=pn.scrollHeight}
   if(p.get('solo')){ const st=w.document.createElement('style');
     st.textContent='.top,.rail,.sheet,.panel,.hint,.organs,.caption,.fig,.legend,.turnbtn,.turn{display:none!important}.main{grid-template-columns:1fr!important}.app{grid-template-rows:1fr!important}';
