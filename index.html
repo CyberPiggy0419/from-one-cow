@@ -508,8 +508,8 @@ const CUTS=[
   {id:'tail',num:'09',name:'牛尾',alias:'尾 · 尾骨',cls:'meat',dishes:['tailstew'],
    desc:'骨多肉少，胶质厚。没有别的做法，只有久炖。',
    p:'M 694 412 C 697 411 706 409 708 418 C 710 427 709 450 708 468 C 707 486 704 514 700 524 C 696 534 688 538 686 528 C 684 518 686 483 686 466 C 686 449 687 433 688 424 C 689 415 691 413 694 412 Z',mk:[697,520]},
-  {id:'udder',num:'10',name:'牛乳',alias:'白食之源 · 奶',cls:'milk',dishes:['milk','curd'],
-   desc:'一头奶牛一天两挤。奶先成茶，再成豆腐；白食（察干伊德）从这一处开始。',
+  {id:'udder',num:'10',name:'牛乳',alias:'白食之源 · 奶',cls:'milk',dishes:['milk','curd','naipi','tarag','wurimo','shartos'],
+   desc:'一头奶牛一天两挤。先煮茶，再点豆腐，再熬皮、发酵、撇脂、打油——白食（察干伊德）六样都从这一处出来。',
    p:'M 660 462 C 665 455 681 455 688 456 C 695 457 700 461 702 468 C 704 475 704 491 700 498 C 696 505 687 508 680 508 C 673 508 663 504 660 496 C 657 488 655 469 660 462 Z',mk:[668,484]},
   {id:'tripe',num:'11',name:'牛肚',alias:'瘤胃 · 毛肚',cls:'offal',dishes:['tripe'],
    desc:'第一个胃，内壁一层层褶皱最挂汤。洗不净就全是味，洗净了就是脆。',
@@ -718,13 +718,52 @@ const DISH={
       {vb:'模',label:'入模压纹',note:'压进木模，压出花纹。',v:'mold',c:'curd',shade:'curd',fx:[],pos:.65,state:'熟'},
       {vb:'晾',label:'上架晾晒',note:'摆上竹匾，风吹日晒，硬到能敲出声。',v:'sunrack',c:'curd',shade:'curd',fx:['wind'],pos:.9,state:'藏'},
     ]},
+  naipi:{cut:'udder',name:'奶皮子',mn:'乌如木 · ором',tag:'白食 · 藏',
+    blurb:'鲜奶小火慢熬，不许滚，只让表面结出一层带细褶的厚皮；筷子挑起来，晾干，叠成一摞。它是奶里最轻、最香的那一层——十几斤奶才熬得出一张。',
+    forage:[],pairs:['milk','curd','s:chaomi','borts'],
+    steps:[
+      {vb:'熬',label:'鲜奶小火慢熬',note:'新挤的奶滤过布，倒进宽口锅。只许小火——一滚就起泡，起了泡就结不成整皮。',v:'pot',c:'none',liquid:'#FBF3E2',fx:['steam'],pos:.25,state:'生',fire:1},
+      {vb:'结',label:'停火，静置结皮',note:'停火，别去动它。温度慢慢落下来，表面绷出一层微微起皱的厚皮——起皱才对。',v:'pot',c:'skin',shade:'skin',fx:['steam'],pos:.35,state:'生'},
+      {vb:'揭',label:'筷子挑出整张',note:'一根筷子插到皮底下，顺着锅边转一圈，整张就下来了。破了也不要紧，下回火再小些。',v:'pot',c:'skin',shade:'skin',fx:['chop'],pos:.5,state:'生'},
+      {vb:'晾',label:'上架晾干',note:'两张叠一层，搭在通风的架子上晾一日，晾到折不断、咬下去咔嚓响。',v:'rack',c:'skin',shade:'skin',fx:['wind'],pos:.9,state:'藏'},
+      {vb:'叠',label:'叠摞切条',note:'叠成一小摞切条，泡进奶茶，或者直接掰着吃。化得最慢，嚼到最后一口还有奶香。',v:'plate',c:'skin',shade:'skin',fx:[],pos:.8,state:'藏'},
+    ]},
+  tarag:{cut:'udder',name:'蒙古酸奶',mn:'塔日格 · тараг',tag:'白食 · 生',
+    blurb:'不加糖，也不买菌粉——留一碗旧酸奶当引子。奶煮开、晾温、兑引子，放在不冷的屋里一夜，第二天晃一晃锅，整块跟着动，就成了。上面那层厚脂另有个名字：乌日莫。',
+    forage:[],pairs:['s:chaomi','naipi','wurimo','milk'],
+    steps:[
+      {vb:'煮',label:'鲜奶煮开',note:'牛奶烧到滚：杀一遍菌，也让奶里的蛋白准备好凝。',v:'pot',c:'none',liquid:'#FCF5E8',fx:['bubble','steam'],pos:.2,state:'生',fire:1},
+      {vb:'晾',label:'晾到温手',note:'必须晾。太烫会把引子里的菌烫死——手指伸进去觉得温，约莫四十度，正好。',v:'pot',c:'none',liquid:'#FCF5E8',fx:['steam'],pos:.3,state:'生'},
+      {vb:'引',label:'兑入旧酸奶',note:'一锅奶兑一小碗旧酸奶，搅匀，让菌有地方落脚。这一碗叫引子，牧区家家都留着。',v:'pot',c:'none',liquid:'#FAF2E0',fx:['pour','swirl'],pos:.4,state:'生'},
+      {vb:'酵',label:'盖布静置一夜',note:'盖一块布，搁在暖处（从前是炕头）。一夜之后凝成整块，表面平平的，一动就颤。',v:'bowl',c:'none',liquid:'#F1DFBB',fx:[],pos:.05,state:'生'},
+      {vb:'盛',label:'盛碗，撒炒米',note:'一勺酸奶一勺炒米，也可以撒白糖。夏天凉着吃；剩下的留着，明天还是引子。',v:'bowl',c:'none',liquid:'#F1DFBB',fx:['specks:#E8D08A'],pos:.1,state:'生'},
+    ]},
+  wurimo:{cut:'udder',name:'乌日莫',mn:'乌日莫 · өрөм',tag:'白食 · 熟',
+    blurb:'奶煮开、晾一夜，面上浮起一层厚厚的脂，撇出来就是乌日莫，也叫奶嚼口。和奶皮子同一个词根：一个熬出来晾干，一个撇出来现吃。撒炒米，最香。',
+    forage:['mizi'],pairs:['s:chaomi','milk','naipi','tarag'],
+    steps:[
+      {vb:'煮',label:'鲜奶煮沸',note:'和做酸奶一个开头：鲜奶烧开，晾凉。',v:'pot',c:'none',liquid:'#FCF5E8',fx:['bubble','steam'],pos:.2,state:'生',fire:1},
+      {vb:'晾',label:'晾一夜，脂浮上来',note:'搁一夜。奶脂轻，慢慢浮到面上，凝成一层厚厚的、发黄的脂。',v:'pot',c:'none',liquid:'#FBF4E0',fx:['steam'],pos:.35,state:'生'},
+      {vb:'撇',label:'撇出上层的厚脂',note:'用勺子顺着锅边撇，一层一层撇进碗里。撇得越干，剩下的奶越清。',v:'bowl',c:'cream',shade:'cream',fx:['swirl'],pos:.5,state:'熟'},
+      {vb:'拌',label:'撒炒米拌着吃',note:'撒一把炒米，或者拌白糖。脂厚，炒米脆；也有人拿它抹焙子、化进奶茶。',v:'bowl',c:'cream',shade:'cream',fx:['specks:#E8D08A'],pos:.6,state:'熟'},
+    ]},
+  shartos:{cut:'udder',name:'黄油',mn:'酥油 · шар тос',tag:'白食 · 藏',
+    blurb:'乌日莫攒够一罐，倒进木桶里一下一下地捣。奶脂抱成团，剩下的是白酸奶汤——牧区的孩子当饮料喝。撇净、撒一点盐，黄油能放一冬。',
+    forage:['yan'],pairs:['s:chaomi','s:beizi','milk','wurimo'],
+    steps:[
+      {vb:'攒',label:'攒够一罐乌日莫',note:'今天撇一勺，明天撇一勺，攒到够打一锅的量才动手。',v:'bowl',c:'cream',shade:'cream',fx:[],pos:.4,state:'熟'},
+      {vb:'打',label:'木杵捣打',note:'倒进木桶（或大锅），一下一下地捣、搅。先是稀，后来发稠，最后奶脂抱成小团。',v:'pot',c:'cream',shade:'cream',fx:['swirl'],pos:.5,state:'熟'},
+      {vb:'澄',label:'撇掉白酸奶汤',note:'团子浮上来，底下是白汤。撇出去，那是酸奶汤，别倒掉——加糖就是一罐饮料。',v:'pot',c:'none',liquid:'#EFE0C0',fx:['pour'],pos:.6,state:'熟'},
+      {vb:'模',label:'撒盐，入模压块',note:'撒一小撮盐（能久放），趁软压进木模，压出花纹。',v:'mold',c:'butter',shade:'butter',fx:['salt'],pos:.6,state:'藏'},
+      {vb:'块',label:'切块装盘',note:'切块装盘。抹炒米、抹焙子，或者丢一小块进滚奶茶里。',v:'plate',c:'butter',shade:'butter',fx:[],pos:.8,state:'藏'},
+    ]},
 };
 
 /* 席：items 用菜 id 或 s:配角 */
 const TABLE=[
   {id:'morning',name:'早茶',when:'天亮，出牧之前',
    note:'蒙古语里没有“早点”，只有“早茶”。茶是底，炒米是饭，奶食与肉食压住一上午。',
-   items:['milk','curd','borts','s:chaomi','s:guozi'],
+   items:['milk','curd','naipi','tarag','borts','s:chaomi','s:guozi'],
    flav:['咸','香','奶','脆','耐饿']},
   {id:'hotpot',name:'冬夜涮锅',when:'零下二十度，屋里',
    note:'铜锅中间是炭，四周是汤。肉片薄到透光，七上八下就够。蘸料三样：芝麻酱、韭菜花、腐乳。',
@@ -732,7 +771,7 @@ const TABLE=[
    flav:['鲜','咸','麻','酸','热']},
   {id:'guest',name:'待客',when:'客人进门，先茶后酒',
    note:'先上凉的（酱牛肉、卤牛头肉），再上热的（烤肋排），中间一道汤。奶食先摆，肉在后。',
-   items:['braise','face','ribs','tripe','s:shaji'],
+   items:['braise','face','ribs','tripe','wurimo','s:shaji'],
    flav:['香','厚','酸','鲜','咸']},
   {id:'stove',name:'灶上',when:'冬天，一灶到底',
    note:'炖、焖、汤都在一口灶上。土豆吸油，蹄筋挂汁，骨头熬到发白。',
@@ -740,7 +779,7 @@ const TABLE=[
    flav:['厚','糯','鲜','暖']},
   {id:'road',name:'行囊',when:'出门，或者搬家',
    note:'肉干、奶豆腐、炒米、砖茶，四样都能放，四样都不用再生火。牧人的远行，靠的是脱水与发酵。',
-   items:['borts','curd','s:chaomi','s:zhuangcha'],
+   items:['borts','curd','naipi','s:chaomi','s:zhuangcha'],
    flav:['干','咸','耐存']},
 ];
 
@@ -797,7 +836,10 @@ const SH={
   potato:{a:'#E3C97C',b:'#F2E2A8',c:'#A88B3E',f:'#FBF1C8'},
   bone:{a:'#EFE5CE',b:'#FBF6E6',c:'#A8956E',f:'#FFFDF4'},
   tendon:{a:'#E8D6A8',b:'#F6EAC6',c:'#A98B4C',f:'#FFF8E0'},
-  brick:{a:'#4A3A2A',b:'#6B573E',c:'#2A1F14',f:'#9C8664'}
+  brick:{a:'#4A3A2A',b:'#6B573E',c:'#2A1F14',f:'#9C8664'},
+  skin:{a:'#EFDCB0',b:'#FBF2D6',c:'#C2A567',f:'#FFFDF4'},
+  cream:{a:'#FBF3DD',b:'#FFFDF6',c:'#D6C49C',f:'#FFFFFF'},
+  butter:{a:'#E9C455',b:'#F8E08E',c:'#B08A22',f:'#FFF5C6'}
 };
 /* 渐变：给每一档肉色生成一个顶亮底暗的渐变，供 SHAPE 用 */
 Object.keys(SH).forEach(k=>{SH[k].gid='gm_'+k});
@@ -893,6 +935,36 @@ const SHAPE={
     rows.forEach(r=>{for(let c=0;c<5;c++){const x=r[0]+c*30,y=r[1]+Math.abs(c-2)*4;hc+=`<path d="M ${x} ${y} q 8 -11 16 0" fill="none" stroke="${sh.c}" stroke-width="1.4" opacity=".42"/>`}});
     return `<path d="M -152 6 C -138 -40 -66 -54 0 -50 C 70 -46 132 -30 154 2 C 162 26 122 46 60 48 C -12 50 -112 46 -148 28 C -160 20 -160 12 -152 6 Z" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.6"/>
     <path d="M -128 -16 C -80 -40 -10 -44 40 -40" fill="none" stroke="#FFF2E0" stroke-width="3" opacity=".25" stroke-linecap="round"/>${hc}`},
+  skin(sh,w,h,drape){
+    const g=`url(#${sh.gid})`;
+    if(drape)return `<g>
+    <path d="M ${(-w*.5).toFixed(1)} 0 L ${(w*.5).toFixed(1)} 0 L ${(w*.46).toFixed(1)} ${(h*.86).toFixed(1)} C ${(w*.3).toFixed(1)} ${(h*.94).toFixed(1)} ${(w*.2).toFixed(1)} ${(h*.78).toFixed(1)} ${(w*.04).toFixed(1)} ${(h*.86).toFixed(1)} C ${(-w*.12).toFixed(1)} ${(h*.94).toFixed(1)} ${(-w*.26).toFixed(1)} ${(h*.8).toFixed(1)} ${(-w*.42).toFixed(1)} ${(h*.88).toFixed(1)} Z" fill="${g}" stroke="${sh.c}" stroke-width="1.8"/>
+    <path d="M ${(-w*.3).toFixed(1)} ${(h*.12).toFixed(1)} C ${(-w*.34).toFixed(1)} ${(h*.4).toFixed(1)} ${(-w*.3).toFixed(1)} ${(h*.62).toFixed(1)} ${(-w*.26).toFixed(1)} ${(h*.78).toFixed(1)} M ${(-w*.04).toFixed(1)} ${(h*.12).toFixed(1)} C ${(-w*.02).toFixed(1)} ${(h*.42).toFixed(1)} ${(-w*.04).toFixed(1)} ${(h*.66).toFixed(1)} ${(-w*.02).toFixed(1)} ${(h*.8).toFixed(1)} M ${(w*.26).toFixed(1)} ${(h*.12).toFixed(1)} C ${(w*.28).toFixed(1)} ${(h*.4).toFixed(1)} ${(w*.24).toFixed(1)} ${(h*.64).toFixed(1)} ${(w*.2).toFixed(1)} ${(h*.8).toFixed(1)}" fill="none" stroke="${sh.c}" stroke-width="1" opacity=".28"/>
+    <path d="M ${(-w*.44).toFixed(1)} ${(h*.06).toFixed(1)} L ${(w*.44).toFixed(1)} ${(h*.06).toFixed(1)}" stroke="${sh.f}" stroke-width="2.4" opacity=".7" stroke-linecap="round"/>
+  </g>`;
+    return `<g>
+    <ellipse cx="4" cy="${(h*.44).toFixed(1)}" rx="${(w*.44).toFixed(1)}" ry="${(h*.13).toFixed(1)}" fill="rgba(31,28,21,.13)"/>
+    <path d="M ${(-w*.5).toFixed(1)} ${(h*.02).toFixed(1)} C ${(-w*.5).toFixed(1)} ${(-h*.2).toFixed(1)} ${(-w*.34).toFixed(1)} ${(-h*.36).toFixed(1)} ${(-w*.14).toFixed(1)} ${(-h*.42).toFixed(1)} C ${(w*.04).toFixed(1)} ${(-h*.49).toFixed(1)} ${(w*.34).toFixed(1)} ${(-h*.44).toFixed(1)} ${(w*.46).toFixed(1)} ${(-h*.26).toFixed(1)} C ${(w*.56).toFixed(1)} ${(-h*.1).toFixed(1)} ${(w*.52).toFixed(1)} ${(h*.12).toFixed(1)} ${(w*.34).toFixed(1)} ${(h*.22).toFixed(1)} C ${(w*.14).toFixed(1)} ${(h*.34).toFixed(1)} ${(-w*.2).toFixed(1)} ${(h*.34).toFixed(1)} ${(-w*.36).toFixed(1)} ${(h*.24).toFixed(1)} C ${(-w*.46).toFixed(1)} ${(h*.18).toFixed(1)} ${(-w*.5).toFixed(1)} ${(h*.12).toFixed(1)} ${(-w*.5).toFixed(1)} ${(h*.02).toFixed(1)} Z" fill="${g}" stroke="${sh.c}" stroke-width="1.8"/>
+    <path d="M ${(-w*.34).toFixed(1)} ${(-h*.16).toFixed(1)} C ${(-w*.2).toFixed(1)} ${(-h*.32).toFixed(1)} ${(w*.1).toFixed(1)} ${(-h*.36).toFixed(1)} ${(w*.34).toFixed(1)} ${(-h*.24).toFixed(1)}" fill="none" stroke="${sh.f}" stroke-width="${Math.max(2,h*.06).toFixed(1)}" opacity=".55" stroke-linecap="round"/>
+    <path d="M ${(-w*.24).toFixed(1)} ${(h*.1).toFixed(1)} C ${(-w*.06).toFixed(1)} ${(h*.16).toFixed(1)} ${(w*.14).toFixed(1)} ${(h*.14).toFixed(1)} ${(w*.3).toFixed(1)} ${(h*.06).toFixed(1)}" fill="none" stroke="${sh.c}" stroke-width="1.1" opacity=".35"/>
+    <path d="M ${(-w*.1).toFixed(1)} ${(-h*.26).toFixed(1)} C ${(w*.04).toFixed(1)} ${(-h*.3).toFixed(1)} ${(w*.2).toFixed(1)} ${(-h*.28).toFixed(1)} ${(w*.32).toFixed(1)} ${(-h*.2).toFixed(1)}" fill="none" stroke="${sh.f}" stroke-width="1.4" opacity=".5"/>
+  </g>`},
+  cream(sh,r){
+    return `<g>
+    <ellipse cx="${(r*.06).toFixed(1)}" cy="${(r*.44).toFixed(1)}" rx="${(r*.88).toFixed(1)}" ry="${(r*.22).toFixed(1)}" fill="rgba(31,28,21,.14)"/>
+    <path d="M ${(-r*.86).toFixed(1)} ${(r*.2).toFixed(1)} C ${(-r*.96).toFixed(1)} ${(-r*.06).toFixed(1)} ${(-r*.6).toFixed(1)} ${(-r*.3).toFixed(1)} ${(-r*.2).toFixed(1)} ${(-r*.36).toFixed(1)} C ${(r*.1).toFixed(1)} ${(-r*.42).toFixed(1)} ${(r*.52).toFixed(1)} ${(-r*.34).toFixed(1)} ${(r*.74).toFixed(1)} ${(-r*.1).toFixed(1)} C ${(r*.92).toFixed(1)} ${(r*.1).toFixed(1)} ${(r*.7).toFixed(1)} ${(r*.34).toFixed(1)} ${(r*.3).toFixed(1)} ${(r*.4).toFixed(1)} C ${(-r*.1).toFixed(1)} ${(r*.46).toFixed(1)} ${(-r*.68).toFixed(1)} ${(r*.42).toFixed(1)} ${(-r*.86).toFixed(1)} ${(r*.2).toFixed(1)} Z" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.6"/>
+    <path d="M ${(-r*.56).toFixed(1)} ${(-r*.08).toFixed(1)} C ${(-r*.36).toFixed(1)} ${(-r*.28).toFixed(1)} ${(r*.04).toFixed(1)} ${(-r*.32).toFixed(1)} ${(r*.4).toFixed(1)} ${(-r*.2).toFixed(1)}" fill="none" stroke="${sh.f}" stroke-width="${(r*.1).toFixed(1)}" opacity=".6" stroke-linecap="round"/>
+    <path d="M ${(-r*.2).toFixed(1)} ${(r*.14).toFixed(1)} C ${(r*.06).toFixed(1)} ${(r*.22).toFixed(1)} ${(r*.36).toFixed(1)} ${(r*.18).toFixed(1)} ${(r*.52).toFixed(1)} ${(r*.06).toFixed(1)}" fill="none" stroke="${sh.c}" stroke-width="1.1" opacity=".3"/>
+  </g>`},
+  butter(sh,w,h){
+    return `<g>
+    <ellipse cx="${(w*.04).toFixed(1)}" cy="${(h*.46).toFixed(1)}" rx="${(w*.5).toFixed(1)}" ry="${(h*.13).toFixed(1)}" fill="rgba(31,28,21,.16)"/>
+    <path d="M ${(-w*.5).toFixed(1)} ${(-h*.08).toFixed(1)} L ${(-w*.2).toFixed(1)} ${(-h*.52).toFixed(1)} L ${(w*.5).toFixed(1)} ${(-h*.44).toFixed(1)} L ${(w*.2).toFixed(1)} ${(-h*.02).toFixed(1)} Z" fill="${sh.b}" stroke="${sh.c}" stroke-width="1.6"/>
+    <path d="M ${(-w*.5).toFixed(1)} ${(-h*.08).toFixed(1)} L ${(w*.2).toFixed(1)} ${(-h*.02).toFixed(1)} L ${(w*.2).toFixed(1)} ${(h*.44).toFixed(1)} L ${(-w*.5).toFixed(1)} ${(h*.38).toFixed(1)} Z" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.6"/>
+    <path d="M ${(w*.2).toFixed(1)} ${(-h*.02).toFixed(1)} L ${(w*.5).toFixed(1)} ${(-h*.44).toFixed(1)} L ${(w*.5).toFixed(1)} ${(-h*.02).toFixed(1)} L ${(w*.2).toFixed(1)} ${(h*.44).toFixed(1)} Z" fill="${sh.a}" stroke="${sh.c}" stroke-width="1.6"/>
+    <path d="M ${(-w*.3).toFixed(1)} ${(-h*.2).toFixed(1)} L ${(w*.02).toFixed(1)} ${(-h*.18).toFixed(1)}" stroke="${sh.f}" stroke-width="${Math.max(1.6,h*.07).toFixed(1)}" opacity=".8" stroke-linecap="round"/>
+    <path d="M ${(-w*.34).toFixed(1)} ${(h*.16).toFixed(1)} C ${(-w*.1).toFixed(1)} ${(h*.2).toFixed(1)} ${(w*.02).toFixed(1)} ${(h*.18).toFixed(1)} ${(w*.1).toFixed(1)} ${(h*.12).toFixed(1)}" fill="none" stroke="${sh.f}" stroke-width="1.4" opacity=".35"/>
+  </g>`},
   curd(sh,s){s=s||54;
     return `<rect x="${-s/2}" y="${-s/2+3}" width="${s}" height="${s}" rx="8" fill="rgba(31,28,21,.14)"/>
     <rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="8" fill="url(#${sh.gid})" stroke="${sh.c}" stroke-width="1.5"/>
@@ -1045,6 +1117,19 @@ const CONTENT={
   curdsoup(a,sh,o){let s='';
     for(let i=0;i<10;i++){s+=`<ellipse cx="${(a.x-116+i*26+rnd(i)*10).toFixed(1)}" cy="${(a.y-18-rnd(i+9)*9).toFixed(1)}" rx="${(15+rnd(i+2)*11).toFixed(1)}" ry="${(9+rnd(i+5)*6).toFixed(1)}" fill="${sh.a}" stroke="${sh.c}" stroke-width="1"/>`}
     return s},
+  skin(a,sh,o){
+    if(o.v==='rack')return [-152,0,152].map((x,i)=>`<g ${G(a.x+x,a.y,0)}><path d="M 0 -22 q 0 12 4 16" fill="none" stroke="${CINK}" stroke-width="2"/><g ${G(0,26+i%2*4,-1+i)}>${SHAPE.skin(sh,120,150,1)}</g><g ${G(3,64,1)}><path d="M 0 -22 q 0 12 4 16" fill="none" stroke="${CINK}" stroke-width="2"/></g><g ${G(8,104,2-i)}>${SHAPE.skin(sh,112,140,1)}</g></g>`).join('');
+    if(o.v==='pot')return `<g ${G(a.x,a.y-24,0)}>`+[0,1,2].map(i=>`<g ${G(i*6-6,i*3-4,0)}>${SHAPE.skin(sh,224-i*14,50-i*4)}</g>`).join('')+`</g>`;
+    if(o.v==='plate')return [[-64,-14,-5],[64,-6,4],[0,10,0]].map(p=>`<g ${G(a.x+p[0],a.y+p[1]-8,p[2])}>${SHAPE.skin(sh,190,84)}</g>`).join('');
+    return [[-40,-10,0],[30,6,6]].map(p=>`<g ${G(a.x+p[0],a.y+p[1],p[2])}>${SHAPE.skin(sh,140,84)}</g>`).join('')},
+  cream(a,sh,o){
+    if(o.v==='bowl')return `<g ${G(a.x,a.y-14,0)}>${SHAPE.cream(sh,74)}</g>`;
+    if(o.v==='pot')return [-112,-34,44,120].map((x,i)=>`<g ${G(a.x+x*.72,a.y-40+(i%2)*8,0)}>${SHAPE.cream(sh,40)}</g>`).join('');
+    return [[-70,-26,0],[48,-10,4]].map(p=>`<g ${G(a.x+p[0],a.y+p[1],p[2])}>${SHAPE.cream(sh,64)}</g>`).join('')},
+  butter(a,sh,o){
+    if(o.v==='mold')return [-72,72].map(x=>`<g ${G(a.x+x,a.y-34,0)}>${SHAPE.butter(sh,78,54)}</g>`).join('');
+    if(o.v==='plate')return [[-58,0,-4],[58,2,3],[0,-14,0]].map(p=>`<g ${G(a.x+p[0],a.y+p[1]-8,p[2])}>${SHAPE.butter(sh,96,68)}</g>`).join('');
+    return [[-56,0,0],[52,4,4]].map(p=>`<g ${G(a.x+p[0],a.y-46+p[1],p[2])}>${SHAPE.butter(sh,88,60)}</g>`).join('')},
   bone(a,sh,o){return [[-136,-46,-10],[92,-62,7],[4,-8,3]].map(p=>`<g ${G(a.x+p[0],a.y+p[1],p[2],.86)}>${SHAPE.bone(sh,200)}</g>`).join('')},
   tripe(a,sh,o){return `<g ${G(a.x,a.y-52,0)}>${SHAPE.tripe(sh)}</g>`},
   tendon(a,sh,o){return [[-10,-22],[-2,-44],[8,-18]].map((p,i)=>`<g ${G(a.x+p[0]*(i-1),a.y+p[1],[0,0,0][i])}>${SHAPE.strip(sh,214,34)}</g>`).join('')},
@@ -1091,9 +1176,11 @@ const FX={
     s+=`<circle class="bub" style="animation-delay:${(i*.27).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(4+rnd(i+9)*6).toFixed(1)}" fill="rgba(255,255,255,.32)" stroke="rgba(255,255,255,.55)" stroke-width="1"/>`}return s},
   wind(){let s='';for(let i=0;i<3;i++){s+=`<path class="wind" style="animation-delay:${i*.6}s" d="M 236 ${232+i*62} q 60 -20 120 0 t 120 0 t 120 0 t 120 0"/>`}return s},
   oil(a,o){return [[-124,-6],[12,2],[-62,8],[92,-4],[150,6]].map(p=>`<path d="M ${a.x+p[0]} ${a.y+p[1]} q 12 -8 24 0" fill="none" stroke="#E8D197" stroke-width="2.4" opacity=".85" stroke-linecap="round"/>`).join('')},
-  chop(a,o){return `<g><line x1="${a.x+156}" y1="${a.y-196}" x2="${a.x-4}" y2="${a.y-62}" stroke="#4A3A25" stroke-width="5" stroke-linecap="round"/>
+  chop(a,o){const sh0=SH[o.shade]||SH.raw;
+    const it=o.c==='skin'?SHAPE.skin(sh0,108,54):o.c==='curd'?SHAPE.curd(sh0,40):o.c==='cream'?SHAPE.cream(sh0,36):SHAPE.slice(sh0,120,40);
+    return `<g><line x1="${a.x+156}" y1="${a.y-196}" x2="${a.x-4}" y2="${a.y-62}" stroke="#4A3A25" stroke-width="5" stroke-linecap="round"/>
     <line x1="${a.x+192}" y1="${a.y-188}" x2="${a.x+10}" y2="${a.y-54}" stroke="#4A3A25" stroke-width="5" stroke-linecap="round"/>
-    <g ${G(a.x-4,a.y-56,-8)}>${SHAPE.slice(SH.raw,120,40)}</g></g>`},
+    <g ${G(a.x-4,a.y-56,-8)}>${it}</g></g>`},
   swirl(a,o){return `<g ${G(a.x,a.y-62,0)}><path class="swirl" d="M 0 -88 A 88 88 0 1 1 -74 48" fill="none" stroke="rgba(31,28,21,.32)" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/>
     <path d="M -74 48 l -3 -22 M -74 48 l 22 -3" fill="none" stroke="rgba(31,28,21,.4)" stroke-width="3" stroke-linecap="round"/></g>`},
   frost(a,o){return [[-116,-62],[112,-74],[-44,-112]].map(p=>`<g ${G(a.x+p[0],a.y+p[1],0)} opacity=".6" stroke="#93AAB0" stroke-width="2" stroke-linecap="round" fill="none"><line x1="-9" y1="0" x2="9" y2="0"/><line x1="0" y1="-9" x2="0" y2="9"/><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/></g>`).join('')},
@@ -1264,8 +1351,8 @@ const forageName=id=>FORAGE[id]?FORAGE[id].n:id;
 function introHTML(){
   return `<div class="p-head"><span class="p-num">图版说明</span><span class="p-tag">NOTE</span></div>
     <p class="lead">一头牛，站在锡林郭勒的草场上。</p>
-    <p class="p-desc">它吃下的沙葱、莜麦、胡麻、砖茶，最后都进了人的盘子。蒙古族把食物分作白食（察干伊德）与红食（乌兰伊德），炒米、面食一类又常单列，称“棕食”。一头牛，恰好横跨这三类。</p>
-    <div class="stats"><div><b>13</b><span>部位</span></div><div><b>14</b><span>道菜</span></div><div><b>21</b><span>种草料</span></div><div><b>5</b><span>桌席面</span></div></div>
+    <p class="p-desc">它吃下的沙葱、莜麦、胡麻、砖茶，最后都进了人的盘子。蒙古族把食物分作白食（察干伊德）与红食（乌兰伊德），炒米、面食一类又常单列，称“棕食”。一头牛，恰好横跨这三类——白食六样（奶茶、奶豆腐、奶皮子、酸奶、乌日莫、黄油）都从牛乳一处出来。</p>
+    <div class="stats"><div><b>${CUTS.length}</b><span>部位</span></div><div><b>${Object.keys(DISH).length}</b><span>道菜</span></div><div><b>${FORAGE_IDS.length}</b><span>种草料</span></div><div><b>${TABLE.length}</b><span>桌席面</span></div></div>
     <div class="sec-k">索引 <i>INDEX</i></div>
     <div class="idx">${CUTS.map(c=>`<button class="${c.cls}" data-cut="${c.id}"><i>${c.num}</i>${c.name}</button>`).join('')}</div>
     <div class="sec-k">怎么用 <i>HOW</i></div>
@@ -1452,7 +1539,7 @@ function guideHTML(){
     <div class="vh"><h2>凡例</h2><p>这张网页是怎么做出来的、数据从哪来、还差什么。</p><span class="vh-r">PL. 04 — NOTES</span></div>
     <div class="guide">
       <div>
-        <p class="vlead" style="margin-top:0">它是一个数据集的一张视图。数据只有四样东西：一头牛身上的十三个部位、十四道菜、二十一种草料（含盐与砖茶）、五桌席面。网页不解释菜谱，只把“草料 → 牛 → 部位 → 工法 → 菜 → 席”这条链摊开给人看。</p>
+        <p class="vlead" style="margin-top:0">它是一个数据集的一张视图。数据只有四样东西：一头牛身上的十三个部位、十八道菜、二十一种草料（含盐与砖茶）、五桌席面。网页不解释菜谱，只把“草料 → 牛 → 部位 → 工法 → 菜 → 席”这条链摊开给人看。</p>
         <h3>三条线索</h3>
         <ol>
           <li><b>物性</b>：生 → 熟 → 藏。每道工序都标着这块肉此刻在哪儿。风干牛肉干走到“藏”，涮肉停在“熟”——同一头牛身上，时间被分成两种。</li>
@@ -1461,8 +1548,8 @@ function guideHTML(){
         </ol>
         <h3>数据</h3>
         <table class="schema"><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody>
-          <tr><td>部位 → 菜</td><td>十三个部位，每个一至两道菜</td></tr>
-          <tr><td>菜 → 草料</td><td>十四道菜共用二十一种草料，可双向检索</td></tr>
+          <tr><td>部位 → 菜</td><td>十三个部位；牛乳一处出六道白食</td></tr>
+          <tr><td>菜 → 草料</td><td>十八道菜共用二十一种草料，可双向检索</td></tr>
           <tr><td>菜 → 搭配</td><td>同席出现的菜与配角（炒米、焙子、韭菜花酱……）</td></tr>
           <tr><td>席 → 菜</td><td>五桌席面及其味觉结构</td></tr>
         </tbody></table>
@@ -1491,7 +1578,7 @@ function guideHTML(){
           <li>加一张“一头牛能喂多少人”的换算（出肉率 × 席面人数）</li>
         </ul>
         <h3>图片</h3>
-        <p style="font-size:12.5px">牛体照片与十四张成菜图来自 Pexels，按其免费授权（Pexels License）使用，可自由用于非商业与商业项目，无需署名；此处仍逐张记下原图编号与链接，见仓库里的 CREDITS.md。除牛体照外的成菜图是“示意照片”——拍的是同类做法，不是草原上的那一盘；工序一栏仍是原来的矢量示意图。</p>
+        <p style="font-size:12.5px">牛体照片与十八张成菜图来自 Pexels，按其免费授权（Pexels License）使用，可自由用于非商业与商业项目，无需署名；此处仍逐张记下原图编号与链接，见仓库里的 CREDITS.md。除牛体照外的成菜图是“示意照片”——拍的是同类做法，不是草原上的那一盘；工序一栏仍是原来的矢量示意图。</p>
         <h3>怎么念</h3>
         <p style="font-size:12.5px">生 → 熟 → 藏 的三角来自列维-斯特劳斯《生食与熟食》（Le Cru et le Cuit, 1964）。把“草料”当作食材的上游来看，是饮食人类学里“食物链”一路的写法。</p>
         <p style="font-size:12.5px">物质文化史一路：Jack Goody《烹饪、菜肴与阶级》讨论“高级菜肴”如何靠远距离贸易形成；西敏司《甜与权力》把糖放进帝国贸易。砖茶进草原，正是同一条线索。</p>

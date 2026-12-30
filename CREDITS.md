@@ -18,6 +18,10 @@
 | 牛尾汤 | `assets/dishes/tailstew.jpg` | [37048884](https://www.pexels.com/photo/37048884/) | Indonesian Oxtail Soup with Vegetables | 未记录 |
 | 蒙古奶茶 | `assets/dishes/milk.jpg` | [5946614](https://www.pexels.com/photo/5946614/) | Cup of milk tea on table | 未记录 |
 | 奶豆腐 | `assets/dishes/curd.jpg` | [34636900](https://www.pexels.com/photo/34636900/) | Fresh Mediterranean Salad in White Bowl | 未记录 |
+| 奶皮子 | `assets/dishes/naipi.jpg` | [34056579](https://www.pexels.com/photo/34056579/) | Overflowing Milk in Golden Pot on Stove | ViAn Photography |
+| 蒙古酸奶 | `assets/dishes/tarag.jpg` | [10809259](https://www.pexels.com/photo/10809259/) | White Ceramic Bowl filled with Yogurt | 未记录 |
+| 乌日莫 | `assets/dishes/wurimo.jpg` | [37336699](https://www.pexels.com/photo/37336699/) | Turkish Clotted Cream with Honey and Pistachio | 未记录 |
+| 黄油 | `assets/dishes/shartos.jpg` | [7966386](https://www.pexels.com/photo/7966386/) | Butter on a Wooden Plate | Felicity Tai |
 | 牛杂汤 | `assets/dishes/tripe.jpg` | [32977251](https://www.pexels.com/photo/32977251/) | Delicious Bowl of Spicy Noodle Soup with Herbs | 未记录 |
 | 牛骨汤 | `assets/dishes/bonesoup.jpg` | [1247675](https://www.pexels.com/photo/1247675/) | Soap On White Ceramic Bowl | 未记录 |
 | 酱焖牛蹄筋 | `assets/dishes/tendon.jpg` | [37784136](https://www.pexels.com/photo/37784136/) | Savory Braised Beef in Stainless Steel Bowl | 未记录 |
@@ -25,5 +29,5 @@
 ## 说明
 
 - **牛体照**：草地上站着的黑白花牛，侧前 3/4 视角；页面上覆盖了 10 个编号热区（贴合牛身轮廓的分区路径 + 编号标记），坐标写在 `index.html` 的 `CUTS[].p` 与 `CUTS[].mk` 里，单位是 SVG viewBox 的 1000×620。
-- **成菜照**：多为同类做法的示意照片，不是草原实拍。原图标题显示其中几张来自别的菜系（例如 30635686 是巴西炖牛肉、37048884 是印尼牛尾汤、34636900 是地中海沙拉）。要换成实拍，把同名文件覆盖为 4:3 的 JPG 即可，代码不用动。
+- **成菜照**：多为同类做法的示意照片，不是草原实拍。原图标题显示其中几张来自别的菜系（例如 30635686 是巴西炖牛肉、37048884 是印尼牛尾汤、34636900 是地中海沙拉、37336699 是土耳其 kaymak 凝脂奶油、34056579 是炉上溢锅的鲜奶、10809259 是土耳其酸奶）。要换成实拍，把同名文件覆盖为 4:3 的 JPG 即可，代码不用动。
 - **工序插画**：仍是站内手写的 SVG（`index.html` 里的 `scene*`/`fx*` 一带），不属于本条授权范围。
