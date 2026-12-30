@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><title>dash probe</title>
+<style>body{margin:0;font:12px monospace}#out{padding:8px;white-space:pre-wrap}</style>
+<pre id="out">loading</pre>
+<iframe id="f" src="../index.html" style="width:1200px;height:800px;position:absolute;left:-9999px"></iframe>
+<script>
+const out=document.getElementById('out'),log=[];
+function scan(win,frameTag){
+  const doc=win.document,els=doc.querySelectorAll('*');
+  for(const el of els){
+    for(const pseudo of [null,'::before','::after']){
+      const cs=win.getComputedStyle(el,pseudo);
+      const sides=['Top','Right','Bottom','Left'].filter(s=>{const w=parseFloat(cs['border'+s+'Width'])||0,st=cs['border'+s+'Style'];return (st==='dashed'||st==='dotted')});
+      if(sides.length&&(pseudo===null||cs.content!=='none')){
+        log.push(`[${frameTag}] ${el.tagName}#${el.id||''}.${(el.className&&el.className.baseVal!==undefined?el.className.baseVal:el.className)||''}${pseudo||''} ${sides.join('|')} :: ${(el.textContent||'').trim().slice(0,40)}`);
+      }
+    }
+    if(el.tagName.toLowerCase()==='svg'||el.namespaceURI==='http://www.w3.org/2000/svg'){
+      const cs=win.getComputedStyle(el);
+      if((cs.strokeDasharray&&cs.strokeDasharray!=='none')&&(el.tagName==='rect'||el.tagName==='path'||el.tagName==='circle')){
+        log.push(`[${frameTag}] SVG ${el.tagName} class=${(el.className.baseVal||'')} dash=${cs.strokeDasharray} :: ${(el.parentElement&&el.parentElement.textContent||'').trim().slice(0,30)}`);
+      }
+    }
+  }
+}
+const f=document.getElementById('f');
+f.onload=()=>{
+  const w=f.contentWindow, k=el=>el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  try{
+    scan(w,'home');
+    for(const v of ['body','forage','table','pk','diet','guide']){
+      const b=w.document.querySelector(`.nav button[data-go="${v}"]`);
+      if(b){k(b);scan(w,v);} else log.push('no nav '+v);
+    }
+    k(w.document.querySelector('.nav button[data-go="body"]'));
+    const c1=w.document.querySelector('[data-cut]'); if(c1){k(c1);scan(w,'cut');
+      const ops=w.document.querySelectorAll('[data-op]'); if(ops.length){k(ops[ops.length-1]);scan(w,'dish');}
+    }
+    const s1=w.document.querySelector('[data-side]'); if(s1){k(s1);scan(w,'side');}
+  }catch(e){log.push('ERR '+(e.stack||e.message))}
+  out.textContent='COUNT '+log.length+'\n'+log.join('\n')+'\nDONE';
+};
+</script>

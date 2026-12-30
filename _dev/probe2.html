@@ -24,8 +24,8 @@
       log('cuts: '+api.CUTS.length+' dishes: '+Object.keys(api.DISH).length);
       // 1. hotspots
       const hits=qa('#gCow .mk'), regions=qa('#gCow .region');
-      log('markers: '+hits.length+' regions: '+regions.length+' organs: '+qa('#organs button').length);
-      const allIds=new Set([...hits,...regions,...qa('#gCow .hit'),...qa('#organs button')].map(e=>e.dataset.cut));
+      log('markers: '+hits.length+' regions: '+regions.length+' organs: '+qa('#organs button[data-cut]').length);
+      const allIds=new Set([...hits,...regions,...qa('#gCow .hit'),...qa('#organs button[data-cut]')].map(e=>e.dataset.cut));
       log('reachable cuts: '+allIds.size+' / '+api.CUTS.length);
       if(allIds.size!==api.CUTS.length){log('FAIL reachable '+allIds.size);bad++}
       for(let i=0;i<hits.length;i++){
@@ -42,8 +42,8 @@
         await sleep(50);
         if(api.S.cut!==id){log('FAIL region '+id);bad++}
       }
-      for(const id of [...new Set(qa('#organs button').map(b=>b.dataset.cut))]){
-        const b=qa('#organs button').find(x=>x.dataset.cut===id);
+      for(const id of [...new Set(qa('#organs button[data-cut]').map(b=>b.dataset.cut))]){
+        const b=qa('#organs button[data-cut]').find(x=>x.dataset.cut===id);
         b.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(60);
         if(api.S.cut!==id){log('FAIL organ '+id);bad++}
       }
@@ -171,6 +171,70 @@
     api.jumpDishAny(cowDish); await sleep(150);
     if(api.animal!=='cow'||api.S.dish!==cowDish||!q('.dish-name')){log('FAIL jumpDishAny '+cowDish+' '+api.animal+' '+api.S.dish);bad++}
     else log('jumpDishAny ok');
+    // 9. 小食：每个配角都能点、有步骤、有照片（不留虚线）
+    const usedKeys=new Set();
+    ['cow','sheep'].forEach(a=>{const A2=api.ANIMALS[a];Object.keys(A2.dish).forEach(id=>(A2.dish[id].pairs||[]).forEach(p=>{if(p.startsWith('s:'))usedKeys.add(p.slice(2))}));
+      A2.table.forEach(t=>t.items.forEach(it=>{if(it.startsWith('s:'))usedKeys.add(it.slice(2))}))});
+    for(const k of usedKeys){
+      const kk=(api.SIDE_ALIAS&&api.SIDE_ALIAS[k])||k;
+      const sd=api.SIDED[kk];
+      if(!sd){log('FAIL side missing '+k);bad++;continue}
+      if(!sd.steps||sd.steps.length<3){log('FAIL side steps '+kk);bad++}
+      if(!sd.photo){log('FAIL side photo '+kk);bad++}
+      sd.steps.forEach((st,i)=>{
+        if(!st.vb||!st.label||!st.note){log('FAIL side step text '+kk+' '+i);bad++}
+        if(st.fx&&st.fx.some(f=>!(api.FX||{})[f.split(':')[0]])){log('WARN side fx '+kk+' '+st.fx);bad++}
+      });
+    }
+    log('sides: used '+usedKeys.size+' · SIDED '+Object.keys(api.SIDED).length+' · cow '+api.SIDE_USED.cow.length+' · sheep '+api.SIDE_USED.sheep.length);
+    // 骨与脏 / 小食 两行按钮，且全是 solid
+    api.applyAnimal('cow'); await sleep(150); api.S.side=null; api.S.cut=null; api.S.dish=null; api.renderAll(); await sleep(60);
+    log('organ rows '+qa('.organs .orow').length+' · side btns '+qa('.organs .side-b').length);
+    if(qa('.organs .orow').length!==2){log('FAIL organ rows '+qa('.organs .orow').length);bad++}
+    if(qa('.organs .side-b').length!==api.SIDE_USED.cow.length){log('FAIL side buttons '+qa('.organs .side-b').length);bad++}
+    const sb=q('.organs .side-b'); sb.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(120);
+    if(!api.S.side){log('FAIL side btn click');bad++}
+    if(!q('#panel .p-name')||!q('#panel .nextbar')){log('FAIL side panel');bad++}
+    log('side panel: '+q('#panel .p-name').textContent+' · ops '+qa('#panel .ops .op').length);
+    // 逐步做完 → 出现照片
+    let guard=0;
+    while(api.S.done<api.SIDED[api.S.side].steps.length && guard++<12){
+      const nb=q('#panel .nextbar .nextbtn'); nb.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(90);
+    }
+    if(!q('#gWork [data-side-photo]')||!q('#panel .dish-pic img')){log('FAIL side final photo');bad++}
+    else log('side final: '+q('#gWork [data-side-photo]').dataset.sidePhoto+' · photo '+!!q('#panel .dish-pic img'));
+    // 每个小食每步都渲染一遍（不报错、svg 有内容）
+    for(const k of Object.keys(api.SIDED)){
+      api.pickSide(k); await sleep(30);
+      for(let i=0;i<api.SIDED[k].steps.length;i++){
+        api.S.done=i+1; api.S.step=i; api.renderAll(); await sleep(15);
+        if(q('#gWork').innerHTML.length<400){log('FAIL side svg '+k+' '+i);bad++}
+      }
+      api.S.done=api.SIDED[k].steps.length; api.S.step=api.SIDED[k].steps.length-1; api.renderAll(); await sleep(20);
+      if(!q('#gWork [data-side-photo]')){log('FAIL side photo svg '+k);bad++}
+      if(q('#panel img')&&q('#panel .dish-pic img').getAttribute('src')!==api.SIDED[k].photo){log('FAIL side img src '+k);bad++}
+    }
+    log('all sides stepped ok');
+    // 成席 / 搭配 里的小食是按钮且不是虚线
+    q('#nav button[data-go="table"]').click(); await sleep(80);
+    const chips=qa('.chip.side');
+    log('table side chips '+chips.length+' · tag '+chips[0].tagName+' · border '+w.getComputedStyle(chips[0]).borderStyle);
+    if(!chips.length){log('FAIL no side chips in table');bad++}
+    if(chips.some(c=>c.tagName!=='BUTTON')){log('FAIL side chip not button');bad++}
+    if(w.getComputedStyle(chips[0]).borderStyle==='dashed'){log('FAIL side chip dashed');bad++}
+    // 点一个小食 chip 应跳出成席、进入小食面板
+    chips[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(120);
+    if(api.S.view!=='body'||!api.S.side){log('FAIL side chip jump '+api.S.view+' '+api.S.side);bad++}
+    else log('side chip jump ok -> '+api.S.side);
+    // 搭配区（菜面板）里的小食 chip 也是按钮
+    api.applyAnimal('cow'); await sleep(120);
+    api.pickCut('chuck'); await sleep(60);
+    api.S.done=api.DISH[api.S.dish].steps.length; api.S.step=api.DISH[api.S.dish].steps.length-1; api.renderAll(); await sleep(50);
+    const pchips=qa('#panel .kv .chip.side');
+    log('pair side chips '+pchips.length+' · tag '+(pchips[0]?pchips[0].tagName:'-'));
+    if(pchips.length&&pchips.some(c=>c.tagName!=='BUTTON')){log('FAIL pair side chip not button');bad++}
+    if(pchips.length){pchips[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(100);
+      if(!api.S.side){log('FAIL pair side chip jump');bad++} else log('pair chip -> '+api.S.side);}
     log(bad?('FAIL total '+bad):'DONE');
   }catch(e){ log('FATAL '+e.message+'\n'+(e.stack||'')); }
 })();

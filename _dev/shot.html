@@ -11,8 +11,9 @@
   const w=f.contentWindow, api=w.ONE_COW;
   if(p.get('animal')&&p.get('animal')!==api.animal){ api.applyAnimal(p.get('animal')); await new Promise(r=>setTimeout(r,200)); }
   if(p.get('cut')) api.pickCut(p.get('cut'), p.get('dish')||null);
+  if(p.get('side')) api.pickSide(p.get('side'));
   if(p.get('dish')&&!p.get('cut')) api.jumpDish(p.get('dish'));
-  if(p.get('cut')){
+  if(p.get('cut')||p.get('side')){
     api.S.done = p.get('done')!==null? +p.get('done') : (+p.get('step')||0);
     api.S.step = p.get('step')!==null? +p.get('step') : Math.max(0, api.S.done-1);
     api.renderAll();

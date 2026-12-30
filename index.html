@@ -71,10 +71,14 @@ body::after{
 .d-meat{border-color:var(--rust);background:rgba(162,69,42,.5)}
 .d-milk{border-color:var(--gold);background:rgba(169,130,47,.5)}
 .d-offal{border-color:var(--ink-2);background:rgba(76,69,54,.35)}
-.organs{position:absolute;left:28px;bottom:18px;z-index:4;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.organs{position:absolute;left:28px;bottom:18px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:12px;color:var(--muted)}
+.organs .orow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.organs .ol-tip{margin-left:6px;font-size:11px;color:var(--faint)}
 .organs .ol-k{font-size:11px;letter-spacing:.14em;margin-right:2px}
-.organs button{border:1px dashed var(--rule);background:rgba(250,246,236,.78);padding:4px 11px;border-radius:2px;cursor:pointer;font-size:12px;color:var(--ink-2);transition:.16s}
-.organs button:hover{border-style:solid;border-color:var(--ink-2);color:var(--ink)}
+.organs button{border:1px solid #CFC6AE;background:rgba(250,246,236,.86);padding:4px 11px;border-radius:2px;cursor:pointer;font-size:12px;color:var(--ink-2);transition:.16s}
+.organs button.side-b{border-color:#C2CDAC;background:rgba(240,244,230,.9);color:#44543A}
+.organs button.side-b:hover{border-color:#7E9268;background:#EDF2E1;color:#2F3D26}
+.organs button:hover{border-color:var(--ink-2);color:var(--ink);background:rgba(250,246,236,.98)}
 .organs button[aria-pressed="true"]{border:1px solid var(--ink);background:var(--ink);color:var(--paper-3)}
 .caption{
   position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:4;
@@ -120,12 +124,12 @@ body::after{
 .hit .tail-hit{fill:none;stroke:transparent;stroke-width:28;stroke-linecap:round}
 
 .region{fill:transparent;stroke:none;cursor:pointer;transition:fill .18s ease;outline:none}
-.region:hover{fill:rgba(178,72,36,.2);stroke:rgba(255,250,240,.92);stroke-width:1.6;stroke-dasharray:7 6}
+.region:hover{fill:rgba(178,72,36,.2);stroke:rgba(255,250,240,.92);stroke-width:1.6}
 .r-meat:hover,.r-meat:focus-visible{fill:rgba(162,69,42,.17)}
 .r-meat.sel{fill:rgba(162,69,42,.34)}
 .r-milk:hover,.r-milk:focus-visible{fill:rgba(169,130,47,.2)}
 .r-milk.sel{fill:rgba(169,130,47,.4)}
-.region.sel{fill:rgba(178,72,36,.26);stroke:rgba(255,250,240,.9);stroke-width:2;stroke-dasharray:7 6}
+.region.sel{fill:rgba(178,72,36,.26);stroke:rgba(255,250,240,.9);stroke-width:2}
 .region.r-milk:hover,.region.r-milk.sel{fill:rgba(196,150,52,.3)}
 .mk{cursor:pointer;outline:none}
 .mk circle{fill:var(--paper-3);stroke:var(--ink);stroke-width:1.6;transition:fill .16s,stroke .16s}
@@ -147,6 +151,8 @@ body::after{
 .anim2{animation:fadeIn .5s ease both}
 @keyframes chop{0%,100%{translate:0 0}50%{translate:-14px 18px}}
 .fx-knife{animation:chop 1.05s cubic-bezier(.4,0,.5,1) infinite}
+@keyframes reap{0%,100%{rotate:-18deg}44%{rotate:14deg}}
+.fx-reap{animation:reap 1.5s cubic-bezier(.45,0,.5,1) infinite}
 @keyframes rise{0%{opacity:0;translate:0 10px}25%{opacity:.55}100%{opacity:0;translate:0 -52px}}
 .steam{fill:none;stroke:rgba(90,80,62,.55);stroke-width:3;stroke-linecap:round;animation:rise 3.4s ease-in-out infinite}
 @keyframes flick{0%,100%{scale:1 1;opacity:.95}50%{scale:1.06 1.14;opacity:1}}
@@ -266,8 +272,8 @@ button:disabled{cursor:default}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);background:var(--paper-3);padding:2px 8px 2px 6px;border-radius:2px;font-size:12px;color:var(--ink-2);cursor:pointer;transition:.15s;white-space:nowrap}
 .chip:hover{border-color:var(--ink);color:var(--ink)}
 .chip .g{width:14px;height:14px;color:var(--grass);flex:none}
-.chip.side{border-style:dashed;cursor:default;color:var(--muted)}
-.chip.side:hover{border-color:var(--rule);color:var(--muted)}
+.chip.side{border-style:solid;border-color:#C6D1B0;background:#F1F4E8;color:#46553B;cursor:pointer}
+.chip.side:hover{border-color:#7E9268;background:#E9EFDD;color:#2F3D26}
 .chip.now{border-color:var(--grass);color:var(--grass);background:var(--grass-2)}
 
 .dish{margin-top:18px;border-top:1.5px solid var(--ink);padding-top:13px;animation:fadeUp .5s cubic-bezier(.2,.75,.25,1) both}
@@ -468,7 +474,9 @@ button:disabled{cursor:default}
 .pk-side{padding-left:13px;min-width:0}
 .pk-side.cow{border-left:2px solid var(--rust)}
 .pk-side.sheep{border-left:2px solid var(--grass)}
-.pk-side.none{border-left:2px dashed var(--rule);display:flex;align-items:center}
+.pk-side.none{border-left:2px solid var(--rule);display:flex;align-items:center;background:rgba(251,248,240,.6)}
+.pk-none{border:0;background:none;padding:0;text-align:left;cursor:pointer;font:inherit}
+.pk-none:hover span{color:var(--ink)}
 .pk-none b{display:block;font-family:var(--f-d);font-size:26px;color:var(--faint);line-height:1}
 .pk-none span{font-size:11.5px;color:var(--muted)}
 .pk-cut{display:block;width:100%;text-align:left;border:0;background:none;padding:0;cursor:pointer;line-height:1.3}
@@ -483,7 +491,7 @@ button:disabled{cursor:default}
 .pk-step span{white-space:nowrap}
 .pk-step em{font-style:normal;font-family:var(--f-b);font-size:10.5px;color:var(--muted);margin-right:6px;letter-spacing:.02em}
 .pk-vs{display:flex;align-items:flex-start;justify-content:center;padding-top:26px;position:relative}
-.pk-vs::before{content:"";position:absolute;top:4px;bottom:0;left:50%;border-left:1px dashed var(--rule)}
+.pk-vs::before{content:"";position:absolute;top:4px;bottom:0;left:50%;border-left:1px solid var(--rule)}
 .pk-vs span{position:relative;z-index:1;font-family:var(--f-m);font-size:10px;letter-spacing:.08em;color:var(--faint);background:var(--paper);padding:2px 4px}
 .pk-vs.same span{color:var(--grass);border:1px solid var(--grass);border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;padding:0;font-family:var(--f-d);font-size:11px;background:var(--grass-2)}
 .pk-vs.gap span{color:var(--faint)}
@@ -513,7 +521,7 @@ button:disabled{cursor:default}
 .pal{border:1px solid var(--rule);background:var(--paper-3);border-radius:999px;padding:3px 12px;font-size:12px;color:var(--ink-2);cursor:pointer;transition:.15s}
 .pal:hover{border-color:var(--rust);color:var(--rust)}
 .pal[aria-pressed="true"]{background:var(--ink);color:var(--paper-3);border-color:var(--ink)}
-.pal-clear{border-style:dashed;color:var(--muted)}
+.pal-clear{border-style:solid;color:var(--muted)}
 .diet-count{font-family:var(--f-m);font-size:11px;letter-spacing:.04em;color:var(--muted);margin:20px 0 10px}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
 .dsk{background:var(--paper-3);border:1px solid var(--rule-2);border-radius:2px;display:flex;gap:13px;padding:12px 14px 13px;align-items:flex-start}
@@ -549,7 +557,7 @@ button:disabled{cursor:default}
 .pill[data-p="dried"]{color:#6A6052;border-color:#CFC6B4;letter-spacing:.1em}
 .pill[data-p="braise"]{color:#5C3A1E;border-color:#CDB08B;background:#F6EAD8}
 .pill[data-p="organ"]{color:#6B4A3A;border-color:#D3B6AA;background:#F7ECE6}
-.diet-empty{font-family:var(--f-d);font-size:14.5px;line-height:1.8;color:var(--muted);margin:4px 0 0;padding:14px 16px;border:1px dashed var(--rule);max-width:830px}
+.diet-empty{font-family:var(--f-d);font-size:14.5px;line-height:1.8;color:var(--muted);margin:4px 0 0;padding:14px 16px;border:1px solid var(--rule);max-width:830px;background:rgba(251,248,240,.5)}
 .diet-note{font-size:11.5px;color:var(--muted);line-height:1.8;margin:22px 0 0;max-width:830px}
 @media (max-width:900px){
   .dgrid{grid-template-columns:1fr}
@@ -735,6 +743,112 @@ const SIDE={
 };
 
 /* 草料谱：orig = wild 野生 / grown 栽培 / brought 远来 / mineral 矿物 */
+
+/* ---------------- 小食：每个配角也走一遍工序，有图有步骤，不留虚线 ---------------- */
+const SIDE_ALIAS={suannai2:'suannai'};
+const SIDED={
+  chaomi:{n:'炒米',tag:'小食 · 藏',photo:'assets/sides/chaomi.jpg',
+    desc:'糜子（黍子）炒熟碾壳就是炒米。它是奶茶里的饭、褡裢里的粮：抓一把干嚼、泡进奶茶、拌上乌日莫，一把能顶一上午。',
+    blurb:'同一把米，从田里到布袋要过五道手：割穗、簸净、泡透、干炒、碾壳。水分走了、壳也走了，剩下的都是能放一整年的干香——这是草原的“存粮”手艺。',
+    steps:[
+      {vb:'割',label:'割穗',note:'秋分前后，糜子穗子沉得压弯了腰。镰刀贴地一勾，一把穗子落进臂弯——炒米的第一步在田里，不在灶上。',v:'field',c:'none',shade:'grain',fx:['wind','reap'],state:'生'},
+      {vb:'簸',label:'扬去瘪粒',note:'糜子摊在案板上，簸箕一扬，瘪的、轻的被风吹走，留下沉的。',v:'board',c:'grains',shade:'grain',fx:['wind'],state:'生'},
+      {vb:'浸',label:'清水泡一夜',note:'泡透的糜子才炒得开花；泡过头就成粥了。水盖过米，一夜足够。',v:'pot',c:'grains',shade:'grain',fx:['bubble','pour'],state:'生',liquid:'#CBB37F'},
+      {vb:'炒',label:'干锅炒到跳',note:'铁锅不放油，糜子下锅铲子不停翻；粒儿在锅底跳，颜色从浅黄走到深金，香气冲出来。',v:'pan',c:'grains',shade:'roast',fx:['flame','swirl'],state:'熟'},
+      {vb:'晾',label:'摊开吹凉',note:'出锅摊薄在竹匾上，风一吹就凉——凉透了才脆。',v:'sunrack',c:'grains',shade:'roast',fx:['wind','steam'],state:'熟'},
+      {vb:'碾',label:'碾壳装袋',note:'上碾子轻碾，硬壳裂开、吹走，露出金黄的米芯——这就是炒米，装进布袋能过冬。',v:'bowl',c:'grains',shade:'roast',fx:['specks'],state:'藏'}
+    ]},
+  youmian:{n:'莜面',tag:'小食 · 藏',photo:'assets/sides/youmian.jpg',
+    desc:'莜面是莜麦（裸燕麦）炒熟磨粉做的。武川一带的莜面出名：耐饿、耐存，出远门带一袋面，有口开水就能吃饭。',
+    blurb:'先炒后磨、开水烫面、上笼蒸——莜面最特别的是“炒”：生麦子先过火，磨出的面才不黏，才有了那股烘过的香。',
+    steps:[
+      {vb:'炒',label:'莜麦干炒',note:'莜麦先下锅干炒到发暗出香——莜麦怕生，炒过再磨才不黏。',v:'pan',c:'grains',shade:'roast',fx:['flame','swirl'],state:'熟'},
+      {vb:'磨',label:'上磨成面',note:'炒熟的莜麦上石磨，磨出来的面灰白带细粒，抓一把有点涩。',v:'board',c:'flour',shade:'flour',fx:['dust'],state:'生'},
+      {vb:'烫',label:'开水烫面',note:'滚水一冲，筷子搅成絮，趁热揉成团——莜面要用开水烫才筋道。',v:'pot',c:'flour',shade:'flour',fx:['pour','steam'],state:'生',liquid:'#F3EAD6'},
+      {vb:'搓',label:'搓成鱼鱼',note:'揪一小块掌心一搓，两头尖中间粗，一排排码在板上；也有推成薄片卷成筒的（栲栳栳）。',v:'board',c:'strips',shade:'flour',fx:['knife'],state:'生'},
+      {vb:'蒸',label:'上笼蒸熟',note:'水开上笼，几分钟就熟；出锅拌羊肉汤、浇蘑菇汤都行。',v:'pot',c:'strips',shade:'flour',fx:['steam'],state:'熟',liquid:'#EFE6D0'}
+    ]},
+  beizi:{n:'焙子',tag:'小食 · 熟',photo:'assets/sides/beizi.jpg',
+    desc:'焙子是呼和浩特的早饭：白面饼在铛上烙、炉里烤，外脆里软；夹酱、夹肉、夹炒米都行。',
+    blurb:'一块饼要过三把火：铛上烙花、炉边烤鼓。发面带来的软，和炉火带来的脆，同时留在同一张饼里。',
+    steps:[
+      {vb:'发',label:'和面发起来',note:'白面加老面、盐和一点油，揉匀搁着发；发到指头按下去不回弹。',v:'bowl',c:'dough',shade:'dough',fx:['steam'],state:'生'},
+      {vb:'擀',label:'擀成圆饼',note:'揪剂子，擀成巴掌大的圆饼，抹一层油酥，叠一下再擀开。',v:'board',c:'dough',shade:'dough',fx:['knife'],state:'生'},
+      {vb:'烙',label:'铛上烙花',note:'平铛烧热，饼坯贴上去，两面烙出虎皮花，盖上焖一口气。',v:'pan',c:'pies',shade:'pie',fx:['flame','steam'],state:'熟'},
+      {vb:'烤',label:'炉边烤鼓',note:'再进炉边烤到鼓起来、壳脆了——掰开夹酱、夹肉，就着奶茶吃。',v:'grill',c:'pies',shade:'pie',fx:['flame'],state:'熟'}
+    ]},
+  jiucaihua:{n:'韭菜花酱',tag:'小食 · 藏',photo:'assets/sides/jiucaihua.jpg',
+    desc:'立秋前后韭菜抽薹开花，掐下来捣成酱，是手把肉与涮锅的标配蘸料，也是过冬的咸味。',
+    blurb:'花苔捣碎、加盐、封坛——靠盐和一点时间，把夏天的辛香锁到冬天，配羊肉解腻。',
+    steps:[
+      {vb:'采',label:'掐花苔',note:'韭菜薹上刚打苞的花，还没开过的才香；开过了味道就苦了。',v:'board',c:'strips',shade:'green',fx:['wind'],state:'生'},
+      {vb:'洗',label:'洗净晾干',note:'清水漂两遍，摘去老梗，摊竹匾上晾到不见水——带生水会坏坛。',v:'bowl',c:'strips',shade:'green',fx:['bubble'],state:'生',liquid:'#DDE3C8'},
+      {vb:'捣',label:'加盐捣烂',note:'花苔放进石臼，撒盐，一下下捣成稠酱，绿色越捣越深。',v:'bowl',c:'sauce',shade:'green',fx:['chop'],state:'生'},
+      {vb:'封',label:'装坛封口',note:'装坛压实、口上浇一点酒封住；半个月开坛，就等这一勺。',v:'mold',c:'sauce',shade:'green',fx:['salt'],state:'藏'}
+    ]},
+  zhima:{n:'芝麻酱',tag:'小食 · 熟',photo:'assets/sides/zhima.jpg',
+    desc:'芝麻炒香磨成酱，吃时用水澥开；内蒙的涮羊肉蘸料里，它和韭菜花酱、腐乳是一套。',
+    blurb:'炒、磨、澥：炒是把香逼出来，磨是把油放出来，澥是把油重新拉成一条能挂勺的滑。',
+    steps:[
+      {vb:'炒',label:'炒香芝麻',note:'白芝麻小火干炒，炒到粒粒鼓起来、一捏就碎。',v:'pan',c:'grains',shade:'roast',fx:['flame','swirl'],state:'熟'},
+      {vb:'磨',label:'磨成浓糊',note:'炒芝麻上磨，边磨边出油，磨到流成一条浓糊。',v:'bowl',c:'sauce',shade:'paste',fx:['chop'],state:'生'},
+      {vb:'澥',label:'加水澥开',note:'一勺一勺加凉水，顺一个方向澥，酱从干稠变成能挂勺的稀糊。',v:'bowl',c:'sauce',shade:'paste',fx:['pour','swirl'],state:'熟'},
+      {vb:'蘸',label:'装碟上桌',note:'兑韭菜花酱、腐乳，就是一碟涮肉蘸料。',v:'bowl',c:'sauce',shade:'paste',fx:['specks'],state:'熟'}
+    ]},
+  tangsuan:{n:'糖蒜',tag:'小食 · 藏',photo:'assets/sides/tangsuan.jpg',
+    desc:'新蒜用糖醋泡透，蒜肉变琥珀色，酸里回甜。吃手把肉、涮羊肉、馅饼，都要抓两头配着。',
+    blurb:'蒜的冲辣靠水泡走一半，靠糖醋腌软剩下的——一句“解腻”，背后是水、糖、醋和时间。',
+    steps:[
+      {vb:'剥',label:'剥蒜去衣',note:'新蒜剥去外皮，留一层薄衣；切掉根须，洗净沥干。',v:'board',c:'chunks',shade:'garlic',fx:['knife'],state:'生'},
+      {vb:'泡',label:'清水泡去辣',note:'凉水泡三两天，每天换水，把冲辣泡掉一半。',v:'bowl',c:'chunks',shade:'garlic',fx:['bubble'],state:'生',liquid:'#EDE6D2'},
+      {vb:'腌',label:'糖醋浇坛',note:'白糖、米醋、一点盐熬开放凉，倒进坛里没过蒜。',v:'mold',c:'chunks',shade:'sugar',fx:['pour'],state:'藏'},
+      {vb:'封',label:'封坛半月',note:'封口搁半个月到一个月，蒜变琥珀色、酸里回甜。',v:'mold',c:'chunks',shade:'sugar',fx:[],state:'藏'}
+    ]},
+  shaji:{n:'沙棘汁',tag:'小食 · 藏',photo:'assets/sides/shaji.jpg',
+    desc:'沙棘长在草原的沙梁上，枝带刺、果橙黄，酸得直皱眉。榨汁兑糖，吃肉时倒一杯解腻，也是维C的来源。',
+    blurb:'带刺的枝、酸的果，揉搓、滤渣、加糖——一杯橙黄的汁，是草原上少见的“酸”。',
+    steps:[
+      {vb:'采',label:'剪沙棘枝',note:'沙棘一嘟噜一嘟噜长在带刺的枝上，剪下来冻硬了更好打。',v:'board',c:'chunks',shade:'juice',fx:['knife'],state:'生'},
+      {vb:'洗',label:'清水漂洗',note:'连枝带果漂两遍，挑去叶和刺。',v:'bowl',c:'chunks',shade:'juice',fx:['bubble'],state:'生',liquid:'#EFE0BC'},
+      {vb:'榨',label:'揉搓取汁',note:'纱布包住揉搓，汁是亮的橙黄，酸得直皱眉。',v:'bowl',c:'liquid',shade:'juice',fx:['swirl','pour'],state:'生'},
+      {vb:'滤',label:'滤净加糖',note:'滤去细渣，按口味兑一点糖；装瓶放凉处，吃肉时倒一杯解腻。',v:'mold',c:'liquid',shade:'juice',fx:['pour'],state:'藏'}
+    ]},
+  suannai:{n:'酸奶',tag:'小食 · 熟',photo:'assets/dishes/tarag.jpg',
+    desc:'鲜奶煮开、兑引子、静置发酵，就凝成酸奶。内蒙人家留着“引子”，一代代往下传。',
+    blurb:'同样的鲜奶，换了菌、放了时间，就换成另一种东西：稠了、酸了、能放住了。',
+    steps:[
+      {vb:'煮',label:'鲜奶煮开',note:'鲜奶倒进锅，煮到微微扬起沫。',v:'pot',c:'liquid',shade:'congee',fx:['bubble','steam'],state:'生',liquid:'#F5EDD8'},
+      {vb:'引',label:'兑旧酸奶引子',note:'留一碗上一次的酸奶当引子，兑进去搅匀。',v:'bowl',c:'liquid',shade:'congee',fx:['pour'],state:'生'},
+      {vb:'酵',label:'静置发酵',note:'搁在温处不动，半宿过去奶就凝了，酸香出来。',v:'bowl',c:'liquid',shade:'congee',fx:['dots'],state:'熟'}
+    ]},
+  guozi:{n:'油炸果子',tag:'小食 · 藏',photo:'assets/sides/guozi.jpg',
+    desc:'油面拧条下锅炸成金红，凉了又酥又香。过年、待客、出门当干粮，都能装一兜。',
+    blurb:'拧成花再下油锅：面里留的那道缝，炸起来才鼓，才酥到最后一口。',
+    steps:[
+      {vb:'和',label:'和油面',note:'白面加鸡蛋、油、糖和成硬面，饧一会儿。',v:'bowl',c:'dough',shade:'dough',fx:[],state:'生'},
+      {vb:'切',label:'切条拧花',note:'擀薄切条，几条并拢一拧，扭成麻花状。',v:'board',c:'strips',shade:'dough',fx:['knife'],state:'生'},
+      {vb:'炸',label:'油锅里翻',note:'油六成热下锅，筷子拨着翻，条子鼓起来变成金红。',v:'pot',c:'strips',shade:'pie',fx:['flame','bubble'],state:'熟',liquid:'#C99A3E'},
+      {vb:'起',label:'起锅沥油',note:'捞出搁架上沥油，凉了才酥。',v:'rack',c:'strips',shade:'pie',fx:['oil'],state:'熟'}
+    ]},
+  zhuangcha:{n:'砖茶（清饮）',tag:'小食 · 藏',photo:'assets/sides/zhuangcha.jpg',
+    desc:'砖茶压得像块砖，敲下来熬成一锅黑红浓汤；清饮解腻，兑奶加盐就是奶茶。',
+    blurb:'压缩、敲碎、久熬：越是挤紧的茶叶，越要用火和时间把它打开。',
+    steps:[
+      {vb:'敲',label:'刀背敲砖',note:'砖茶压得像块砖，刀背敲、锥子撬，取下一角。',v:'board',c:'brick',shade:'brick',fx:['knife'],state:'藏'},
+      {vb:'掰',label:'掰成小块',note:'掰成指甲大的碎块，碎的比整块容易熬出味。',v:'board',c:'chunks',shade:'brick',fx:['knife'],state:'藏'},
+      {vb:'熬',label:'冷水下锅熬',note:'冷水下茶块，滚上半小时，汤色从浅栗走成黑红，稠得挂碗。',v:'pot',c:'liquid',shade:'tea',fx:['flame','bubble','steam'],state:'熟',liquid:'#7A3F18'},
+      {vb:'滤',label:'滤滓倒碗',note:'滤去茶渣，倒进碗里；清饮解腻，兑奶加盐就是奶茶。',v:'bowl',c:'liquid',shade:'tea',fx:['pour'],state:'熟'}
+    ]},
+  mi:{n:'小米粥',tag:'小食 · 熟',photo:'assets/sides/mi.jpg',
+    desc:'小米淘净下锅，滚到米粒开花、汤稠起皮。早晚一碗，配焙子、配炒米、配手把肉都常见。',
+    blurb:'水多、火大、时间长：米粒开花，淀粉落进汤里，稀汤就变成了粥。',
+    steps:[
+      {vb:'淘',label:'淘洗小米',note:'小米倒盆里淘两遍，手轻轻搓，别把米粒搓碎。',v:'bowl',c:'grains',shade:'grain',fx:['bubble'],state:'生',liquid:'#EBDCB8'},
+      {vb:'下',label:'凉水下锅',note:'水开前就把小米下进去，一勺一勺撒，不沉底不糊锅。',v:'pot',c:'grains',shade:'grain',fx:['pour'],state:'生',liquid:'#EFE3C4'},
+      {vb:'熬',label:'大火熬开花',note:'火大汤宽，熬到米粒开花、汤稠发亮——小米粥要熬到表面起皮。',v:'pot',c:'liquid',shade:'congee',fx:['flame','bubble','steam'],state:'熟',liquid:'#F3E6C4'},
+      {vb:'盛',label:'盛碗撒糖',note:'盛进粗瓷碗，撒一撮糖；拌炒米也一样香。',v:'bowl',c:'liquid',shade:'congee',fx:['steam'],state:'熟'}
+    ]}
+};
 const FORAGE={
   shacong:{n:'沙葱',latin:'Allium mongolicum',fam:'葱属',g:'胡穆利',orig:'wild',kind:'shacong',hab:'锡林郭勒 · 乌兰察布沙地草场',
     note:'石缝与沙地里长出来的一丛细叶葱，六月抽薹开淡紫花。锡盟草场的优势草种，牛羊终年放牧就吃它——肉不膻，是草给的。人吃得更早：凉拌、做馅、腌成咸菜，解牛羊之腻。草场上沙葱太多，牛羊吃过了头还会胀肚。',use:'解腻 · 提鲜'},
@@ -816,7 +930,7 @@ const DISH_COW={
     ]},
   pie:{cut:'neck',name:'蒙古馅饼',mn:'蒙古勒津 · 薄如铜锣',xhs:'蒙古馅饼 做法',tag:'红食 · 棕食',
     blurb:'明末蒙古勒津部落定居阜新后创制：荞面为皮，牛羊肉为馅，干烙水煎。今天多换成小麦面——皮换了，草料的来处也换了。',
-    forage:['qiaomai','xiaomai','dacong','huma'],pairs:['milk','s:zhuangcha','s:suannai'],
+    forage:['qiaomai','xiaomai','dacong','huma'],pairs:['milk','s:zhuangcha','s:suannai','s:mi'],
     steps:[
       {vb:'剁',label:'牛肉剁馅',note:'牛脖肉粗，剁细；大葱、姜一起剁进去。',v:'board',c:'mince',shade:'raw',fx:['knife'],pos:.05,state:'生'},
       {vb:'拌',label:'拌馅上劲',note:'花椒水打馅，顺一个方向搅到发黏。',v:'bowl',c:'mince',shade:'raw',fx:['swirl'],pos:.08,state:'生',liquid:'#B98A66'},
@@ -1087,7 +1201,7 @@ const DISH_SHEEP={
     ]},
   m_shaomai:{cut:'s_neck',name:'羊肉烧麦',mn:'归化城 · 稍美',xhs:'羊肉烧麦 做法',tag:'红食 · 熟',
     blurb:'归化城（今呼和浩特）的早点：羊肉大葱馅，擀成荷叶边的薄皮，捏成石榴嘴，蒸出来一兜汤。按“两”卖，数的是皮重。配砖茶。',
-    forage:['xiaomai','dacong','huma','yan'],pairs:['s:zhuangcha','s:tangsuan'],
+    forage:['xiaomai','dacong','huma','yan'],pairs:['s:zhuangcha','s:tangsuan','s:mi'],
     steps:[
       {vb:'剁',label:'羊肉大葱剁馅',note:'羊脖肉肥瘦三七，大葱多一点，剁细；加盐、少许胡麻油拌上劲。',v:'board',c:'mince',shade:'raw',fx:['knife'],pos:.05,state:'生'},
       {vb:'烫',label:'烫面擀皮',note:'开水烫面，醒半小时，擀成薄皮。',v:'board',c:'dough',shade:'dough',fx:['salt'],pos:.1,state:'生'},
@@ -1168,7 +1282,7 @@ const TABLE_COW=[
    ============================================================ */
 const XHS=kw=>/^https?:\/\//.test(kw)?kw:'https://www.xiaohongshu.com/search_result/?keyword='+encodeURIComponent(kw)+'&source=web_search_result_notes';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const S={view:'body',cut:null,dish:null,step:0,done:0,filter:'all',diet:{g:null,pal:[]}};
+const S={view:'body',cut:null,dish:null,side:null,step:0,done:0,filter:'all',diet:{g:null,pal:[]}};
 let autoTimer=null;
 
 const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -1220,7 +1334,17 @@ const SH={
   brick:{a:'#4A3A2A',b:'#6B573E',c:'#2A1F14',f:'#9C8664'},
   skin:{a:'#EFDCB0',b:'#FBF2D6',c:'#C2A567',f:'#FFFDF4'},
   cream:{a:'#FBF3DD',b:'#FFFDF6',c:'#D6C49C',f:'#FFFFFF'},
-  butter:{a:'#E9C455',b:'#F8E08E',c:'#B08A22',f:'#FFF5C6'}
+  butter:{a:'#E9C455',b:'#F8E08E',c:'#B08A22',f:'#FFF5C6'},
+  grain:{a:'#D9B45E',b:'#EDD28A',c:'#A9832F',f:'#FBF0C8'},
+  roast:{a:'#B9873A',b:'#D9AA58',c:'#7C5518',f:'#F3DDA6'},
+  flour:{a:'#EDE3CC',b:'#FAF4E4',c:'#BEAD88',f:'#FFFFFF'},
+  green:{a:'#6F8F3E',b:'#8DAC57',c:'#47612A',f:'#D6E3B0'},
+  paste:{a:'#C9A468',b:'#E0BF86',c:'#8E6B33',f:'#F6E6C6'},
+  garlic:{a:'#EFE2C0',b:'#FBF3DC',c:'#B9A275',f:'#FFFDF0'},
+  tea:{a:'#8A4B22',b:'#B06A34',c:'#5A2C10',f:'#E0B07A'},
+  congee:{a:'#F1E3C2',b:'#FBF4E0',c:'#CDB98E',f:'#FFFFFF'},
+  juice:{a:'#E09A2B',b:'#F5BE4E',c:'#A86A12',f:'#FFE9AE'},
+  sugar:{a:'#C98A3E',b:'#E3AE62',c:'#8B5A1C',f:'#F7E0B4'}
 };
 /* 渐变：给每一档肉色生成一个顶亮底暗的渐变，供 SHAPE 用 */
 Object.keys(SH).forEach(k=>{SH[k].gid='gm_'+k});
@@ -1360,7 +1484,7 @@ const SHAPE={
     <text x="0" y="${h*.16}" text-anchor="middle" font-family="var(--f-d)" font-size="${h*.46}" fill="${sh.f}" opacity=".82">茶</text>`}
 };
 
-const ANCHOR={board:{x:500,y:392},pot:{x:500,y:418},pan:{x:500,y:423},grill:{x:500,y:418},plate:{x:500,y:428},bowl:{x:500,y:397},hotpot:{x:500,y:408},rack:{x:500,y:238},mold:{x:500,y:414},sunrack:{x:500,y:436}};
+const ANCHOR={board:{x:500,y:392},pot:{x:500,y:418},pan:{x:500,y:423},grill:{x:500,y:418},plate:{x:500,y:428},bowl:{x:500,y:397},hotpot:{x:500,y:408},rack:{x:500,y:238},mold:{x:500,y:414},sunrack:{x:500,y:436},field:{x:500,y:470}};
 
 const VESSEL={
   board(){return `
@@ -1461,7 +1585,33 @@ const VESSEL={
     <ellipse cx="500" cy="442" rx="236" ry="66" fill="url(#gBamboo)" stroke="${CINK}" stroke-width="2.4"/>
     <ellipse cx="500" cy="434" rx="202" ry="52" fill="#F0E1BE" stroke="rgba(31,28,21,.2)" stroke-width="1.4"/>
     <path d="M 330 434 C 382 470 618 470 670 434 M 370 458 C 420 484 580 484 630 458" fill="none" stroke="rgba(31,28,21,.13)" stroke-width="1.2"/>
-    <path d="M 320 414 C 380 386 620 386 680 414" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>`}
+    <path d="M 320 414 C 380 386 620 386 680 414" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>`},
+  /* 糜子地：一站一割。割穗是炒米的第一道工序，田里那一步不能省 */
+  field(){
+    const ear=tilt=>{let e='';
+      for(let i=0;i<7;i++){const k=i/6, dy=k*40, dx=Math.sin(k*1.5)*18;
+        e+=`<ellipse cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" rx="7.2" ry="4.5" fill="${i%2?'#E8CA84':'#D9B15F'}" stroke="#AE8C45" stroke-width=".9" transform="rotate(${(24+dy*1.0).toFixed(0)} ${dx.toFixed(1)} ${dy.toFixed(1)})"/>`}
+      return `<g transform="rotate(${tilt})">${e}</g>`};
+    const leaf=(hh,side)=>`<path d="M ${side*2} -${(hh*.44).toFixed(0)} C ${side*22} -${(hh*.5).toFixed(0)} ${side*36} -${(hh*.58).toFixed(0)} ${side*42} -${(hh*.66).toFixed(0)} C ${side*28} -${(hh*.61).toFixed(0)} ${side*14} -${(hh*.55).toFixed(0)} ${side*1} -${(hh*.52).toFixed(0)} Z" fill="${side>0?'#BBA358':'#A89248'}" stroke="#8B7834" stroke-width=".9"/>`;
+    const stalk=(x,by,hh,rot,s,op,tilt)=>`<g opacity="${op||1}" transform="translate(${x} ${by}) rotate(${rot}) scale(${s||1})">
+        <path d="M 0 0 C -7 -${(hh*.4).toFixed(0)} 0 -${(hh*.76).toFixed(0)} 9 -${hh}" fill="none" stroke="#A68938" stroke-width="4.4" stroke-linecap="round"/>
+        ${leaf(hh,-1)}${leaf(hh,1)}
+        <g transform="translate(9 -${hh})">${ear(tilt==null?28:tilt)}</g></g>`;
+    const back=[[286,152,-2],[350,166,1],[414,158,-1],[478,170,2],[540,156,-2],[598,146,1]]
+      .map(p=>stalk(p[0],480,p[1],p[2],.68,.55,30)).join('');
+    const front=[[252,206,-3],[326,222,2],[400,210,-2],[474,228,3],[544,216,-1]]
+      .map(p=>stalk(p[0],506,p[1],p[2],1,1,26)).join('');
+    const cut=[[634,112,58,1],[642,122,63,1],[652,104,68,1]]
+      .map(p=>stalk(p[0],508,p[1],p[2],p[3],1,34)).join('');
+    return `
+    <defs><linearGradient id="gField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8B877"/><stop offset="1" stop-color="#A9853F"/></linearGradient></defs>
+    <ellipse cx="500" cy="520" rx="300" ry="26" fill="rgba(31,28,21,.12)" filter="url(#fBlur8)"/>
+    <path d="M 212 468 C 356 444 644 444 788 468 L 788 528 C 640 546 360 546 212 528 Z" fill="url(#gField)"/>
+    <path d="M 214 468 C 356 444 644 444 786 468" fill="none" stroke="rgba(255,247,220,.6)" stroke-width="2.4"/>
+    <path d="M 244 492 C 392 474 608 474 756 492 M 232 510 C 390 494 610 494 768 510" fill="none" stroke="rgba(92,66,26,.17)" stroke-width="1.6"/>
+    ${back}${front}${cut}
+    <path d="M 612 512 C 646 504 680 506 704 514" fill="none" stroke="#7E6628" stroke-width="5" stroke-linecap="round" opacity=".55"/>`
+  }
 };
 
 const CONTENT={
@@ -1526,7 +1676,28 @@ const CONTENT={
     <path d="M -76 -2 C -30 -12 26 -8 66 4" fill="none" stroke="${sh.c}" stroke-width="2.4" opacity=".22" stroke-linecap="round"/>
     <path d="M -84 -30 C -40 -44 20 -44 70 -32" fill="none" stroke="#FFF6E8" stroke-width="3" opacity=".3" stroke-linecap="round"/>
     <ellipse cx="-30" cy="-18" rx="34" ry="9" fill="#FFF9EC" opacity=".22"/></g>`},
-  brick(a,sh,o){return `<g ${G(a.x-52,a.y-74,-3)}>${SHAPE.brick(sh,196,98)}</g><g ${G(a.x+126,a.y-32,14)}>${SHAPE.brick(sh,66,46)}</g>`}
+  brick(a,sh,o){return `<g ${G(a.x-52,a.y-74,-3)}>${SHAPE.brick(sh,196,98)}</g><g ${G(a.x+126,a.y-32,14)}>${SHAPE.brick(sh,66,46)}</g>`},
+  grains(a,sh,o){let d='';
+    const cfg={board:[48,110],sunrack:[-4,104],bowl:[-2,74],pan:[8,100],pot:[-28,106],plate:[26,116],mold:[40,110],hotpot:[-24,110],grill:[-6,100],rack:[6,100]}[o.v]||[-30,116];
+    const by=a.y+cfg[0], rx0=cfg[1];
+    for(let i=0;i<60;i++){const t=rnd(i+7)*6.283, rr=Math.sqrt(rnd(i+19));
+      const x=a.x+Math.cos(t)*rr*rx0, y=by-Math.abs(Math.sin(t))*rr*30+(i%3)*3;
+      d+=`<ellipse cx="${x.toFixed(1)}" cy="${(y-6).toFixed(1)}" rx="${(5+rnd(i)*2).toFixed(1)}" ry="${(3.1+rnd(i+5)*1.3).toFixed(1)}" fill="${i%5===0?sh.b:sh.a}" stroke="${sh.c}" stroke-width=".6" opacity="${(0.84+rnd(i)*0.16).toFixed(2)}" transform="rotate(${(rnd(i+2)*70-35).toFixed(0)} ${x.toFixed(1)} ${(y-6).toFixed(1)})"/>`}
+    return `<g>${d}</g>`},
+  liquid(a,sh,o){return `<g ${G(a.x,a.y-22,0)}>
+    <ellipse cx="0" cy="0" rx="118" ry="38" fill="${sh.a}" stroke="${sh.c}" stroke-width="2"/>
+    <ellipse cx="0" cy="-6" rx="94" ry="24" fill="${sh.b}" opacity=".55"/>
+    <path d="M -66 -8 C -28 -20 36 -20 74 -8" fill="none" stroke="${sh.f}" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+    <circle cx="40" cy="8" r="5" fill="${sh.f}" opacity=".45"/><circle cx="-46" cy="9" r="3.4" fill="${sh.f}" opacity=".35"/></g>`},
+  sauce(a,sh,o){return `<g ${G(a.x,a.y-26,0)}>
+    <ellipse cx="0" cy="0" rx="92" ry="42" fill="${sh.a}" stroke="${sh.c}" stroke-width="2.2"/>
+    <path d="M -62 -4 C -36 -22 30 -24 62 -4 C 36 14 -36 16 -62 -4 Z" fill="${sh.b}" opacity=".62"/>
+    <path d="M 8 -14 C 22 -4 6 8 -12 2" fill="none" stroke="${sh.f}" stroke-width="5" opacity=".6" stroke-linecap="round"/>
+    <circle cx="-34" cy="9" r="3.2" fill="${sh.c}" opacity=".45"/><circle cx="36" cy="12" r="2.4" fill="${sh.c}" opacity=".4"/></g>`},
+  flour(a,sh,o){return `<g ${G(a.x,a.y-24,0)}>
+    <path d="M -128 14 C -104 -44 -26 -70 8 -70 C 56 -70 112 -40 128 14 C 86 30 -86 30 -128 14 Z" fill="${sh.a}" stroke="${sh.c}" stroke-width="2"/>
+    <path d="M -86 -18 C -44 -48 30 -52 76 -24" fill="none" stroke="${sh.b}" stroke-width="10" opacity=".5" stroke-linecap="round"/>
+    ${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${(-56+i*16)}" cy="${-8+(i%3)*7}" r="${2+i%2}" fill="${sh.c}" opacity=".22"/>`).join('')}</g>`}
 };
 
 const FX={
@@ -1562,6 +1733,13 @@ const FX={
     return `<g><line x1="${a.x+156}" y1="${a.y-196}" x2="${a.x-4}" y2="${a.y-62}" stroke="#4A3A25" stroke-width="5" stroke-linecap="round"/>
     <line x1="${a.x+192}" y1="${a.y-188}" x2="${a.x+10}" y2="${a.y-54}" stroke="#4A3A25" stroke-width="5" stroke-linecap="round"/>
     <g ${G(a.x-4,a.y-56,-8)}>${it}</g></g>`},
+  reap(a,o){return `<g transform="translate(${(a.x+92).toFixed(1)} ${(a.y-104).toFixed(1)})">
+      <g class="fx-reap">
+        <rect x="-64" y="-10" width="74" height="20" rx="10" fill="url(#gHandle)" stroke="${CINK}" stroke-width="1.6"/>
+        <path d="M 6 -9 C 46 -18 84 -54 98 -98 C 76 -68 42 -46 6 -33 Z" fill="url(#gBlade)" stroke="${CINK}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 12 -12 C 46 -22 80 -52 94 -88" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.2" stroke-linecap="round"/>
+      </g></g>`
+    +[0,1,2].map(i=>`<ellipse class="drop" style="animation-delay:${(.2+i*.32).toFixed(2)}s" cx="${(a.x+4+i*30).toFixed(1)}" cy="${(a.y-168).toFixed(1)}" rx="6.6" ry="4.2" fill="#DAB262" stroke="#AE8C45" stroke-width=".8" transform="rotate(${(24+i*16)} ${(a.x+4+i*30).toFixed(1)} ${(a.y-168).toFixed(1)})"/>`).join('')},
   swirl(a,o){return `<g ${G(a.x,a.y-62,0)}><path class="swirl" d="M 0 -88 A 88 88 0 1 1 -74 48" fill="none" stroke="rgba(31,28,21,.32)" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round"/>
     <path d="M -74 48 l -3 -22 M -74 48 l 22 -3" fill="none" stroke="rgba(31,28,21,.4)" stroke-width="3" stroke-linecap="round"/></g>`},
   frost(a,o){return [[-116,-62],[112,-74],[-44,-112]].map(p=>`<g ${G(a.x+p[0],a.y+p[1],0)} opacity=".6" stroke="#93AAB0" stroke-width="2" stroke-linecap="round" fill="none"><line x1="-9" y1="0" x2="9" y2="0"/><line x1="0" y1="-9" x2="0" y2="9"/><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/></g>`).join('')},
@@ -1723,8 +1901,10 @@ const FIN=(()=>{
 })();
 
 function workSVG(){
-  const d=DISH[S.dish], n=d.steps.length;
-  if(FIN[S.dish] && S.done>=n && S.step===n-1)
+  const d=S.side?SIDED[S.side]:DISH[S.dish], n=d.steps.length;
+  if(S.side && S.done>=n && S.step===n-1)
+    return SK_DEFS+`<ellipse cx="500" cy="372" rx="450" ry="320" fill="url(#gLight)"/><clipPath id="clipSide"><rect x="186" y="82" width="628" height="471" rx="8"/></clipPath><g class="anim" data-side-photo="${S.side}"><rect x="196" y="94" width="628" height="471" rx="8" fill="#1F1C15" opacity=".16" filter="url(#fBlur8)"/><image href="${d.photo}" x="186" y="82" width="628" height="471" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipSide)"/><rect x="186" y="82" width="628" height="471" rx="8" fill="none" stroke="${CINK}" stroke-opacity=".5" stroke-width="1.6"/></g>`;
+  if(!S.side && FIN[S.dish] && S.done>=n && S.step===n-1)
     return SK_DEFS+`<ellipse cx="500" cy="372" rx="450" ry="320" fill="url(#gLight)"/><g class="anim" data-fin="${S.dish}" transform="translate(500 392) scale(1.1) translate(-500 -392)">${FIN[S.dish]()}</g>`;
   const st=d.steps[S.step], a=Object.assign({},ANCHOR[st.v]||{x:500,y:400});
   const list=st.fx||[];
@@ -1947,22 +2127,84 @@ function cutHTML(){
     </div>
     <dl class="kv" style="margin-top:16px">
       <dt>草料</dt><dd>${d.forage.length?d.forage.map(f=>`<button class="chip" data-forage="${f}">${glyph(FORAGE[f].kind,'g')}${FORAGE[f].n}</button>`).join(''):'<span style="font-size:12px;color:var(--muted)">没有一株植物</span>'}</dd>
-      <dt>搭配</dt><dd>${d.pairs.map(p=>p.startsWith('s:')?`<span class="chip side">${SIDE[p.slice(2)]}</span>`:`<button class="chip" data-dish="${p}" data-cut="${DISH[p].cut}">${DISH[p].name}</button>`).join('')}</dd>
+      <dt>搭配</dt><dd>${d.pairs.map(p=>p.startsWith('s:')?`<button class="chip side" data-side="${sideKey(p.slice(2))}">${SIDE[p.slice(2)]}</button>`:`<button class="chip" data-dish="${p}" data-cut="${DISH[p].cut}">${DISH[p].name}</button>`).join('')}</dd>
     </dl>`+nextBar;
   return html;
 }
-function renderPanel(){const pn=$('#panel');pn.innerHTML=S.cut?cutHTML():introHTML();pn.classList.toggle('with-next',!!pn.querySelector('.nextbar'));}
+
+/* 小食面板：和菜一样有工序可点，最后给照片；附“上过哪些席面” */
+function sideHTML(){
+  const d=SIDED[S.side], n=d.steps.length, st=d.steps[S.step], done=S.done>=n;
+  const rows=d.steps.map((s,i)=>{
+    const cls=i<S.done?'done':(i===S.done?'cur':'todo');
+    const ar=i<S.done?'✓':(i===S.done?'→':'');
+    return `<li><button class="op ${cls}" data-op="${i}" ${cls==='todo'?'disabled':''}>
+      <span class="op-n">${String(i+1).padStart(2,'0')}</span>
+      <span class="op-v">${s.vb}</span>
+      <span class="op-b"><b>${s.label}</b><em>${s.note}</em></span>
+      <span class="op-a">${ar}</span></button></li>`;
+  }).join('');
+  const stateWord=st.state||'生';
+  const pos=stateWord==='藏'?.93:stateWord==='熟'?.5:.08;
+  const stopOn=w=>stateWord===w?' on':'';
+  const nx=d.steps[S.done];
+  const nextBar=done?'':`<div class="nextbar">
+      <button class="nextbtn" data-op="${S.done}">
+        <span class="next-v">${nx.vb}</span>
+        <span class="next-txt"><em>下一步 · 第 ${S.done+1} 步 / 共 ${n} 步</em><b>${nx.label}</b></span>
+        <span class="next-a">→</span>
+      </button>
+      <div class="next-s">按 <kbd>空格</kbd> 也可以 · 点这一块就行</div>
+    </div>`;
+  const used=sideUsedIn(S.side);
+  const card=`<div class="dish">
+      <div class="dish-k">做成 · ${d.tag}</div>
+      <div class="dish-name">${d.n}</div>
+      <figure class="dish-pic"><img src="${d.photo}" alt="${d.n}"><figcaption><span>图 · ${d.n}</span><i>示意照片 · Pexels 授权</i></figcaption></figure>
+      <p class="dish-note">${d.blurb}</p>
+      <div class="chain"><span>${d.steps.map(s=>s.vb).join('·')}</span><i>→</i><b>${d.n}</b></div>
+      ${used.length?`<div class="sec-k" style="margin-top:14px">配过的菜 <i>PAIRS</i></div><div class="chips">`+used.map(u=>`<button class="chip" data-jump="${u.id}">${u.a==='cow'?'牛':'羊'} · ${u.n}</button>`).join('')+`</div>`:''}
+      <button class="btn-ghost" data-act="again">回到${A().n}身</button>
+    </div>`;
+  const doneBar=`<div class="sec-k has-r"><span>工序 <i>OPERATIONS</i></span><span class="k-line"></span><span class="dbar-k">点一个字，回看那一步</span></div>
+      <div class="dbar">${d.steps.map((s,i)=>`<button class="${i===S.step?'on':''}" data-op="${i}" title="${s.label}">${s.vb}</button>`).join('<i>→</i>')}</div>`;
+  let html=`<div class="p-back"><button data-act="again">← 回到${A().n}身</button></div>
+    <div class="p-head"><span class="p-num">小食</span><span class="p-tag">${d.tag}</span></div>
+    <h2 class="p-name">${d.n}</h2>
+    <p class="p-alias">不属于任何部位，却是席面上少不了的一口</p>
+    <p class="p-desc">${d.desc}</p>`;
+  if(!done) html+=`<div class="sec-k has-r"><span>工序 <i>OPERATIONS</i></span><span class="k-line"></span>
+      <button class="auto${autoTimer?' on':''}" data-act="auto">${autoTimer?'■ 停':'▶ 连做'}</button></div>
+    <ol class="ops">${rows}</ol>`;
+  html+=`<div class="axis">
+      <div class="axis-k">物性 <i>RAW · COOKED · KEPT</i></div>
+      <div class="axis-track">
+        <span class="axis-line"></span>
+        <span class="axis-stop${stopOn('生')}" style="left:0">生</span>
+        <span class="axis-stop${stopOn('熟')}" style="left:50%;transform:translateX(-50%)">熟</span>
+        <span class="axis-stop${stopOn('藏')}" style="left:100%;transform:translateX(-100%)">藏</span>
+        <span class="axis-dot" style="left:${Math.round(pos*100)}%"></span>
+      </div>
+      <p class="axis-note">配角也走同一条线：生 → 熟 → 藏。做完一口小食，席面上才有人间烟火的那一勺。</p>
+    </div>`;
+  html+=done?card+doneBar:nextBar;
+  return html;
+}
+function renderPanel(){const pn=$('#panel');pn.innerHTML=S.side?sideHTML():(S.cut?cutHTML():introHTML());pn.classList.toggle('with-next',!!pn.querySelector('.nextbar'));}
 function renderRail(){
   const d=S.dish?DISH[S.dish]:null, used=d?d.forage:[];
   $('#railList').innerHTML=FORAGE_IDS.map(id=>{const f=FORAGE[id], on=used.indexOf(id)>=0;
     return `<button class="rchip${on?' on':''}${d&&!on?' dim':''}" data-forage="${id}">${glyph(f.kind)}<span>${f.n}</span></button>`}).join('');
 }
 function renderOrgans(){
-  $('#organs').innerHTML=`<span class="ol-k">骨与脏</span>`+CUTS.filter(c=>c.cls==='offal').map(c=>`<button data-cut="${c.id}" aria-pressed="${S.cut===c.id}">${c.name}</button>`).join('')
-    +`<span style="margin-left:8px;font-size:11px;color:var(--faint)">取用 →</span>`;
+  const sideIds=SIDE_ORDER.filter(k=>SIDE_USED[CUR].indexOf(k)>=0);
+  $('#organs').innerHTML=`<div class="orow"><span class="ol-k">骨与脏</span>`+CUTS.filter(c=>c.cls==='offal').map(c=>`<button data-cut="${c.id}" aria-pressed="${S.cut===c.id}">${c.name}</button>`).join('')
+    +`<span class="ol-tip">取用 →</span></div>`
+    +`<div class="orow"><span class="ol-k">小食</span>`+sideIds.map(k=>`<button class="side-b${S.side===k?' on':''}" data-side="${k}" aria-pressed="${S.side===k}">${SIDED[k].n.replace('（清饮）','')}</button>`).join('')
+    +`<span class="ol-tip">配角也做一遍 →</span></div>`;
 }
 function renderStage(){
-  const cowMode=!S.dish;
+  const cowMode=!S.dish&&!S.side;
   $('#gCow').style.display=cowMode?'':'none';
   $('#gWork').style.display=cowMode?'none':'';
   const cap=$('#caption'), hint=$('#hint');
@@ -1972,11 +2214,11 @@ function renderStage(){
     $('#figS').textContent=A().cntT+'可食部位 · 点数字或右侧索引 · '+A().n+'脚边的草也能点';
   }else{
     $('#gWork').innerHTML=workSVG();
-    const d=DISH[S.dish], c=CUT[S.cut], n=d.steps.length;
+    const d=curWork(), c=S.side?null:CUT[S.cut], n=d.steps.length;
     cap.textContent=d.steps[S.step].note;cap.classList.add('on');
     $('#figK').textContent='工序 '+String(S.step+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
-    $('#figT').textContent=`${c.num} ${c.name} → ${d.name}`;
-    $('#figS').textContent=(S.done>=n?'已成菜 · 点右侧的字可回看':'第 '+(S.step+1)+' 步 · 右侧按钮就是对食材的操作');
+    $('#figT').textContent=S.side?('小食 '+d.n.replace('（清饮）','')+' ← 席面上的配角'):`${c.num} ${c.name} → ${d.name}`;
+    $('#figS').textContent=(S.done>=n?(S.side?'已做成 · 点右侧的字可回看':'已成菜 · 点右侧的字可回看'):'第 '+(S.step+1)+' 步 · 右侧按钮就是对食材的操作');
     if(S.done>=n){hint.innerHTML='';hint.classList.remove('on')}
     else{const nx=d.steps[S.done];hint.innerHTML='<i>2</i>点右侧的 <b>'+nx.vb+'</b> ，或底部大按钮<span class="ar">→</span>';hint.classList.add('on')}
   }
@@ -1984,19 +2226,36 @@ function renderStage(){
 function renderAll(){paintCow();renderStage();renderPanel();renderRail();renderOrgans();}
 
 /* ---------------- 交互 ---------------- */
+function curWork(){return S.side?SIDED[S.side]:DISH[S.dish]}
+function sideKey(k){return SIDE_ALIAS[k]||k}
+function pickSide(id){
+  const k=sideKey(id), d=SIDED[k]; if(!d)return;
+  stopAuto();hidePop();S.side=k;S.cut=null;S.dish=null;S.step=0;S.done=0;
+  go('body',true);renderAll();
+}
+/* 这个小食出现在哪些菜的搭配里（牛、羊都算） */
+function sideUsedIn(k){
+  const out=[];
+  ['cow','sheep'].forEach(a=>{
+    const A2=ANIMALS[a];
+    Object.keys(A2.dish).forEach(di=>{const d=A2.dish[di];
+      if((d.pairs||[]).some(p=>p.startsWith('s:')&&sideKey(p.slice(2))===k))out.push({a,id:di,n:d.name});});
+  });
+  return out;
+}
 function pickCut(id,dishId){
   const c=CUT[id];if(!c)return;
-  stopAuto();hidePop();S.cut=id;S.dish=dishId&&DISH[dishId]?dishId:c.dishes[0];S.step=0;S.done=0;
+  stopAuto();hidePop();S.side=null;S.cut=id;S.dish=dishId&&DISH[dishId]?dishId:c.dishes[0];S.step=0;S.done=0;
   go('body',true);renderAll();
 }
 function jumpDish(id){
   const d=DISH[id];if(!d)return;
-  stopAuto();hidePop();S.cut=d.cut;S.dish=id;S.step=d.steps.length-1;S.done=d.steps.length;
+  stopAuto();hidePop();S.side=null;S.cut=d.cut;S.dish=id;S.step=d.steps.length-1;S.done=d.steps.length;
   go('body',true);renderAll();
   const p=$('#panel');requestAnimationFrame(()=>p.scrollTo({top:p.scrollHeight,behavior:'smooth'}));
 }
 function doStep(i){
-  const d=DISH[S.dish],n=d.steps.length;
+  const d=curWork(),n=d.steps.length;
   if(i<S.done){S.step=i;renderAll();return}
   if(i!==S.done)return;
   S.done=Math.min(n,S.done+1);S.step=Math.min(n-1,S.done);
@@ -2008,7 +2267,7 @@ function toggleAuto(){
   if(autoTimer){stopAuto();renderPanel();return}
   doStep(S.done);
   autoTimer=setInterval(()=>{
-    const d=DISH[S.dish];if(!d||S.done>=d.steps.length){stopAuto();renderPanel();return}
+    const d=curWork();if(!d||S.done>=d.steps.length){stopAuto();renderPanel();return}
     doStep(S.done);
   },1250);
   renderPanel();
@@ -2089,7 +2348,7 @@ function tableHTML(){
         <div class="flav-k">味觉结构</div>
         <div class="flav">${t.flav.map(f=>`<span data-f="${f}">${f}</span>`).join('')}</div>
       </div>
-      <div class="seat-r"><p>${t.note}</p><div class="seat-items">${t.items.map(it=>it.startsWith('s:')?`<span class="chip side">${SIDE[it.slice(2)]}</span>`:`<button class="chip" data-dish="${it}">${DISH[it].name}</button>`).join('')}</div></div>
+      <div class="seat-r"><p>${t.note}</p><div class="seat-items">${t.items.map(it=>it.startsWith('s:')?`<button class="chip side" data-side="${sideKey(it.slice(2))}" title="点开：${SIDE[it.slice(2)]} 怎么做">${SIDE[it.slice(2)]}</button>`:`<button class="chip" data-dish="${it}">${DISH[it].name}</button>`).join('')}</div></div>
     </div>`).join('');
   return `<div class="sheet-in">
     <div class="vh"><h2>成席</h2><p>菜与菜怎么配：咸压腥，酸解腻，脆配软。<br/>五桌席面，五种场合。</p><span class="vh-r">PL. 03 — TABLE</span></div>
@@ -2165,7 +2424,7 @@ function pkHTML(){
   ].map(m=>`<div class="pk-m"><span class="k">${m[0]}</span><div class="v"><b class="c">${m[1]}</b><i>:</i><b class="s">${m[2]}</b></div><em>${m[3]}</em></div>`).join('');
   const side=(key,cutId)=>{
     const a=ANIMALS[key]; const c=cutId?a.cuts.find(x=>x.id===cutId):null;
-    if(!c) return `<div class="pk-side none"><div class="pk-none"><b>—</b><span>羊乳 · 本数据集未收</span></div></div>`;
+    if(!c) return `<div class="pk-side none"><button class="pk-none" data-pkcut="cow:udder" title="羊乳本数据集未收，牛乳收全了——跳到牛身上这一块"><b>—</b><span>羊乳 · 本数据集未收<br/>看牛的乳 →</span></button></div>`;
     const ids=Object.keys(a.dish).filter(id=>a.dish[id].cut===cutId);
     return `<div class="pk-side ${key}">
         <button class="pk-cut" data-pkcut="${key}:${cutId}" title="跳到${a.n}身上这一块">
@@ -2212,7 +2471,7 @@ function guideHTML(){
         <table class="schema"><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody>
           <tr><td>部位 → 菜</td><td>${cn(CUTS.length)}个部位；${A().key==='cow'?'牛乳一处出六道白食':'羊无乳菜——红食一路到底，从羊头到羊蹄'}</td></tr>
           <tr><td>菜 → 草料</td><td>${cn(Object.keys(DISH).length)}道菜共用${cn(FORAGE_IDS.length)}种草料，可双向检索</td></tr>
-          <tr><td>菜 → 搭配</td><td>同席出现的菜与配角（炒米、焙子、韭菜花酱……）</td></tr>
+          <tr><td>菜 → 搭配</td><td>同席出现的菜与配角（炒米、焙子、韭菜花酱……）；配角同样能点开——${Object.keys(SIDED).length} 样小食各有工序与照片（<code>SIDED</code>）</td></tr>
           <tr><td>席 → 菜</td><td>五桌席面及其味觉结构</td></tr>
           <tr><td>菜 → 教程</td><td>成菜卡上的「小红书找教程」打开的是搜索页（关键词在 <code>DISH[].xhs</code>）；换成完整笔记链接就会原样跳转</td></tr><tr><td>菜 → 宜忌</td><td>${ALLD.length} 道菜各有五项 0–3 分级（蛋白 / 脂肪 / 碳水 / 钠 / 嘌呤）与口味标签（奶制品、咸口、酸口、甜口、辣、清淡、汤、主食、炭烤、风干、卤味）；宜忌页按人群规则给出推荐 / 可以吃 / 慎食</td></tr><tr><td>部位 → 对照</td><td>${PK.length} 组解剖对应（牛 <code>CUTS_COW</code> ↔ 羊 <code>CUTS_SHEEP</code>，乳这一组羊缺席），每组带一句「同 / 异」解说；「工法同构」是运行时按两边动词序列逐字比较得出的，不是手写标签</td></tr>
         </tbody></table>
@@ -2289,14 +2548,14 @@ function hidePop(){const pop=$('#pop');if(!pop)return;pop.hidden=true;delete pop
 
 /* 事件 */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go],[data-cut],[data-op],[data-dish],[data-forage],[data-filter],[data-act],[data-dietg],[data-pal],[data-jump],[data-pkcut]');
+  const t=e.target.closest('[data-go],[data-cut],[data-op],[data-dish],[data-side],[data-forage],[data-filter],[data-act],[data-dietg],[data-pal],[data-jump],[data-pkcut]');
   if(!t){if(!e.target.closest('#pop'))hidePop();return}
   if(t.dataset.go){
-    if(t.dataset.go==='body'&&S.view==='body'&&S.cut){stopAuto();hidePop();S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
+    if(t.dataset.go==='body'&&S.view==='body'&&(S.cut||S.side)){stopAuto();hidePop();S.side=null;S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
     go(t.dataset.go);return}
   if(t.dataset.act){const a=t.dataset.act;
     if(a==='auto')toggleAuto();
-    else if(a==='again'){stopAuto();hidePop();S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll()}
+    else if(a==='again'){stopAuto();hidePop();S.side=null;S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll()}
     else if(a==='csv')exportCSV();
     else if(a==='closepop')hidePop();
     else if(a==='turn')turnAnimal();
@@ -2310,6 +2569,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.pkcut){const z=t.dataset.pkcut.split(':');jumpCutAny(z[0],z[1]);return}
   if(t.dataset.filter!==undefined&&t.dataset.filter){S.filter=t.dataset.filter;renderSheet('forage');return}
   if(t.dataset.dish){jumpDish(t.dataset.dish);return}
+  if(t.dataset.side){pickSide(t.dataset.side);return}
   if(t.dataset.forage){const id=t.dataset.forage,r=t.getBoundingClientRect();
     if(!$('#pop').hidden&&$('#pop').dataset.p===id){hidePop();return}
     $('#pop').dataset.p=id;showPop(id,r);return}
@@ -2318,11 +2578,11 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if((e.key==='t'||e.key==='T')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();turnAnimal();return}}
-  if(e.key==='Escape'&&S.cut){stopAuto();S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
+  if(e.key==='Escape'&&(S.cut||S.side)){stopAuto();S.side=null;S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
   if(e.key!=='Enter'&&e.key!==' ')return;
-  const t=e.target.closest('[data-cut],[data-go],[data-op],[data-act],[data-dish],[data-forage],[data-dietg],[data-pal],[data-jump],[data-pkcut]');
+  const t=e.target.closest('[data-cut],[data-go],[data-op],[data-act],[data-dish],[data-side],[data-forage],[data-dietg],[data-pal],[data-jump],[data-pkcut]');
   if(t){e.preventDefault();t.click();return}
-  if(e.key===' '&&S.dish){const d=DISH[S.dish];if(S.done<d.steps.length){e.preventDefault();doStep(S.done)}}
+  if(e.key===' '&&(S.dish||S.side)){const d=curWork();if(S.done<d.steps.length){e.preventDefault();doStep(S.done)}}
 });
 
 /* ---------------- 两个主角：牛 ⇄ 羊 ---------------- */
@@ -2339,6 +2599,14 @@ const ANIMALS={
 let CUR='cow';
 let CUTS=CUTS_COW, DISH=DISH_COW, TABLE=TABLE_COW, FEET=FEET_COW;
 const A=()=>ANIMALS[CUR];
+/* 小食的出场顺序：从两种动物的“菜 → 搭配”里算出来，不另写名单 */
+const SIDE_ORDER=['chaomi','youmian','beizi','jiucaihua','zhima','tangsuan','shaji','suannai','guozi','zhuangcha','mi'];
+const SIDE_USED={cow:[],sheep:[]};
+['cow','sheep'].forEach(a=>{const seen=[], A2=ANIMALS[a];
+  const add=p=>{if(p&&p.indexOf('s:')===0){const k=sideKey(p.slice(2));if(seen.indexOf(k)<0)seen.push(k)}};
+  Object.keys(A2.dish).forEach(id=>(A2.dish[id].pairs||[]).forEach(add));
+  A2.table.forEach(t=>t.items.forEach(add));
+  SIDE_USED[a]=SIDE_ORDER.filter(k=>seen.indexOf(k)>=0)});
 /* 数字 → 汉字（用于说明文字里的计数，1–99） */
 function cn(n){
   const d='零一二三四五六七八九';
@@ -2355,7 +2623,7 @@ function applyAnimal(key){
   CUTS=a.cuts;DISH=a.dish;TABLE=a.table;FEET=a.feet;COW_IMG=a.img;
   CUT=Object.fromEntries(CUTS.map(c=>[c.id,c]));
   stopAuto();hidePop();
-  S.cut=null;S.dish=null;S.step=0;S.done=0;
+  S.side=null;S.cut=null;S.dish=null;S.step=0;S.done=0;
   document.title=a.title;
   $('#brandH').textContent=a.title;
   $('#svg').setAttribute('aria-label',a.aria);
@@ -2465,7 +2733,7 @@ const ALLD=(()=>{const out=[];['cow','sheep'].forEach(k=>{const a=ANIMALS[k];
 window.ONE_COW={
   get animal(){return CUR},
   get CUTS(){return CUTS}, get DISH(){return DISH}, get TABLE(){return TABLE}, get CUT(){return CUT},
-  ANIMALS, FORAGE, SIDE, csvString, S, jumpDish, pickCut, renderAll, applyAnimal, turnAnimal, NUT, DIET, ALLD, FLAV_ALL, PK, jumpDishAny, jumpCutAny
+  ANIMALS, FORAGE, SIDE, SIDED, SIDE_ORDER, SIDE_USED, SIDE_ALIAS, FX, sideUsedIn, csvString, S, jumpDish, pickCut, pickSide, renderAll, applyAnimal, turnAnimal, NUT, DIET, ALLD, FLAV_ALL, PK, jumpDishAny, jumpCutAny
 };
 
 /* 初始化 */
