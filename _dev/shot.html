@@ -19,6 +19,9 @@
   }
   if(p.get('view')) w.document.querySelector('#nav button[data-go="'+p.get('view')+'"]').click();
   if(p.get('scroll')){const pn=w.document.querySelector('#panel');pn.scrollTop=pn.scrollHeight}
+  if(p.get('solo')){ const st=w.document.createElement('style');
+    st.textContent='.top,.rail,.sheet,.panel,.hint,.organs,.caption,.fig,.legend,.turnbtn,.turn{display:none!important}.main{grid-template-columns:1fr!important}.app{grid-template-rows:1fr!important}';
+    w.document.head.appendChild(st); }
   if(p.get('turn')){
     w.document.querySelector('#turnBtn').click();
     if(p.get('freeze')){ const t=+p.get('freeze');

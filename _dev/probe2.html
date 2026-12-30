@@ -68,6 +68,7 @@
           const xhs=q('.xhs'); const xh=xhs?xhs.getAttribute('href'):'';
           if(!xhs||xh.indexOf('https://www.xiaohongshu.com/search_result/?keyword=')!==0||xhs.getAttribute('target')!=='_blank'){log('FAIL xhs '+dk+' '+xh);bad++}
           if(!q('.dbar')||qa('.dbar button').length!==n){log('FAIL dbar '+dk);bad++}
+          if(!q('#gWork [data-fin]')){log('FAIL no bespoke fin art '+dk);bad++}
           qa('.dbar button')[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
           await sleep(50);
           if(api.S.step!==0){log('FAIL review '+dk);bad++}

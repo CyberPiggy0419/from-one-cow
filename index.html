@@ -1449,8 +1449,152 @@ const FX={
     s+=`<ellipse cx="${x}" cy="${y}" rx="5.4" ry="2.6" fill="${col}" opacity=".9" transform="rotate(${(rnd(i)*180).toFixed(0)} ${x} ${y})"/>`}return s}
 };
 
+
+/* ---------------- 成菜插画：一菜一画（FIN） ----------------
+   每道菜走到最后一步时换成这张「成菜」：按各自照片里的器皿、摆法、颜色来画，
+   不再共用 plate+slices 那一套，免得十几道菜长得一个样。 */
+const FIN=(()=>{
+  const K=CINK;
+  const sh=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(31,28,21,.18)" filter="url(#fBlur8)"/>`;
+  const plate=(y=404,rx=240,ry=76)=>`${sh(500,y+94,rx-34,17)}<ellipse cx="500" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#gCeramic)" stroke="${K}" stroke-width="2.4"/><ellipse cx="500" cy="${y+2}" rx="${rx-26}" ry="${ry-11}" fill="url(#gCeramicIn)" stroke="rgba(31,28,21,.16)" stroke-width="1.4"/><path d="M ${500-rx+34} ${y-ry+20} C ${500-rx+80} ${y-ry+2} ${500-70} ${y-ry-10} ${500-16} ${y-ry-8}" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3" stroke-linecap="round"/>`;
+  const dark=(y=404,rx=234,ry=74,c='#3B342B')=>`${sh(500,y+94,rx-34,17)}<ellipse cx="500" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" stroke="${K}" stroke-width="2.4"/><ellipse cx="500" cy="${y+2}" rx="${rx-24}" ry="${ry-10}" fill="#2A241D" stroke="rgba(255,255,255,.12)" stroke-width="1.3"/>`;
+  const wood=(y=406,rx=250,ry=72)=>`${sh(500,y+92,rx-30,16)}<ellipse cx="500" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#gWood)" stroke="${K}" stroke-width="2.4"/><ellipse cx="500" cy="${y}" rx="${rx-18}" ry="${ry-9}" fill="none" stroke="rgba(120,90,50,.25)" stroke-width="1.6"/><path d="M ${500-rx+40} ${y-ry+22} C ${500-rx+100} ${y-ry+2} ${500-40} ${y-ry-8} ${500+30} ${y-ry-4}" fill="none" stroke="rgba(255,250,232,.5)" stroke-width="3" stroke-linecap="round"/>`;
+  const blk=(x,y,w,h,rot,shd,r=14)=>`<g transform="translate(${x},${y}) rotate(${rot})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${r}" fill="url(#gm_${shd})" stroke="rgba(31,28,21,.6)" stroke-width="1.8"/><rect x="${-w/2+5}" y="${-h/2+4}" width="${w-10}" height="${Math.max(4,h*0.2)}" rx="${r*0.5}" fill="rgba(255,248,232,.3)"/></g>`;
+  const disc=(x,y,rx,ry,rot,shd,ring=true)=>`<g transform="translate(${x},${y}) rotate(${rot})"><ellipse rx="${rx}" ry="${ry}" fill="url(#gm_${shd})" stroke="rgba(31,28,21,.55)" stroke-width="1.7"/>${ring?`<ellipse rx="${rx-5}" ry="${ry-4}" fill="none" stroke="rgba(255,246,226,.34)" stroke-width="1.5"/>`:''}</g>`;
+  const bone=(x,y,len,rot,w=9)=>`<g transform="translate(${x},${y}) rotate(${rot})"><rect x="${-len/2}" y="${-w}" width="${len}" height="${w*2}" rx="${w}" fill="url(#gm_bone)" stroke="rgba(31,28,21,.45)" stroke-width="1.6"/></g>`;
+  const dots=(x,y,n,spread,col,r=3)=>Array.from({length:n},(_,i)=>`<ellipse cx="${(x+(rnd(i+3)*2-1)*spread).toFixed(1)}" cy="${(y+(rnd(i+9)*2-1)*spread*0.26).toFixed(1)}" rx="${(r*(0.7+rnd(i+1)*0.6)).toFixed(1)}" ry="${(r*0.5).toFixed(1)}" fill="${col}" opacity=".9" transform="rotate(${(rnd(i+4)*180).toFixed(0)} ${x} ${y})"/>`).join('');
+  const steam=(x=500,y=410)=>FX.steam({x:x,y:y},{});
+  const chop=(x1,y1,x2,y2)=>`<g><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#4A3520" stroke-width="6" stroke-linecap="round"/><line x1="${x1+16}" y1="${y1-8}" x2="${x2+14}" y2="${y2-8}" stroke="#6A4C2C" stroke-width="5" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(255,220,170,.3)" stroke-width="1.4" stroke-linecap="round"/></g>`;
+  const knife=(x,y,rot)=>`<g transform="translate(${x},${y}) rotate(${rot})"><path d="M -10 -14 C 40 -20 96 -16 132 -8 C 104 6 46 14 -10 12 Z" fill="url(#gBlade)" stroke="${K}" stroke-width="2.2"/><rect x="-96" y="-16" width="90" height="30" rx="12" fill="url(#gHandle)" stroke="${K}" stroke-width="2.2"/><circle cx="-78" cy="0" r="4" fill="#C9A35E"/><circle cx="-40" cy="0" r="4" fill="#C9A35E"/></g>`;
+  const sauce=(x,y,rx,ry,col='#4A2412',op=.4)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${col}" opacity="${op}"/>`;
+  return {
+    /* ---- 牛 ---- */
+    face:()=>plate(408)+sauce(500,412,166,42)
+      +[0,1,2,3].map(i=>`<g transform="translate(${382+i*72},${392+i*9}) rotate(${-16+i*9})"><rect x="-66" y="-34" width="132" height="66" rx="14" fill="url(#gm_cooked)" stroke="rgba(31,28,21,.62)" stroke-width="1.8"/><path d="M -52 -18 C -24 -26 28 -26 52 -14" stroke="rgba(255,236,200,.4)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M -58 14 C -30 22 30 22 58 12" stroke="#EAD3A6" stroke-width="9" opacity=".8" fill="none" stroke-linecap="round"/><path d="M -52 -4 C -24 -12 26 -12 52 -2" stroke="rgba(60,24,10,.35)" stroke-width="3" fill="none"/></g>`).join('')
+      +dots(500,430,9,150,'#E7D7AE',3),
+    pie:()=>plate(408)+steam(500,400)
+      +[[392,392,-9],[500,382,0],[606,394,8]].map((p,i)=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><ellipse rx="98" ry="50" fill="url(#gm_pie)" stroke="${K}" stroke-width="2.2"/><path d="M -84 -4 C -40 -30 40 -30 84 -4" fill="none" stroke="rgba(255,244,214,.55)" stroke-width="7" stroke-linecap="round"/><path d="M -90 10 C -40 34 40 34 90 10" fill="none" stroke="rgba(120,70,20,.35)" stroke-width="3"/><ellipse cx="-38" cy="-14" rx="13" ry="8" fill="#8C5520" opacity=".5"/><ellipse cx="30" cy="12" rx="15" ry="8" fill="#8C5520" opacity=".45"/></g>`).join('')
+      +`<g transform="translate(700,432)"><ellipse rx="52" ry="24" fill="url(#gCeramic)" stroke="${K}" stroke-width="2"/><ellipse rx="40" ry="17" fill="#6B3418"/><ellipse rx="26" ry="9" fill="#8C4A22" opacity=".7"/></g>`,
+    hotpot:()=>VESSEL.hotpot({liquid:'#D8BE91'})+steam(500,392)
+      +[[402,394,-6],[470,388,3],[540,392,-2],[606,398,7]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><ellipse rx="52" ry="19" fill="url(#gm_raw)" stroke="rgba(31,28,21,.55)" stroke-width="1.6"/><path d="M -36 -3 C -14 -12 14 -12 36 -3" fill="none" stroke="rgba(255,236,220,.65)" stroke-width="3"/><ellipse rx="16" ry="7" fill="rgba(255,244,232,.5)"/></g>`).join('')
+      +chop(742,214,556,340)
+      +`<g transform="translate(548,352) rotate(-18)"><ellipse rx="46" ry="17" fill="url(#gm_raw)" stroke="rgba(31,28,21,.55)" stroke-width="1.6"/><path d="M -32 -2 C -12 -10 12 -10 32 -2" fill="none" stroke="rgba(255,236,220,.6)" stroke-width="3"/></g>`
+      +dots(500,392,10,150,'#5C7A3F',3),
+    steak:()=>dark(408)+sauce(500,406,170,40,'#20180F',.5)
+      +[[392,404,-14],[486,394,-4],[584,398,6]].map((p,i)=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><ellipse rx="66" ry="34" fill="#5E2E1B" stroke="${K}" stroke-width="2.2"/><ellipse rx="56" ry="26" fill="#B85C4C"/><ellipse rx="36" ry="15" fill="#D08270" opacity=".85"/><path d="M -46 -6 C -20 -18 22 -18 46 -4" fill="none" stroke="rgba(255,240,220,.4)" stroke-width="4" stroke-linecap="round"/><ellipse cx="-18" cy="8" rx="14" ry="5" fill="rgba(120,50,40,.45)"/></g>`).join('')
+      +`<g transform="translate(620,442) rotate(-12)"><rect x="-26" y="-13" width="52" height="26" rx="5" fill="url(#gm_butter)" stroke="rgba(31,28,21,.5)" stroke-width="1.6"/></g>`
+      +`<path d="M 372 452 C 420 470 580 472 636 452" stroke="#2A160C" stroke-width="6" fill="none" opacity=".5" stroke-linecap="round"/>`
+      +dots(560,430,9,120,'#6FA24D',4)+dots(440,436,12,150,'#3A3226',2.4),
+    ribs:()=>VESSEL.grill()
+      +[[372,392,-12],[498,388,4],[616,394,14]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><rect x="-86" y="-26" width="172" height="46" rx="20" fill="url(#gm_char)" stroke="${K}" stroke-width="2.2"/><path d="M -64 -14 C -20 -22 30 -22 68 -10" fill="none" stroke="rgba(255,226,190,.35)" stroke-width="6" stroke-linecap="round"/><path d="M -60 8 L -26 8 M -8 8 L 26 8 M 44 8 L 70 8" stroke="#2A1208" stroke-width="5" opacity=".7"/></g>`).join('')
+      +bone(372,392,120,-12,7)+bone(498,388,120,4,7)+bone(616,394,120,14,7)
+      +dots(470,398,14,140,'#B9863F',3),
+    stew:()=>VESSEL.bowl({liquid:'#7E3F1F'})+steam(500,394)
+      +[[446,388],[512,384],[566,392],[478,404]].map((p,i)=>`<g transform="translate(${p[0]},${p[1]}) rotate(${(i*23-16)})"><rect x="-17" y="-12" width="34" height="24" rx="7" fill="url(#gm_${i%2?'potato':'cooked'})" stroke="rgba(31,28,21,.45)" stroke-width="1.4"/><rect x="-12" y="-9" width="24" height="6" rx="3" fill="rgba(255,248,230,.3)"/></g>`).join('')
+      +dots(500,396,7,70,'#C9762E',3)+dots(508,398,8,64,'#5C7A3F',2.4),
+    borts:()=>wood(410,246,68)
+      +[[388,404,-52,'#5A2B18'],[452,412,-38,'#6B3520'],[520,406,-46,'#5A2B18'],[586,412,-34,'#72381F'],[644,404,-50,'#5E2D19']].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><rect x="-92" y="-13" width="184" height="26" rx="9" fill="${p[3]}" stroke="rgba(31,28,21,.65)" stroke-width="1.8"/><path d="M -74 -3 C -30 -8 30 -8 74 -2" stroke="rgba(255,214,170,.3)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M -80 5 L -40 5 M -20 6 L 24 6 M 46 5 L 78 5" stroke="rgba(20,8,2,.5)" stroke-width="3"/></g>`).join('')
+      +dots(700,440,16,70,'#B4402A',3)+dots(300,438,12,60,'#C9A25E',2.6),
+    braise:()=>dark(408,'#433A2E')
+      +Array.from({length:7},(_,i)=>`<g transform="translate(${352+i*48},${402}) rotate(${-8+i*3})"><ellipse rx="34" ry="40" fill="url(#gm_cooked)" stroke="rgba(31,28,21,.65)" stroke-width="1.8"/><ellipse rx="22" ry="27" fill="none" stroke="#E8C795" stroke-width="3" opacity=".7"/><ellipse rx="11" ry="14" fill="none" stroke="#E8C795" stroke-width="2.4" opacity=".6"/><ellipse cx="-8" cy="-20" rx="10" ry="5" fill="rgba(255,240,214,.35)"/></g>`).join('')
+      +sauce(500,446,180,18,'#2A1408',.55)+dots(520,428,8,140,'#5C7A3F',3),
+    tailstew:()=>VESSEL.bowl({liquid:'#C98B3F'})+steam(500,394)
+      +[[444,392,-16],[512,384,6],[560,398,22]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><ellipse rx="40" ry="24" fill="url(#gm_cooked)" stroke="rgba(31,28,21,.55)" stroke-width="1.7"/><ellipse rx="14" ry="12" fill="url(#gm_bone)" stroke="rgba(31,28,21,.4)" stroke-width="1.2"/></g>`).join('')
+      +dots(478,392,6,70,'#D8812F',4)+dots(520,398,8,80,'#5C7A3F',3),
+    milk:()=>`${sh(500,494,150,16)}<path d="M 350 404 C 354 470 410 500 500 500 C 590 500 646 470 650 404 Z" fill="url(#gWood)" stroke="${K}" stroke-width="2.4"/><path d="M 366 410 C 374 458 420 484 486 490" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="8" stroke-linecap="round"/><ellipse cx="500" cy="404" rx="150" ry="30" fill="url(#gWoodEdge)" stroke="${K}" stroke-width="2.4"/><ellipse cx="500" cy="406" rx="136" ry="24" fill="#E4D0A6" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/><ellipse cx="500" cy="406" rx="92" ry="15" fill="#F3E6C6" opacity=".8"/><path d="M 430 404 C 470 396 540 396 574 404" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>`
+      +steam(500,388)
+      +`<g transform="translate(258,436) rotate(-8)"><rect x="-44" y="-20" width="88" height="40" rx="4" fill="url(#gm_brick)" stroke="${K}" stroke-width="2"/><path d="M -30 -8 H 30 M -30 4 H 30" stroke="rgba(255,230,190,.18)" stroke-width="2"/></g>`
+      +dots(716,446,14,52,'#E8D6A8',3),
+    curd:()=>plate(408)
+      +[[430,392,-8],[512,384,5],[588,398,-4],[474,428,3]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><rect x="-36" y="-26" width="72" height="52" rx="7" fill="url(#gm_curd)" stroke="rgba(31,28,21,.5)" stroke-width="1.8"/><path d="M -24 -12 H 24" stroke="rgba(255,255,255,.8)" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="10" r="3" fill="#D9C9A4"/><circle cx="-10" cy="12" r="2.2" fill="#D9C9A4"/></g>`).join('')
+      +dots(560,428,12,110,'#F4EBD6',3),
+    naipi:()=>VESSEL.pot({liquid:'#F4E8CE'})+steam(500,388)
+      +`<ellipse cx="500" cy="394" rx="118" ry="15" fill="#FDF6E2" stroke="#D9C49A" stroke-width="1.6" opacity=".95"/><path d="M 400 392 C 440 384 556 384 600 394" fill="none" stroke="#E8D6AE" stroke-width="3"/><path d="M 420 398 C 460 404 548 404 586 396" fill="none" stroke="#FFFDF4" stroke-width="2.4" opacity=".9"/>`
+      +`<g transform="translate(468,372) rotate(-24)"><rect x="-52" y="-5" width="104" height="10" rx="5" fill="#FBF1D8" stroke="#D9C49A" stroke-width="1.4"/></g>`,
+    tarag:()=>VESSEL.bowl({liquid:'#FFFDF6'})
+      +`<path d="M 420 392 C 452 402 462 378 496 390 C 522 398 548 380 574 392" fill="none" stroke="#EADFC6" stroke-width="4" opacity=".9"/><ellipse cx="500" cy="386" rx="34" ry="9" fill="rgba(255,255,255,.9)"/>`
+      +`<g transform="translate(556,384) rotate(22)"><rect x="-8" y="-104" width="16" height="108" rx="7" fill="url(#gWood)" stroke="${K}" stroke-width="1.8"/><ellipse cx="0" cy="-104" rx="17" ry="10" fill="url(#gWood)" stroke="${K}" stroke-width="1.8"/><path d="M -4 -90 V -8" stroke="rgba(255,248,232,.35)" stroke-width="3" stroke-linecap="round"/></g>`,
+    wurimo:()=>VESSEL.bowl({liquid:'#F6EBD2'})
+      +`<ellipse cx="500" cy="388" rx="80" ry="30" fill="url(#gm_cream)" stroke="rgba(31,28,21,.35)" stroke-width="1.8"/><ellipse cx="478" cy="368" rx="46" ry="24" fill="url(#gm_cream)" stroke="rgba(31,28,21,.3)" stroke-width="1.6"/><ellipse cx="534" cy="366" rx="40" ry="20" fill="#FFFDF6" stroke="rgba(31,28,21,.22)" stroke-width="1.4"/><path d="M 448 384 C 480 372 526 372 556 386" fill="none" stroke="rgba(226,168,52,.55)" stroke-width="5"/><ellipse cx="500" cy="398" rx="72" ry="12" fill="#F0C35A" opacity=".3"/>`,
+    shartos:()=>wood(410,244,70)
+      +[[452,398,-10,104,60],[560,392,6,96,58],[506,428,-4,88,46]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><rect x="${-p[3]/2}" y="${-p[4]/2}" width="${p[3]}" height="${p[4]}" rx="7" fill="url(#gm_butter)" stroke="${K}" stroke-width="2"/><path d="M ${-p[3]/2+10} ${-p[4]/2+10} H ${p[3]/2-10}" stroke="rgba(255,252,220,.6)" stroke-width="4" stroke-linecap="round"/><path d="M -12 -8 L 12 -8 M -10 6 L 14 6" stroke="rgba(150,110,20,.3)" stroke-width="2.4"/></g>`).join('')
+      +knife(700,352,-147),
+    tripe:()=>VESSEL.bowl({liquid:'#C2452A'})+steam(500,392)
+      +[[430,390,-20],[488,384,8],[548,388,-6],[586,398,24]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><rect x="-38" y="-11" width="76" height="22" rx="9" fill="#E9C79E" stroke="rgba(31,28,21,.45)" stroke-width="1.4"/><path d="M -28 -2 L 28 -2" stroke="rgba(140,80,30,.4)" stroke-width="3" stroke-dasharray="4 3"/></g>`).join('')
+      +`<ellipse cx="500" cy="392" rx="98" ry="14" fill="none" stroke="#E2742B" stroke-width="4" opacity=".55"/>`
+      +dots(506,396,10,90,'#5C7A3F',3)+dots(492,402,8,80,'#D8322A',2.6),
+    bonesoup:()=>VESSEL.bowl({liquid:'#EFE3C6'})+steam(462,388)
+      +`<g transform="translate(524,392) rotate(-62)"><rect x="-88" y="-22" width="188" height="44" rx="21" fill="url(#gm_bone)" stroke="${K}" stroke-width="2.2"/><ellipse cx="100" cy="0" rx="26" ry="22" fill="#E8D9B4" stroke="${K}" stroke-width="2"/><ellipse cx="100" cy="0" rx="13" ry="11" fill="#8E5A3A"/><path d="M -66 -10 C -32 -16 18 -16 48 -10" stroke="rgba(255,255,255,.5)" stroke-width="4" fill="none" stroke-linecap="round"/></g>`
+      +dots(452,398,8,62,'#6FA24D',3.2)+dots(540,404,6,46,'#5C7A3F',2.8),
+    tendon:()=>VESSEL.pot({liquid:'#4E2A16'})
+      +[[430,392,-14,66,44],[506,384,6,74,50],[572,396,-6,62,42]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><rect x="${-p[3]/2}" y="${-p[4]/2}" width="${p[3]}" height="${p[4]}" rx="11" fill="url(#gm_tendon)" stroke="rgba(31,28,21,.55)" stroke-width="1.8"/><path d="M ${-p[3]/2+8} ${-p[4]/2+8} C ${-p[3]/2+22} ${-p[4]/2+2} ${p[3]/2-22} ${-p[4]/2+4} ${p[3]/2-8} ${-p[4]/2+10}" stroke="rgba(255,250,230,.5)" stroke-width="4" fill="none" stroke-linecap="round"/></g>`).join('')
+      +steam(500,388)+dots(500,392,8,86,'#5C7A3F',3),
+
+    /* ---- 羊 ---- */
+    m_head:()=>plate(408)+sauce(500,414,140,34,'#3E2011',.42)
+      +[0,1,2,3].map(i=>`<g transform="translate(${392+i*58},${398+(i%2)*12}) rotate(${-10+i*6})"><rect x="-56" y="-30" width="112" height="58" rx="12" fill="url(#gm_cooked)" stroke="rgba(31,28,21,.6)" stroke-width="1.8"/><path d="M -42 -16 C -18 -22 20 -22 42 -12" stroke="rgba(255,236,200,.38)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M -46 14 C -20 21 24 21 46 12" stroke="#EAD3A6" stroke-width="8" opacity=".78" fill="none" stroke-linecap="round"/><path d="M -40 -4 C -16 -12 22 -12 42 -2" stroke="rgba(60,24,10,.32)" stroke-width="3" fill="none"/></g>`).join('')
+      +`<g transform="translate(676,440)"><ellipse rx="50" ry="23" fill="url(#gCeramic)" stroke="${K}" stroke-width="2"/><ellipse rx="38" ry="16" fill="#5A2E16"/><ellipse rx="22" ry="8" fill="#7B4222" opacity=".7"/></g>`
+      +dots(500,424,9,118,'#5C7A3F',3),
+    m_hand:()=>wood(412,250,70)
+      +[[420,388,-14],[516,378,4],[590,404,18]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><rect x="-56" y="-30" width="112" height="56" rx="18" fill="url(#gm_cooked)" stroke="${K}" stroke-width="2"/><path d="M -42 -14 C -14 -22 18 -22 42 -12" stroke="rgba(255,240,214,.4)" stroke-width="6" fill="none" stroke-linecap="round"/></g>`).join('')
+      +bone(404,372,92,-30,7)+bone(520,362,88,10,7)+bone(600,388,92,22,7)
+      +`<g transform="translate(724,444)"><ellipse rx="52" ry="24" fill="url(#gCeramic)" stroke="${K}" stroke-width="2"/><ellipse rx="40" ry="17" fill="#6E7A3A"/><ellipse rx="24" ry="9" fill="#8C9A4C" opacity=".8"/></g>`
+      +knife(300,346,28),
+    m_hotpot:()=>VESSEL.hotpot({liquid:'#DCC49A'})+steam(500,392)
+      +`<g transform="translate(500,394)"><ellipse rx="146" ry="22" fill="rgba(255,246,220,.18)"/></g>`
+      +[[432,392],[486,384],[540,390],[590,398]].map((p,i)=>`<g transform="translate(${p[0]},${p[1]}) rotate(${i*7-8})"><ellipse rx="34" ry="20" fill="url(#gm_raw)" stroke="rgba(31,28,21,.5)" stroke-width="1.6"/><ellipse rx="13" ry="8" fill="rgba(255,240,228,.55)"/></g>`).join('')
+      +`<g transform="translate(268,456) rotate(-6)"><ellipse rx="94" ry="34" fill="url(#gCeramic)" stroke="${K}" stroke-width="2"/><ellipse rx="78" ry="25" fill="#F4EAD4" stroke="rgba(31,28,21,.25)" stroke-width="1.2"/>${[0,1,2,3,4].map(i=>`<g transform="translate(${-56+i*28},${i%2?-6:6}) rotate(${i*9-10})"><ellipse rx="14" ry="24" fill="url(#gm_raw)" stroke="rgba(31,28,21,.5)" stroke-width="1.4"/><ellipse rx="6" ry="11" fill="rgba(255,242,230,.55)"/></g>`).join('')}</g>`
+      +chop(744,206,560,322)+dots(500,392,8,120,'#5C7A3F',3),
+    m_chops:()=>dark(410,238,72)
+      +[[406,352,-18],[492,340,-6],[578,346,10],[654,362,24]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><rect x="-26" y="-72" width="52" height="96" rx="18" fill="url(#gm_char)" stroke="${K}" stroke-width="2.2"/><path d="M -12 -58 C 0 -64 12 -64 18 -54" fill="none" stroke="rgba(255,226,190,.32)" stroke-width="5" stroke-linecap="round"/><path d="M -14 4 L -14 30 M 8 4 L 8 30" stroke="#EADCB8" stroke-width="9" stroke-linecap="round"/><path d="M -14 4 L -14 30 M 8 4 L 8 30" stroke="rgba(31,28,21,.35)" stroke-width="3" stroke-linecap="round" opacity=".5"/></g>`).join('')
+      +dots(520,420,16,150,'#B9863F',3)+dots(520,416,8,120,'#C0392B',3),
+    m_saddle:()=>`${sh(500,500,190,16)}<rect x="238" y="356" width="524" height="104" rx="16" fill="url(#gWood)" stroke="${K}" stroke-width="2.4"/><rect x="238" y="440" width="524" height="20" rx="10" fill="url(#gWoodEdge)"/><path d="M 260 374 H 740" stroke="rgba(255,250,232,.5)" stroke-width="3"/>`
+      +`<path d="M 322 392 C 380 336 520 322 640 342 C 676 348 694 372 676 392 C 648 420 520 434 420 424 C 364 418 322 408 322 392 Z" fill="url(#gm_cooked)" stroke="${K}" stroke-width="2.4"/>`
+      +`<path d="M 356 388 C 430 358 540 350 632 360" fill="none" stroke="rgba(255,240,214,.42)" stroke-width="7" stroke-linecap="round"/>`
+      +`<g transform="translate(672,378) rotate(16)"><path d="M -44 -6 C -30 -34 20 -38 40 -16 C 46 8 26 34 -6 34 C -30 34 -48 18 -44 -6 Z" fill="url(#gm_cooked)" stroke="${K}" stroke-width="2"/><path d="M -28 -8 C -8 -22 16 -22 32 -10" fill="none" stroke="rgba(255,236,200,.4)" stroke-width="5" stroke-linecap="round"/></g>`
+      +`<path d="M 596 386 C 636 372 664 366 690 366" fill="none" stroke="rgba(31,28,21,.5)" stroke-width="4"/>`
+      +[[352,430,-8],[410,438,6]].map(q=>`<g transform="translate(${q[0]},${q[1]}) rotate(${q[2]})"><ellipse rx="34" ry="17" fill="url(#gm_cooked)" stroke="rgba(31,28,21,.55)" stroke-width="1.6"/><ellipse rx="20" ry="9" fill="#EBD4A8" opacity=".6"/></g>`).join('')
+      +knife(772,300,-118)
+      +dots(470,392,10,170,'#5C7A3F',3)+steam(470,372),
+    m_stew:()=>`${sh(500,496,176,16)}<path d="M 344 398 C 348 470 404 502 500 502 C 596 502 652 470 656 398 Z" fill="url(#gCeramic)" stroke="${K}" stroke-width="2.4"/><path d="M 362 408 C 372 454 414 482 470 490" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="9" stroke-linecap="round"/><ellipse cx="500" cy="398" rx="156" ry="30" fill="url(#gCeramicRim)" stroke="${K}" stroke-width="2.4"/><ellipse cx="500" cy="400" rx="142" ry="25" fill="#E4CFA2" stroke="rgba(0,0,0,.22)" stroke-width="1.2"/><ellipse cx="500" cy="400" rx="96" ry="15" fill="#F1E3C0" opacity=".9"/>`
+      +steam(500,392)
+      +[[432,394,48,30,-10],[498,386,54,32,6],[562,392,46,28,-4],[520,406,44,26,12]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[4]})"><rect x="${-p[2]/2}" y="${-p[3]/2}" width="${p[2]}" height="${p[3]}" rx="10" fill="url(#gm_cooked)" stroke="rgba(31,28,21,.5)" stroke-width="1.6"/><rect x="${-p[2]/2+5}" y="${-p[3]/2+4}" width="${p[2]-10}" height="7" rx="4" fill="rgba(255,248,232,.3)"/></g>`).join('')
+      +dots(506,396,9,84,'#6FA24D',2.8),
+    m_leg:()=>`${sh(500,506,206,16)}<ellipse cx="500" cy="446" rx="216" ry="58" fill="url(#gCeramic)" stroke="${K}" stroke-width="2.4"/><ellipse cx="500" cy="442" rx="190" ry="46" fill="url(#gCeramicIn)" stroke="rgba(31,28,21,.2)" stroke-width="1.4"/>`
+      +`<g transform="translate(520,410) rotate(-14)"><path d="M -186 14 C -120 -34 60 -44 140 -10 C 168 4 176 30 138 40 C 60 58 -96 52 -176 34 Z" fill="url(#gm_char)" stroke="${K}" stroke-width="2.4"/><path d="M -150 8 C -90 -18 40 -26 120 -6" fill="none" stroke="rgba(255,232,198,.36)" stroke-width="8" stroke-linecap="round"/><path d="M -120 30 L -60 30 M -30 32 L 30 32 M 60 32 L 110 28" stroke="#2A1208" stroke-width="6" opacity=".6"/><path d="M 140 -8 C 196 -22 244 -24 286 -16" stroke="#EADCB8" stroke-width="20" stroke-linecap="round"/><path d="M 140 -8 C 196 -22 244 -24 286 -16" stroke="rgba(31,28,21,.3)" stroke-width="6" stroke-linecap="round" opacity=".4"/></g>`
+      +dots(470,468,12,150,'#5C7A3F',4)+steam(500,390),
+    m_tail:()=>dark(410,226,72,'#3A332B')
+      +[[430,392,-10],[512,384,6],[588,392,14]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><rect x="-34" y="-40" width="68" height="76" rx="22" fill="url(#gm_char)" stroke="${K}" stroke-width="2.2"/><path d="M -22 -26 C -8 -34 10 -34 22 -22" fill="none" stroke="rgba(255,238,206,.42)" stroke-width="5" stroke-linecap="round"/><path d="M -18 6 L 18 6 M -14 22 L 14 22" stroke="#2A1208" stroke-width="5" opacity=".55"/></g>`).join('')
+      +`<g transform="translate(650,436) rotate(18)"><line x1="-70" y1="0" x2="60" y2="0" stroke="#8E7A5A" stroke-width="4" stroke-linecap="round"/></g>`
+      +dots(506,424,14,150,'#B9863F',3)+dots(506,420,8,130,'#C0392B',2.6),
+    m_shank:()=>plate(410)
+      +[[420,392,-6],[510,384,4],[596,396,-2]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><ellipse rx="52" ry="40" fill="url(#gm_tendon)" stroke="${K}" stroke-width="2.2"/><ellipse rx="38" ry="28" fill="none" stroke="rgba(255,250,230,.6)" stroke-width="4"/><ellipse rx="21" ry="15" fill="none" stroke="rgba(255,250,230,.5)" stroke-width="3"/><ellipse cx="6" cy="4" rx="9" ry="6" fill="#B9905A" opacity=".55"/></g>`).join('')
+      +`<g transform="translate(662,446)"><ellipse rx="54" ry="24" fill="url(#gCeramic)" stroke="${K}" stroke-width="2"/><ellipse rx="42" ry="17" fill="#5B2F16"/><ellipse rx="24" ry="9" fill="#7A4322" opacity=".7"/></g>`
+      +dots(470,430,9,130,'#5C7A3F',3),
+    m_offal:()=>VESSEL.bowl({liquid:'#B4643A'})+steam(500,392)
+      +[[428,392,-18],[486,386,6],[546,390,-4],[584,400,20]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><path d="M -34 0 C -26 -14 26 -14 34 0 C 26 12 -26 12 -34 0 Z" fill="#E6CE9E" stroke="rgba(31,28,21,.45)" stroke-width="1.4"/><path d="M -20 0 L 20 0" stroke="rgba(150,90,40,.4)" stroke-width="3" stroke-dasharray="5 3"/></g>`).join('')
+      +dots(506,398,10,88,'#5C7A3F',3)+dots(492,402,10,80,'#D8322A',2.6),
+    m_spine:()=>`${sh(500,506,200,16)}<path d="M 300 396 C 306 468 380 504 500 504 C 620 504 694 468 700 396 Z" fill="url(#gIron)" stroke="${K}" stroke-width="2.4"/><path d="M 322 406 C 332 452 372 484 432 494" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="9" stroke-linecap="round"/><ellipse cx="500" cy="396" rx="200" ry="34" fill="url(#gIronRim)" stroke="${K}" stroke-width="2.4"/><ellipse cx="500" cy="398" rx="180" ry="28" fill="#8A3A1C" stroke="rgba(0,0,0,.3)" stroke-width="1.2"/>`
+      +[[420,392,-8],[500,384,6],[580,394,-4],[466,412,14],[546,414,-10]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><path d="M -44 -16 C -30 -24 -6 -22 6 -12 C 18 -22 40 -22 46 -10 C 40 6 20 16 -2 14 C -22 16 -42 4 -44 -16 Z" fill="url(#gm_char)" stroke="${K}" stroke-width="1.8"/><ellipse cx="-16" cy="-4" rx="12" ry="7" fill="#EAD8B0" opacity=".75"/><ellipse cx="22" cy="0" rx="10" ry="6" fill="#E4CFA2" opacity=".65"/></g>`).join('')
+      +dots(500,392,16,160,'#C0392B',2.6)+dots(500,392,10,140,'#5C7A3F',3)+steam(500,384),
+    m_trotter:()=>dark(410,222,72,'#3B342B')
+      +sauce(500,440,170,26,'#3A1608',.6)
+      +[[440,392,-12],[520,382,6],[590,398,16]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><path d="M -40 -30 C -10 -44 30 -40 42 -18 C 52 2 38 30 8 36 C -22 42 -46 26 -48 0 C -50 -14 -48 -24 -40 -30 Z" fill="url(#gm_cooked)" stroke="${K}" stroke-width="2.2"/><path d="M -28 -18 C -12 -28 16 -26 28 -12" fill="none" stroke="rgba(255,240,214,.4)" stroke-width="6" stroke-linecap="round"/><path d="M -8 30 C -2 40 10 40 14 30" fill="none" stroke="#EAD8B0" stroke-width="7" stroke-linecap="round"/></g>`).join('')
+      +dots(510,398,14,120,'#E8D9B4',2.4)+dots(500,430,10,140,'#5C7A3F',3),
+    m_shaomai:()=>`${sh(500,506,200,16)}<ellipse cx="500" cy="404" rx="224" ry="70" fill="url(#gBamboo)" stroke="${K}" stroke-width="2.4"/><ellipse cx="500" cy="406" rx="200" ry="58" fill="#D9BF90" stroke="rgba(31,28,21,.3)" stroke-width="1.4"/><g stroke="rgba(120,90,50,.35)" stroke-width="2">${[-150,-75,0,75,150].map(dx=>`<line x1="${500+dx}" y1="352" x2="${500+dx}" y2="462"/>`).join('')}</g>`
+      +[[400,388,0],[498,372,0],[596,390,0],[450,420,0],[548,422,0]].map(p=>`<g transform="translate(${p[0]},${p[1]})"><path d="M -36 16 C -40 -14 -22 -34 0 -34 C 22 -34 40 -14 36 16 C 20 26 -20 26 -36 16 Z" fill="url(#gm_dough)" stroke="${K}" stroke-width="2"/><path d="M -18 -26 C -22 -16 -22 -8 -16 0 M 0 -30 C -4 -20 -4 -10 0 0 M 18 -26 C 22 -16 22 -8 16 0" fill="none" stroke="rgba(150,120,70,.5)" stroke-width="2.2"/><ellipse cx="0" cy="-30" rx="12" ry="6" fill="#B9742E" opacity=".8"/></g>`).join('')
+      +steam(500,360)+dots(500,386,8,150,'#5C7A3F',2.6),
+    m_dried:()=>`${sh(500,500,206,16)}<ellipse cx="500" cy="404" rx="228" ry="72" fill="url(#gBamboo)" stroke="${K}" stroke-width="2.4"/><ellipse cx="500" cy="406" rx="206" ry="60" fill="#DFC79A" stroke="rgba(31,28,21,.25)" stroke-width="1.4"/>`
+      +[[398,392,-40],[470,384,-28],[544,388,-46],[610,398,-32],[490,416,-38],[566,420,-30]].map(p=>`<g transform="translate(${p[0]},${p[1]}) rotate(${p[2]})"><rect x="-70" y="-12" width="140" height="24" rx="8" fill="#5E2E1C" stroke="rgba(31,28,21,.65)" stroke-width="1.8"/><path d="M -54 -2 C -20 -8 22 -8 54 -2" stroke="rgba(255,214,170,.3)" stroke-width="4" fill="none" stroke-linecap="round"/></g>`).join('')
+      +dots(500,410,16,150,'#B9863F',2.6),
+  };
+})();
+
 function workSVG(){
-  const d=DISH[S.dish], st=d.steps[S.step], a=Object.assign({},ANCHOR[st.v]||{x:500,y:400});
+  const d=DISH[S.dish], n=d.steps.length;
+  if(FIN[S.dish] && S.done>=n && S.step===n-1)
+    return SK_DEFS+`<ellipse cx="500" cy="372" rx="450" ry="320" fill="url(#gLight)"/><g class="anim" data-fin="${S.dish}" transform="translate(500 392) scale(1.1) translate(-500 -392)">${FIN[S.dish]()}</g>`;
+  const st=d.steps[S.step], a=Object.assign({},ANCHOR[st.v]||{x:500,y:400});
   const list=st.fx||[];
   const back=list.filter(f=>f.split(':')[0]==='flame').map(f=>FX.flame(a,st)).join('');
   const front=list.filter(f=>f.split(':')[0]!=='flame').map(f=>{const p=f.split(':');const k=p[0],arg=p.slice(1).join(':');return (FX[k]||(()=>''))(a,st,arg)}).join('');
