@@ -82,6 +82,14 @@
         if(q('#app').dataset.view!==v){log('FAIL view '+v);bad++}
       }
       log('views ok');
+      // 味觉字：成席里每个味都有颜色，且颜色互不相同
+      q('#nav button[data-go="table"]').click(); await sleep(80);
+      const fm={}; qa('.flav span').forEach(sp=>{fm[sp.dataset.f]=getComputedStyle(sp).color});
+      const fk=Object.keys(fm), fc=new Set(Object.values(fm));
+      log('flav tokens '+fk.length+' colors '+fc.size);
+      if(fk.length<8||fc.size<fk.length){log('FAIL flav colors '+JSON.stringify(fm));bad++}
+      if(qa('.fkey .fk').length!==api.FLAV_ALL.length){log('FAIL fkey legend');bad++}
+      q('#nav button[data-go="body"]').click(); await sleep(60);
       // 4. rail popover
       const rf=qa('#railList [data-forage]');
       log('rail forage: '+rf.length);

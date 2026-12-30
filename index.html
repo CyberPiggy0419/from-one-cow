@@ -374,8 +374,30 @@ button:disabled{cursor:default}
 .seat-n{font-family:var(--f-m);font-size:10.5px;letter-spacing:.16em;color:var(--rust)}
 .seat-name{font-family:var(--f-d);font-size:26px;font-weight:700;letter-spacing:.06em;margin:4px 0 0;line-height:1.25}
 .seat-when{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
-.flav{display:flex;gap:4px;margin-top:14px}
-.flav span{flex:1;text-align:center;font-family:var(--f-d);font-size:11.5px;padding:3px 0;border-top:2px solid var(--rule);color:var(--muted)}
+.flav-k{font-family:var(--f-m);font-size:9px;letter-spacing:.18em;color:var(--faint);margin-top:14px}
+.flav{display:flex;gap:5px;margin-top:5px}
+.flav span,.fkey .fk{flex:1;text-align:center;font-family:var(--f-d);font-size:13px;line-height:1.15;padding:5px 1px 4px;border-top:2px solid var(--fc,var(--rule));color:var(--fc,var(--muted));letter-spacing:.08em;white-space:nowrap}
+/* 味觉字：一字一色一字体 —— 颜色取那味的实物，字重/间距/虚实/圆角各不同 */
+.flav span[data-f="鲜"],.fkey .fk[data-f="鲜"]{--fc:#2C6B58;font-weight:600;letter-spacing:.24em;border-top:3px double #2C6B58}
+.flav span[data-f="咸"],.fkey .fk[data-f="咸"]{--fc:#6B3F1D;font-weight:900;font-size:14.5px;text-shadow:0 1px 0 #F7EDD8}
+.flav span[data-f="香"],.fkey .fk[data-f="香"]{--fc:#B0741C;font-weight:700;letter-spacing:.3em;border-top:2px solid #B0741C;box-shadow:inset 0 8px 6px -8px rgba(176,116,28,.55)}
+.flav span[data-f="奶"],.fkey .fk[data-f="奶"]{--fc:#8A7042;font-family:var(--f-b);font-weight:600;font-size:12px;background:#FBF3DD;border:1px solid #E4D2A9;border-radius:14px;padding:4px 1px 3px}
+.flav span[data-f="酸"],.fkey .fk[data-f="酸"]{--fc:#A08C12;font-weight:700;letter-spacing:.22em;font-style:normal;border-top:2px solid #A08C12}
+.flav span[data-f="甜"],.fkey .fk[data-f="甜"]{--fc:#B0567C;font-weight:700;letter-spacing:.14em}
+.flav span[data-f="辣"],.fkey .fk[data-f="辣"]{--fc:#B3331B;font-weight:900;letter-spacing:.1em;text-shadow:0 0 7px rgba(179,51,27,.28)}
+.flav span[data-f="麻"],.fkey .fk[data-f="麻"]{--fc:#7B5B3A;font-weight:600;letter-spacing:.36em;border-top:3px dotted #7B5B3A}
+.flav span[data-f="热"],.fkey .fk[data-f="热"]{--fc:#C2410C;font-weight:700;letter-spacing:.12em;border-top:2px solid #E8672B}
+.flav span[data-f="暖"],.fkey .fk[data-f="暖"]{--fc:#A14F2A;font-weight:500;letter-spacing:.28em}
+.flav span[data-f="厚"],.fkey .fk[data-f="厚"]{--fc:#47322C;font-weight:900;font-size:15.5px;letter-spacing:0;border-top:3px solid #47322C}
+.flav span[data-f="脆"],.fkey .fk[data-f="脆"]{--fc:#A8821B;font-weight:700;letter-spacing:.16em;border-top:2px dashed #C99A2E;border-bottom:2px dotted #C99A2E;padding-bottom:2px}
+.flav span[data-f="糯"],.fkey .fk[data-f="糯"]{--fc:#7E6C93;font-family:var(--f-b);font-weight:600;font-size:12px;background:#F1ECF5;border:0;border-radius:14px;padding:4px 1px 3px}
+.flav span[data-f="干"],.fkey .fk[data-f="干"]{--fc:#6A6052;font-weight:600;letter-spacing:.42em;border-top:2px solid #6A6052;border-top-style:solid}
+.flav span[data-f="耐饿"],.fkey .fk[data-f="耐饿"]{--fc:#3E4A2E;font-family:var(--f-m);font-weight:700;font-size:11px;letter-spacing:0;border-top:3px double #3E4A2E}
+.flav span[data-f="耐存"],.fkey .fk[data-f="耐存"]{--fc:#2F4A55;font-family:var(--f-m);font-weight:700;font-size:11px;letter-spacing:0;border-top:2px solid #2F4A55;box-shadow:inset 0 0 0 1px rgba(47,74,85,.12)}
+.fkey{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:18px 0 0;padding:12px 16px 11px;border:1px solid var(--rule-2);background:var(--paper-3)}
+.fkey-k{font-family:var(--f-m);font-size:10px;letter-spacing:.14em;color:var(--muted);margin-right:6px}
+.fkey .fk{flex:none;min-width:40px;padding:5px 8px 4px}
+.fkey-d{flex-basis:100%;font-size:11.5px;line-height:1.75;color:var(--muted);margin-top:6px}
 .seat-r p{margin:0 0 13px;font-size:13.5px;line-height:1.8;color:var(--ink-2);max-width:640px;text-wrap:pretty}
 .seat-items{display:flex;flex-wrap:wrap;gap:6px}
 
@@ -466,6 +488,18 @@ button:disabled{cursor:default}
 .dsk.lv0{border-left:2px solid var(--rust-2);opacity:.78}
 .dsk-go{margin-top:9px;border:0;background:none;padding:0;color:var(--rust);font-size:12px;cursor:pointer;letter-spacing:.04em}
 .dsk-go:hover{text-decoration:underline}
+.pill[data-p="dairy"]{color:#8A7042;border-color:#E0CFA8;background:#FBF3DD}
+.pill[data-p="salty"]{color:#6B3F1D;border-color:#D6BD9A;font-weight:600}
+.pill[data-p="sour"]{color:#8E7B0E;border-color:#DCCF8E;font-weight:600}
+.pill[data-p="sweet"]{color:#B0567C;border-color:#E5B9CB;background:#FBEEF3}
+.pill[data-p="spicy"]{color:#B3331B;border-color:#E3A796;font-weight:600}
+.pill[data-p="light"]{color:#2C6B58;border-color:#B7D2C8}
+.pill[data-p="soup"]{color:#A14F2A;border-color:#DDB79F}
+.pill[data-p="staple"]{color:#A06A1B;border-color:#E0C48C}
+.pill[data-p="grill"]{color:#47322C;border-color:#BBA797;background:#F3ECDF}
+.pill[data-p="dried"]{color:#6A6052;border-color:#CFC6B4;letter-spacing:.1em}
+.pill[data-p="braise"]{color:#5C3A1E;border-color:#CDB08B;background:#F6EAD8}
+.pill[data-p="organ"]{color:#6B4A3A;border-color:#D3B6AA;background:#F7ECE6}
 .diet-empty{font-family:var(--f-d);font-size:14.5px;line-height:1.8;color:var(--muted);margin:4px 0 0;padding:14px 16px;border:1px dashed var(--rule);max-width:830px}
 .diet-note{font-size:11.5px;color:var(--muted);line-height:1.8;margin:22px 0 0;max-width:830px}
 @media (max-width:900px){
@@ -1961,19 +1995,23 @@ function forageHTML(){
     <div class="fgrid">${cards}</div>
   </div>`;
 }
+/* 味觉字表：成席里出现过的所有味觉字 + 预设顺序（颜色与字体见 CSS [data-f=…]） */
+const FLAV_ALL=['鲜','咸','香','奶','酸','甜','辣','麻','热','暖','厚','脆','糯','干','耐饿','耐存'];
 function tableHTML(){
   const seats=TABLE.map((t,i)=>`<div class="seat">
       <div class="seat-l">
         <div class="seat-n">席 ${String(i+1).padStart(2,'0')}</div>
         <div class="seat-name">${t.name}</div>
         <div class="seat-when">${t.when}</div>
-        <div class="flav">${t.flav.map(f=>`<span>${f}</span>`).join('')}</div>
+        <div class="flav-k">味觉结构</div>
+        <div class="flav">${t.flav.map(f=>`<span data-f="${f}">${f}</span>`).join('')}</div>
       </div>
       <div class="seat-r"><p>${t.note}</p><div class="seat-items">${t.items.map(it=>it.startsWith('s:')?`<span class="chip side">${SIDE[it.slice(2)]}</span>`:`<button class="chip" data-dish="${it}">${DISH[it].name}</button>`).join('')}</div></div>
     </div>`).join('');
   return `<div class="sheet-in">
     <div class="vh"><h2>成席</h2><p>菜与菜怎么配：咸压腥，酸解腻，脆配软。<br/>五桌席面，五种场合。</p><span class="vh-r">PL. 03 — TABLE</span></div>
     <p class="vlead">单个菜是物性，几个菜摆在一起才是文化。一桌席面的顺序与配比，和${A().one}${A().n}的身体一样，是有分工的。</p>
+    <div class="fkey"><span class="fkey-k">味觉字</span>${FLAV_ALL.map(f=>`<span class="fk" data-f="${f}">${f}</span>`).join('')}<span class="fkey-d">一桌的味觉结构写成四五个字，每个字一种颜色、一种字体：颜色取那味的实物（鲜=草青、咸=酱、香=炒色、奶=奶皮、酸=沙棘、辣=辣皮、热=炭火、厚=酱膏），笔画也在说话——直的细（鲜）、粗的沉（咸、厚）、点线麻（麻）、上下点脆（脆）、圆角软（奶、糯）、拉开间距的耐放（干、耐存）。</span></div>
     <div class="seats">${seats}</div>
   </div>`;
 }
@@ -1997,7 +2035,7 @@ function dietHTML(){
       <div class="dsk-b">
         <div class="dsk-h"><b>${d.name}</b><span class="dsk-an">${d.an}</span><span class="dsk-cut">${d.cut?d.cut.num+' '+d.cut.name:''}</span></div>
         <div class="dsk-nt">${[["蛋白",d.nt.p],["脂肪",d.nt.f],["碳水",d.nt.c],["钠",d.nt.s],["嘌呤",d.nt.u]].map(x=>`<span class="nt-i">${x[0]}<b>${NLV[x[1]]}</b></span>`).join("")}</div>
-        <div class="dsk-ft">${d.t.map(t=>`<span class="pill">${PALN[t]||t}</span>`).join('')}${d.lv!==undefined?`<span class="lvt lv${d.lv}">${['慎食','可以吃','推荐'][d.lv]}</span>`:''}</div>
+        <div class="dsk-ft">${d.t.map(t=>`<span class="pill" data-p="${t}">${PALN[t]||t}</span>`).join('')}${d.lv!==undefined?`<span class="lvt lv${d.lv}">${['慎食','可以吃','推荐'][d.lv]}</span>`:''}</div>
         <button class="dsk-go" data-jump="${d.id}">看做法 →</button>
       </div>
     </article>`;
@@ -2028,7 +2066,7 @@ function guideHTML(){
         <ol>
           <li><b>物性</b>：生 → 熟 → 藏。每道工序都标着这块肉此刻在哪儿。风干${A().key==='cow'?'牛肉干':'羊肉'}走到“藏”，涮肉停在“熟”——同一${A().key==='cow'?'头牛':'只羊'}身上，时间被分成两种。</li>
           <li><b>草料</b>：把配菜、香料、主食都算作草料，分三格——野生（沙葱、沙棘、口蘑）、栽培（莜麦、糜子、马铃薯）、远来（小麦、孜然、辣椒、砖茶、卤料）。草原的餐桌不是本地的，是几层时间叠起来的。</li>
-          <li><b>共食</b>：席不是菜单，是味觉的分工。奶茶的咸压住腥，沙棘汁的酸截住腻，炒米的脆配奶豆腐的软。</li>
+          <li><b>共食</b>：席不是菜单，是味觉的分工。奶茶的咸压住腥，沙棘汁的酸截住腻，炒米的脆配奶豆腐的软。</li><li><b>味觉字</b>：成席页把一桌的味觉结构写成四五个字，每个字有自己的颜色与笔画——颜色取那味的实物（鲜=草青、咸=酱、香=炒色、奶=奶皮、酸=沙棘、辣=辣皮、热=炭火、厚=酱膏），笔画也说话（直的细、粗的沉、点线麻、上下点脆、圆角软、拉开间距的耐放）。颜色写在 CSS 的 <code>[data-f=…]</code> 里，加一味只需再加一条。</li>
         </ol>
         <h3>数据</h3>
         <table class="schema"><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody>
@@ -2238,7 +2276,7 @@ const NUT={
   m_shaomai:{p:2,f:2,c:3,s:2,u:1,t:['salty','staple']},
   m_dried:{p:3,f:1,c:0,s:3,u:1,t:['dried','salty']}
 };
-const PAL=[['dairy','奶制品'],['salty','咸口'],['sour','酸口'],['sweet','甜口'],['spicy','辣'],['light','清淡'],['soup','汤 · 炖'],['staple','主食'],['grill','炭烤'],['dried','风干'],['braise','卤味']];
+const PAL=[['dairy','奶制品'],['salty','咸口'],['sour','酸口'],['sweet','甜口'],['spicy','辣'],['light','清淡'],['soup','汤 · 炖'],['staple','主食'],['grill','炭烤'],['dried','风干'],['braise','卤味'],['organ','内脏']];
 const PALN=Object.fromEntries(PAL);
 const NLV=['无','低','中','高'];
 /* 人群 → 规则：fit(d) 返回 2 推荐 / 1 可以吃 / 0 慎食 */
@@ -2286,7 +2324,7 @@ const ALLD=(()=>{const out=[];['cow','sheep'].forEach(k=>{const a=ANIMALS[k];
 window.ONE_COW={
   get animal(){return CUR},
   get CUTS(){return CUTS}, get DISH(){return DISH}, get TABLE(){return TABLE}, get CUT(){return CUT},
-  ANIMALS, FORAGE, SIDE, csvString, S, jumpDish, pickCut, renderAll, applyAnimal, turnAnimal, NUT, DIET, ALLD, jumpDishAny
+  ANIMALS, FORAGE, SIDE, csvString, S, jumpDish, pickCut, renderAll, applyAnimal, turnAnimal, NUT, DIET, ALLD, FLAV_ALL, jumpDishAny
 };
 
 /* 初始化 */
