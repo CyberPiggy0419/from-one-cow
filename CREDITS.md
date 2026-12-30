@@ -2,7 +2,7 @@
 
 站内全部照片来自 [Pexels](https://www.pexels.com/)，按其 [Pexels License](https://www.pexels.com/license/) 使用：可免费用于商业与非商业项目，无需署名（此处仍逐张记录，便于替换与核对）。
 
-文件都在 `assets/` 下，已裁剪为 4:3、压缩到 900×675（牛体照为 1600 px 宽）。
+文件都在 `assets/` 下，已裁剪为 4:3、压缩到 900×675（两张体照均为 1600 px 宽）。
 
 | 用途 | 文件 | 原图 | 标题 | 摄影者 |
 |---|---|---|---|---|
@@ -25,9 +25,26 @@
 | 牛杂汤 | `assets/dishes/tripe.jpg` | [32977251](https://www.pexels.com/photo/32977251/) | Delicious Bowl of Spicy Noodle Soup with Herbs | 未记录 |
 | 牛骨汤 | `assets/dishes/bonesoup.jpg` | [1247675](https://www.pexels.com/photo/1247675/) | Soap On White Ceramic Bowl | 未记录 |
 | 酱焖牛蹄筋 | `assets/dishes/tendon.jpg` | [37784136](https://www.pexels.com/photo/37784136/) | Savory Braised Beef in Stainless Steel Bowl | 未记录 |
+| 羊体（转场后的首页图版） | `assets/sheep.jpg` | [20480545](https://www.pexels.com/photo/20480545/) | A sheep standing in a grassy field | 未记录 |
+| 卤羊头肉 | `assets/dishes/m_head.jpg` | [9870022](https://www.pexels.com/photo/9870022/) | Close-up Photo of a Meat Dish | 未记录 |
+| 手把肉 | `assets/dishes/m_hand.jpg` | [18852549](https://www.pexels.com/photo/18852549/) | Hand Holding Meal with Meat on Bone | 未记录 |
+| 铜锅涮羊肉 | `assets/dishes/m_hotpot.jpg` | [19199226](https://www.pexels.com/photo/19199226/) | Lamb Slices on a Tray | 未记录 |
+| 炭烤羊排 | `assets/dishes/m_chops.jpg` | [28559497](https://www.pexels.com/photo/28559497/) | Gourmet Grilled Lamb Chops on Ceramic Plate | 未记录 |
+| 羊背子 | `assets/dishes/m_saddle.jpg` | [31372375](https://www.pexels.com/photo/31372375/) | Succulent Roast Lamb with Fresh Salad on Rustic Table | José Antonio Otegui Auzmendi |
+| 清炖羊肉 | `assets/dishes/m_stew.jpg` | [18852554](https://www.pexels.com/photo/18852554/) | Soup with Lamb Meat in a Bowl | Valeria Boltneva |
+| 烤羊腿 | `assets/dishes/m_leg.jpg` | [19503834](https://www.pexels.com/photo/19503834/) | Roasted Lamb with Vegetables Sprinkled with Chives | Valeria Boltneva |
+| 烤羊尾 | `assets/dishes/m_tail.jpg` | [34422177](https://www.pexels.com/photo/34422177/) | Grilled Lamb Chops with Herbs on Grill Pan | Nadtochiy Photography |
+| 酱羊腱 | `assets/dishes/m_shank.jpg` | [16588046](https://www.pexels.com/photo/16588046/) | Roasted Lamb Shanks with Mashed Potatoes | Rahib Yaqubov |
+| 羊杂汤 | `assets/dishes/m_offal.jpg` | [29305561](https://www.pexels.com/photo/29305561/) | Spicy Lamb Noodle Soup in White Bowl | 颖 徐 |
+| 羊蝎子 | `assets/dishes/m_spine.jpg` | [13688385](https://www.pexels.com/photo/13688385/) | Hot Pot with Meat and Vegetables | 未记录 |
+| 红烧羊蹄 | `assets/dishes/m_trotter.jpg` | [784630](https://www.pexels.com/photo/784630/) | Roasted meat with sauce and tomatoes | 未记录 |
+| 羊肉烧麦 | `assets/dishes/m_shaomai.jpg` | [32393811](https://www.pexels.com/photo/32393811/) | Close-up of Steamed Shumai in Bamboo Steamer | 未记录 |
+| 风干羊肉 | `assets/dishes/m_dried.jpg` | [32567878](https://www.pexels.com/photo/32567878/) | Spiced Dried Meat Slices on Wooden Board | 未记录 |
 
 ## 说明
 
 - **牛体照**：草地上站着的黑白花牛，侧前 3/4 视角；页面上覆盖了 10 个编号热区（贴合牛身轮廓的分区路径 + 编号标记），坐标写在 `index.html` 的 `CUTS[].p` 与 `CUTS[].mk` 里，单位是 SVG viewBox 的 1000×620。
+- **羊体照**：草地上站着的一只黑脸白身绵羊，侧前 3/4 视角；`assets/sheep.jpg`，坐标写在 `CUTS_SHEEP[].p` 与 `CUTS_SHEEP[].mk` 里（同一个 1000×620 坐标系）。羊身 9 块贴合轮廓的分区 + 3 个「骨与脏」取用（羊肚、羊脊骨、羊蹄）。
+- **羊的成菜照**：同样是 Pexels 的同类做法示意。要留意几张的"替代"成分：`m_head.jpg`（9870022）拍的其实是卤五花肉片、`m_tail.jpg`（34422177）是烤羊排、`m_trotter.jpg`（784630）是带汁烤肉、`m_offal.jpg`（29305561）是辣羊肉汤面。想换成实拍，同名覆盖即可。
 - **成菜照**：多为同类做法的示意照片，不是草原实拍。原图标题显示其中几张来自别的菜系（例如 30635686 是巴西炖牛肉、37048884 是印尼牛尾汤、34636900 是地中海沙拉、37336699 是土耳其 kaymak 凝脂奶油、34056579 是炉上溢锅的鲜奶、10809259 是土耳其酸奶）。要换成实拍，把同名文件覆盖为 4:3 的 JPG 即可，代码不用动。
 - **工序插画**：仍是站内手写的 SVG（`index.html` 里的 `scene*`/`fx*` 一带），不属于本条授权范围。

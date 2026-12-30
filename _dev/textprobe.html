@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0}iframe{width:1400px;height:900px;border:0}pre{padding:8px;font:12px monospace;white-space:pre-wrap;background:#111;color:#eee}</style></head>
+<body><iframe id="f"></iframe><pre id="out"></pre>
+<script>
+(async function(){
+  const out=document.getElementById('out'), log=s=>out.textContent+=s+'\n', sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const html=await (await fetch('../index.html')).text();
+  const f=document.getElementById('f'), d=f.contentDocument; d.open(); d.write(html.replace('<head>','<head><base href="../">')); d.close();
+  await sleep(300);
+  const w=f.contentWindow, api=w.ONE_COW, q=s=>d.querySelector(s);
+  api.applyAnimal('sheep'); await sleep(200);
+  log('intro: '+q('#panel').innerText.replace(/\s+/g,' ').slice(0,330));
+  for(const v of ['forage','table','guide']){
+    q('#nav button[data-go="'+v+'"]').click(); await sleep(80);
+    log('--- '+v+' ---');
+    log(q('#sheet').innerText.replace(/\s+/g,' ').slice(0, v==='guide'?1400:520));
+  }
+  log('doc title: '+d.title);
+})();
+</script></body></html>

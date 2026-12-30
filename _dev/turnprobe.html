@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0}iframe{width:1400px;height:900px;border:0}pre{padding:8px;font:12px monospace;white-space:pre-wrap;background:#111;color:#eee}</style></head>
+<body><iframe id="f"></iframe><pre id="out"></pre>
+<script>
+(async function(){
+  const out=document.getElementById('out'), log=s=>out.textContent+=s+'\n', sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const html=await (await fetch('../index.html')).text();
+  const f=document.getElementById('f'), d=f.contentDocument; d.open(); d.write(html.replace('<head>','<head><base href="../">')); d.close();
+  await sleep(300);
+  const w=f.contentWindow, q=s=>d.querySelector(s);
+  const cs=()=>{const c=q('#turn .char'), v=q('#turn .veil');
+    return 'char op='+getComputedStyle(c).opacity+' tf='+getComputedStyle(c).transform+' txt='+c.textContent+' font='+getComputedStyle(c).fontSize+' | veil tf='+getComputedStyle(v).transform+' op='+getComputedStyle(v).opacity};
+  log('before: '+cs());
+  q('#turnBtn').click();
+  for(const t of [100,250,400,500,620,760,900,1100]){ await sleep(t===100?100:t-[100,250,400,500,620,760,900,1100][[100,250,400,500,620,760,900,1100].indexOf(t)-1]); log(t+'ms: '+cs()); }
+  log('animal: '+w.ONE_COW.animal);
+})();
+</script></body></html>

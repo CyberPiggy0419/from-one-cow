@@ -61,11 +61,11 @@ body::after{
     linear-gradient(90deg,var(--rule-2) 1px,transparent 1px) 0 0/46px 100%;
 }
 .stagesvg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-.fig{position:absolute;left:28px;top:20px;z-index:3;pointer-events:none;max-width:52%}
+.fig{position:absolute;left:22px;top:14px;z-index:4;pointer-events:none;max-width:52%;padding:6px 12px 7px;border-radius:5px;background:rgba(250,246,236,.9);box-shadow:0 0 0 1px rgba(213,201,172,.55);backdrop-filter:blur(3px)}
 .fig-k{font-family:var(--f-m);font-size:10.5px;letter-spacing:.16em;color:var(--rust);text-transform:uppercase}
 .fig-t{font-family:var(--f-d);font-size:17px;font-weight:600;margin-top:2px;letter-spacing:.03em;line-height:1.35}
 .fig-s{font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.5}
-.legend{position:absolute;right:24px;top:22px;z-index:3;display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted);pointer-events:none}
+.legend{position:absolute;right:24px;top:58px;z-index:3;display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted);pointer-events:none}
 .legend span{display:flex;align-items:center;gap:7px;justify-content:flex-end}
 .d{width:9px;height:9px;border-radius:50%;display:inline-block;border:1.5px solid}
 .d-meat{border-color:var(--rust);background:rgba(162,69,42,.5)}
@@ -397,6 +397,35 @@ button:disabled{cursor:default}
 .todo li{font-size:12.5px;color:var(--ink-2);padding:4px 0 4px 18px;position:relative;line-height:1.7}
 .todo li::before{content:"○";position:absolute;left:0;color:var(--faint)}
 
+/* ---------- 转场：牛 ⇄ 羊 ---------- */
+.turnbtn{position:absolute;right:16px;top:14px;z-index:6;display:inline-flex;align-items:center;gap:7px;
+  padding:6px 12px 6px 10px;border:1px solid var(--rule);border-radius:999px;background:rgba(250,246,236,.9);
+  font-family:var(--f-m);font-size:11px;letter-spacing:.04em;color:var(--ink-2);cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s}
+.turnbtn:hover,.turnbtn:focus-visible{background:#fff;border-color:var(--rust);color:var(--rust);outline:none}
+.turnbtn .tb-ic{font-size:14px;line-height:1;display:inline-block;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.turnbtn:hover .tb-ic{transform:rotate(180deg)}
+.turn{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+.turn .veil{position:absolute;inset:-1% -2%;background:var(--paper-2);transform:translateX(-102%);opacity:0;
+  box-shadow:0 0 40px rgba(120,96,52,.18) inset}
+.turn .veil::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 48%,rgba(255,253,246,.85),rgba(232,221,196,0) 68%)}
+.turn .char{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  font-family:var(--f-d);font-size:clamp(120px,23vw,260px);line-height:1;color:var(--rust);opacity:0}
+.turn.on .veil{animation:veil .84s cubic-bezier(.62,0,.38,1) both}
+.turn.on .char{animation:charIn .84s cubic-bezier(.2,.7,.2,1) both}
+@keyframes veil{0%{transform:translateX(-102%);opacity:1}46%{transform:translateX(0);opacity:1}
+  56%{transform:translateX(0);opacity:1}100%{transform:translateX(102%);opacity:1}}
+@keyframes charIn{0%,40%{opacity:0;transform:scale(1.36) rotate(-5deg)}54%{opacity:.9;transform:scale(1) rotate(-1deg)}
+  72%{opacity:.86;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.88) rotate(0)}}
+#gCow.swap{animation:animalIn .62s cubic-bezier(.22,.8,.2,1) both}
+@keyframes animalIn{from{opacity:.25;transform:scale(1.02)}to{opacity:1;transform:scale(1)}}
+#app.turning .mk{animation:mkIn .6s ease both}
+@keyframes mkIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .turn.on .veil,.turn.on .char,#gCow.swap,#app.turning .mk{animation:none}
+  .turn.on{display:none}
+}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .main{grid-template-columns:minmax(0,1fr) 340px}
@@ -430,7 +459,7 @@ button:disabled{cursor:default}
 
   <header class="top">
     <div class="brand">
-      <h1>从一头牛开始</h1>
+      <h1 id="brandH">从一头牛开始</h1>
       <span class="brand-s">一份内蒙古草原餐桌的物性图谱</span>
     </div>
     <nav class="nav" id="nav" role="tablist" aria-label="视图">
@@ -444,6 +473,7 @@ button:disabled{cursor:default}
   <div class="body">
     <main class="main">
       <section class="stage" id="stage" aria-label="牛身与工序">
+        <button class="turnbtn" id="turnBtn" data-act="turn" title="转场：从牛换到羊（快捷键 T）"><span class="tb-ic">⇄</span><span class="tb-t">转场 · 看羊</span></button>
         <div class="fig">
           <div class="fig-k" id="figK">图 01</div>
           <div class="fig-t" id="figT">一头草原牛，侧视</div>
@@ -451,7 +481,7 @@ button:disabled{cursor:default}
         </div>
         <div class="legend" aria-hidden="true">
           <span><i class="d d-meat"></i>红食 · 肉</span>
-          <span><i class="d d-milk"></i>白食 · 奶</span>
+          <span id="lgMilk"><i class="d d-milk"></i>白食 · 奶</span>
           <span><i class="d d-offal"></i>骨与脏</span>
         </div>
         <svg class="stagesvg" id="svg" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="一头牛，标出十三个可食部位">
@@ -461,6 +491,7 @@ button:disabled{cursor:default}
         <div class="hint" id="hint" aria-live="polite"></div>
         <div class="organs" id="organs"></div>
         <div class="caption" id="caption" aria-live="polite"></div>
+        <div class="turn" id="turn" aria-hidden="true"><i class="veil"></i><b class="char"></b></div>
       </section>
       <aside class="panel" id="panel" aria-live="polite"></aside>
     </main>
@@ -483,9 +514,9 @@ button:disabled{cursor:default}
 
 /* 牛身轮廓（viewBox 1000×620，头朝左） */
 /* 牛的实拍照片（Pexels 免费授权，见 CREDITS.md） */
-const COW_IMG="assets/cow.jpg";
+let COW_IMG="assets/cow.jpg";
 
-const CUTS=[
+const CUTS_COW=[
   {id:'head',num:'01',name:'牛头',alias:'脸肉 · 舌 · 耳',cls:'meat',dishes:['face'],
    desc:'皮、肉、筋、胶质长在一处。毛要燎，缝要洗，火要匀——一头牛身上最费手的部位。',
    p:'M 394 172 C 402 172 416 180 424 186 C 432 192 439 198 444 206 C 449 214 451 223 452 232 C 453 241 449 249 450 258 C 451 267 456 277 456 288 C 456 299 452 312 448 322 C 444 332 438 342 430 350 C 422 358 410 365 398 368 C 386 371 372 368 360 366 C 348 364 336 359 328 354 C 320 349 314 343 310 338 C 306 333 305 328 306 322 C 307 316 310 310 314 304 C 318 298 325 295 330 288 C 335 281 339 271 342 262 C 345 253 348 241 348 234 C 348 227 340 226 340 222 C 340 218 343 215 346 212 C 349 209 355 208 360 204 C 365 200 368 193 374 188 C 380 183 386 172 394 172 Z',mk:[372,300]},
@@ -526,7 +557,43 @@ const CUTS=[
    desc:'全是胶原，没有一丝肌肉。炖透了软糯，差一刻就咬不动。',
    mk:null},
 ];
-const CUT=Object.fromEntries(CUTS.map(c=>[c.id,c]));
+
+const CUTS_SHEEP=[
+  {id:'s_head',num:'01',name:'羊头',alias:'脸肉 · 舌 · 耳',cls:'meat',dishes:['m_head'],
+   desc:'羊头不大，拆开来五样东西：脸肉、舌、耳、脑、腮。燎毛最费工夫；卤透了切片，是冬夜下酒的凉菜。',
+   p:'M 288 212 C 287 202 292 188 294 176 C 296 164 295 149 300 138 C 305 127 313 113 322 110 C 331 107 342 119 352 118 C 362 117 369 107 380 106 C 391 105 409 106 420 112 C 431 118 443 128 446 140 C 449 152 444 170 440 182 C 436 194 429 203 422 212 C 415 221 410 232 400 238 C 390 244 372 249 360 250 C 348 251 336 249 326 246 C 316 243 306 240 300 234 C 294 228 289 222 288 212 Z',mk:[372,180]},
+  {id:'s_neck',num:'02',name:'羊脖',alias:'颈肉 · 活肉',cls:'meat',dishes:['m_hand','m_shaomai'],
+   desc:'脖子一天到晚在动，肉最活。手把肉取它，剁馅包烧麦也取它——肥瘦相间，不出水。',
+   p:'M 402 146 C 411 139 440 150 452 166 C 464 182 469 216 472 240 C 475 264 475 297 468 312 C 461 327 443 339 432 332 C 421 325 410 293 404 272 C 398 251 396 227 396 206 C 396 185 393 153 402 146 Z',mk:[436,240]},
+  {id:'s_chuck',num:'03',name:'羊肩',alias:'上脑 · 肩胛',cls:'meat',dishes:['m_hotpot'],
+   desc:'涮羊肉管它叫“上脑”：瘦里带一点脂，冻硬了逆纹切薄片，立盘不倒。',
+   p:'M 452 170 C 464 161 500 165 512 178 C 524 191 521 224 522 250 C 523 276 523 311 518 334 C 513 357 504 380 492 388 C 480 396 458 399 448 384 C 438 369 431 326 430 300 C 429 274 436 252 440 230 C 444 208 440 179 452 170 Z',mk:[476,280]},
+  {id:'s_rib',num:'04',name:'羊排',alias:'肋条 · 肋骨',cls:'meat',dishes:['m_chops'],
+   desc:'一层肉一层油，带着肋骨。手把肉、炭烤羊排都从这儿出——骨边肉香，烤起来最容易焦。',
+   p:'M 492 300 C 510 288 577 289 596 296 C 615 303 605 326 606 340 C 607 354 614 374 600 382 C 586 390 539 392 520 390 C 501 388 491 385 486 370 C 481 355 474 312 492 300 Z',mk:[546,345]},
+  {id:'s_loin',num:'05',name:'羊背',alias:'外脊 · 通脊',cls:'meat',dishes:['m_saddle'],
+   desc:'背上一条长肌。整条卸下来，下锅清煮，盛在木盘里端上桌，就是待客的“乌查”。',
+   p:'M 470 174 C 482 169 518 175 540 180 C 562 185 587 195 600 204 C 613 213 617 225 618 236 C 619 247 620 265 604 268 C 588 271 542 257 522 252 C 502 247 491 247 482 240 C 473 233 468 219 466 208 C 464 197 458 179 470 174 Z',mk:[540,220]},
+  {id:'s_belly',num:'06',name:'羊腩',alias:'腹肋 · 五花',cls:'meat',dishes:['m_stew'],
+   desc:'肥瘦相间的一层。最适合清炖——炖到肥的化开，汤就白了，肉也软了。',
+   p:'M 462 384 C 486 381 573 375 596 378 C 619 381 608 396 600 402 C 592 408 568 411 548 412 C 528 413 494 412 478 410 C 462 408 455 402 452 398 C 449 394 438 387 462 384 Z',mk:[526,395]},
+  {id:'s_leg',num:'07',name:'羊后腿',alias:'米龙 · 腿肉',cls:'meat',dishes:['m_leg','m_dried'],
+   desc:'肉最多、最厚的一块。整条烤是烤羊腿；切条加盐风干，就是行囊里的风干羊肉。',
+   p:'M 600 240 C 608 233 630 233 640 238 C 650 243 658 251 660 268 C 662 285 657 321 652 340 C 647 359 642 375 632 384 C 622 393 600 399 592 392 C 584 385 582 359 582 340 C 582 321 589 297 592 280 C 595 263 592 247 600 240 Z',mk:[620,315]},
+  {id:'s_tail',num:'08',name:'羊尾',alias:'肥尾 · 尾油',cls:'meat',dishes:['m_tail'],
+   desc:'乌珠穆沁羊的尾巴是一整块脂，牧民管它叫“羊的油罐”。切段上炭烤，滴下去的都是油。',
+   p:'M 626 236 C 632 233 655 241 660 252 C 665 263 660 291 656 300 C 652 309 640 309 634 304 C 628 299 623 281 622 270 C 621 259 620 239 626 236 Z',mk:[640,268]},
+  {id:'s_shank',num:'09',name:'羊小腿',alias:'腱子 · 前腿',cls:'meat',dishes:['m_shank'],
+   desc:'筋多、肉紧。卤透了切开是一朵花纹——和牛腱是一个道理，个头小些。',
+   p:'M 386 398 C 395 377 424 377 432 396 C 440 415 437 481 436 510 C 435 539 433 561 426 572 C 419 583 400 585 392 576 C 384 567 381 550 380 520 C 379 490 377 419 386 398 Z',mk:[408,486]},
+  {id:'s_tripe',num:'10',name:'羊肚',alias:'瘤胃 · 羊杂',cls:'offal',dishes:['m_offal'],
+   desc:'羊杂汤的主料。翻过来用盐和醋搓，洗到不粘手，才不膻。',mk:null},
+  {id:'s_bone',num:'11',name:'羊脊骨',alias:'脊骨 · 蝎子',cls:'offal',dishes:['m_spine'],
+   desc:'整条脊骨剁成段，骨节像蝎子。先煮后炖，吃的是骨缝里的那点肉。',mk:null},
+  {id:'s_hoof',num:'12',name:'羊蹄',alias:'蹄 · 蹄筋',cls:'offal',dishes:['m_trotter'],
+   desc:'皮薄筋多。燎毛、剖开、焯水，红烧到脱骨，黏嘴。',mk:null},
+];
+let CUT=Object.fromEntries(CUTS_COW.map(c=>[c.id,c]));
 
 /* 非菜品的配角（不可点进工序） */
 const SIDE={
@@ -584,7 +651,7 @@ const FORAGE_IDS=Object.keys(FORAGE);
 const ORIG_LABEL={wild:'野生',grown:'栽培',brought:'远来',mineral:'矿物'};
 
 /* 菜：steps 里 v=容器 c=内容 shade=色 fx=特效 pos=物性坐标 state=生/熟/藏 */
-const DISH={
+const DISH_COW={
   borts:{cut:'rump',name:'风干牛肉干',mn:'勃日乌查 · борц',xhs:'内蒙古牛肉干 风干 做法',tag:'红食 · 藏',
     blurb:'盐、风、时间。咬下去先硬，嚼开了才香。科尔沁的牧人把它挂在毡房外，也塞进远行的褡裢。',
     forage:['yan','ziran'],pairs:['milk','s:chaomi','curd'],
@@ -764,8 +831,184 @@ const DISH={
     ]},
 };
 
+/* ============================================================
+   羊（转场）—— 部位 s_*，菜 m_*
+   ============================================================ */
+const DISH_SHEEP={
+  m_head:{cut:'s_head',name:'卤羊头肉',mn:'燎毛 · 卤 · 压冻',xhs:'卤羊头肉 做法',tag:'红食 · 熟',
+    blurb:'羊头小，工序一样不少：燎毛、剖洗、卤煮、拆肉、压冻。凉透了切片，肉和冻分成层次，蘸韭菜花或蒜泥。',
+    forage:['huajiao','luliao','dacong'],pairs:['s:zhuangcha','s:jiucaihua','m_hand'],
+    steps:[
+      {vb:'燎',label:'燎毛刮洗',note:'火燎去毛，刮净耳缝、嘴角的脏。羊头小，火要更稳。',v:'board',c:'piece',shade:'raw',fx:['flame'],pos:.05,state:'生'},
+      {vb:'焯',label:'剖开焯洗',note:'劈开下锅焯，反复冲净血沫。',v:'pot',c:'chunks',shade:'cooked',fx:['steam','bubble'],pos:.2,state:'生',liquid:'#DCD1BA'},
+      {vb:'卤',label:'卤煮到脱骨',note:'卤料下足，煮到筷子一插就透。',v:'pot',c:'chunks',shade:'cooked',fx:['bubble','steam','specks:#6B4A2A'],pos:.7,state:'熟',liquid:'#7A4526',fire:1},
+      {vb:'拆',label:'拆肉留胶',note:'趁热拆下脸肉与舌，皮和筋留在汤里熬成胶。',v:'board',c:'chunks',shade:'cooked',fx:[],pos:.72,state:'熟'},
+      {vb:'压',label:'压冻切片',note:'肉铺进模具，浇原汤，压一夜，第二天切薄片。',v:'plate',c:'slices',shade:'cooked',fx:['dots:#5C7A3F'],pos:.8,state:'藏'},
+    ]},
+  m_hand:{cut:'s_neck',name:'手把肉',mn:'手把 · 清煮',xhs:'手把肉 做法',tag:'红食 · 熟',
+    blurb:'带骨大块，冷水下锅，只放盐和几段葱。手抓着，刀削着吃——不蘸料，肉不好才要蘸。蒙古语叫“不咧”，意思就是“手把”。',
+    forage:['yan','shacong','dacong'],pairs:['s:jiucaihua','s:zhuangcha','m_saddle'],
+    steps:[
+      {vb:'剁',label:'带骨剁大块',note:'沿关节卸开，一块三四指宽，连着骨头。',v:'board',c:'chunks',shade:'raw',fx:['knife'],pos:.06,state:'生'},
+      {vb:'洗',label:'冷水下锅',note:'冷水没过肉，水慢慢热，血水才出得净。',v:'pot',c:'chunks',shade:'raw',fx:['bubble'],pos:.14,state:'生',liquid:'#E6DECB'},
+      {vb:'撇',label:'撇沫，只放盐',note:'水开撇净浮沫，撒一把盐、两段葱。不放酱油——颜色一变，就不是手把肉了。',v:'pot',c:'chunks',shade:'cooked',fx:['salt','steam'],pos:.3,state:'生',liquid:'#E0D4BB'},
+      {vb:'煮',label:'小火煮到断生',note:'煮开转小火，二十来分钟。筷子能插透、还带一点粉，就该起锅。',v:'pot',c:'chunks',shade:'cooked',fx:['bubble','steam'],pos:.6,state:'熟',liquid:'#D6C7A9',fire:1},
+      {vb:'上',label:'手把着吃',note:'盛进木盘，一人一把小刀，自己削。蘸韭菜花酱，配砖茶。',v:'plate',c:'chunks',shade:'cooked',fx:['dots:#5C7A3F'],pos:.7,state:'熟'},
+    ]},
+  m_hotpot:{cut:'s_chuck',name:'铜锅涮羊肉',mn:'铜锅 · 清汤',xhs:'铜锅涮羊肉 做法',tag:'红食 · 熟',
+    blurb:'涮羊肉讲“手切”：上脑、外脊、后腿，冻到半硬，逆纹切薄片，立盘不倒。清汤只放葱姜口蘑；蘸料是芝麻酱兑韭菜花、腐乳。',
+    forage:['koumo','gouqi','jiucai','dacong','zhima'],pairs:['s:beizi','s:tangsuan','s:zhuangcha'],
+    steps:[
+      {vb:'冻',label:'肉冻半硬',note:'上脑先冻两小时，外层发硬、里头还软，才切得薄。',v:'board',c:'piece',shade:'raw',fx:['frost'],pos:.04,state:'生'},
+      {vb:'片',label:'逆纹薄切',note:'顶着纹路下刀，薄到能透出案板的木纹。',v:'board',c:'slices',shade:'raw',fx:['knife'],pos:.06,state:'生'},
+      {vb:'沸',label:'清汤下口蘑',note:'清水、葱段、姜片、口蘑片、几粒枸杞，煮开。',v:'hotpot',c:'none',fx:['bubble','steam','dots:#C0392B'],pos:.3,state:'熟',liquid:'#D8BE91'},
+      {vb:'涮',label:'七上八下',note:'筷子夹住在汤里起落七八次，变色就起，多一秒就老。',v:'hotpot',c:'slices',shade:'raw',fx:['chop','steam'],pos:.5,state:'熟',liquid:'#D8BE91'},
+      {vb:'蘸',label:'起锅蘸料',note:'芝麻酱、韭菜花、腐乳，三样调一碗；配焯过的韭菜花段。',v:'plate',c:'slices',shade:'cooked',fx:['dots:#5C7A3F'],pos:.55,state:'熟'},
+    ]},
+  m_chops:{cut:'s_rib',name:'炭烤羊排',mn:'炭火 · 带骨',xhs:'炭烤羊排 做法',tag:'红食 · 熟',
+    blurb:'羊排比牛排嫩，炭火一逼，脂肪化开。孜然、辣椒面是后来加的；草原上原本只撒盐和沙葱。',
+    forage:['ziran','lajiao','shacong','yan'],pairs:['s:shaji','s:zhuangcha','m_hand'],
+    steps:[
+      {vb:'修',label:'修整去膜',note:'撕掉肋骨内侧那层薄膜，不然烤不透。',v:'board',c:'ribs',shade:'raw',fx:['knife'],pos:.05,state:'生'},
+      {vb:'抹',label:'抹盐与香料',note:'粗盐、孜然、辣椒面抹匀，压半小时。',v:'board',c:'ribs',shade:'raw',fx:['salt','specks:#A0532A'],pos:.1,state:'生'},
+      {vb:'烤',label:'上架炭烤',note:'炭要旺，两面各烤五分钟，边缘焦了才香。',v:'grill',c:'ribs',shade:'char',fx:['flame','steam'],pos:.65,state:'熟'},
+      {vb:'静',label:'离火静置',note:'静置三分钟，肉汁回稳，这一步最容易被省。',v:'board',c:'ribs',shade:'char',fx:[],pos:.55,state:'熟'},
+      {vb:'上',label:'切件，撒沙葱',note:'顺骨切开，撒沙葱段，旁边一盅沙棘汁。',v:'plate',c:'ribs',shade:'char',fx:['dots:#5C7A3F'],pos:.68,state:'熟'},
+    ]},
+  m_saddle:{cut:'s_loin',name:'羊背子',mn:'乌查 · 待客',xhs:'羊背子 做法',tag:'红食 · 熟',
+    blurb:'蒙古族待客的最高礼数：把羊的脊背上半身（连尾）整块卸下，清水煮熟，盛在木盘里端上桌。先敬长者，再动刀。乌珠穆沁羊的肥尾，就是为这道菜长的。',
+    forage:['yan','shacong'],pairs:['m_hand','s:chaomi','s:zhuangcha'],
+    steps:[
+      {vb:'卸',label:'卸下整条羊背',note:'从脊骨两侧下刀，把背子整条卸下来，连尾不散。',v:'board',c:'piece',shade:'raw',fx:['knife'],pos:.05,state:'生'},
+      {vb:'汆',label:'大锅汆水',note:'冷水下锅，水开撇沫，把血水去净。',v:'pot',c:'chunks',shade:'raw',fx:['bubble','steam'],pos:.2,state:'生',liquid:'#DCD1BA'},
+      {vb:'煮',label:'清水加盐，慢煮',note:'只放盐和葱段，小火煮到八分熟。',v:'pot',c:'chunks',shade:'cooked',fx:['steam','bubble'],pos:.5,state:'熟',liquid:'#D6C7A9',fire:1},
+      {vb:'盘',label:'整条盛木盘',note:'整条背子端上桌，头朝尊者。',v:'plate',c:'piece',shade:'cooked',fx:['dots:#5C7A3F'],pos:.7,state:'熟'},
+      {vb:'敬',label:'先敬长者，再动刀',note:'长者先取一块，众人自削自蘸。',v:'plate',c:'slices',shade:'cooked',fx:['knife'],pos:.75,state:'熟'},
+    ]},
+  m_stew:{cut:'s_belly',name:'清炖羊肉',mn:'清汤 · 本味',xhs:'清炖羊肉 做法',tag:'红食 · 熟',
+    blurb:'羊腩切块，冷水下锅，只放葱、姜、盐，炖到汤发白。撒一把沙葱末——羊肉的甜，靠清汤才吃得出来。',
+    forage:['dacong','yan','shacong'],pairs:['s:beizi','s:youmian','s:zhuangcha'],
+    steps:[
+      {vb:'切',label:'羊腩切块',note:'切三指见方，肥瘦连着。',v:'board',c:'chunks',shade:'raw',fx:['knife'],pos:.05,state:'生'},
+      {vb:'焯',label:'冷水焯水',note:'冷水下锅，撇净浮沫，温水冲净。',v:'pot',c:'chunks',shade:'raw',fx:['steam','bubble'],pos:.2,state:'生',liquid:'#DCD1BA'},
+      {vb:'炖',label:'清水慢炖',note:'水没过肉，葱段、姜片，滴几滴胡麻油，小火一个小时。',v:'pot',c:'chunks',shade:'cooked',fx:['bubble','steam'],pos:.6,state:'熟',liquid:'#E2D8C2',fire:1},
+      {vb:'盐',label:'起锅才放盐',note:'放早了肉紧。起锅前撒盐，撒一把沙葱末。',v:'pot',c:'chunks',shade:'cooked',fx:['salt','steam'],pos:.75,state:'熟',liquid:'#E6DDC9'},
+      {vb:'盛',label:'盛碗，趁热喝',note:'先喝汤再吃肉，配焙子。',v:'bowl',c:'chunks',shade:'cooked',fx:['steam'],pos:.8,state:'熟',liquid:'#EFE6D2'},
+    ]},
+  m_leg:{cut:'s_leg',name:'烤羊腿',mn:'炭火 · 整腿',xhs:'烤羊腿 做法',tag:'红食 · 熟',
+    blurb:'整条后腿，抹盐、沙葱、孜然，架上炭火慢慢转着烤。外皮焦、里头还带汁，一刀切下去先冒油。',
+    forage:['yan','shacong','ziran'],pairs:['s:shaji','s:zhuangcha','m_hand'],
+    steps:[
+      {vb:'修',label:'剔筋修整',note:'剔去多余筋膜，腿上深划几刀，好入味。',v:'board',c:'piece',shade:'raw',fx:['knife'],pos:.05,state:'生'},
+      {vb:'腌',label:'抹盐与香料',note:'粗盐、孜然、沙葱碎抹匀，腌两小时。',v:'board',c:'piece',shade:'raw',fx:['salt','specks:#5C7A3F'],pos:.1,state:'生'},
+      {vb:'烤',label:'上架转着烤',note:'炭火慢烤，每十分钟翻一次面，烤到表皮焦黄。',v:'grill',c:'piece',shade:'char',fx:['flame','steam'],pos:.6,state:'熟'},
+      {vb:'静',label:'离火静置',note:'静置五分钟，肉汁回稳再切。',v:'board',c:'piece',shade:'char',fx:[],pos:.6,state:'熟'},
+      {vb:'切',label:'片下装盘',note:'顺着腿肉片下来，撒沙葱段。',v:'plate',c:'slices',shade:'char',fx:['dots:#5C7A3F'],pos:.7,state:'熟'},
+    ]},
+  m_tail:{cut:'s_tail',name:'烤羊尾',mn:'肥尾 · 脂香',xhs:'烤羊尾 做法',tag:'红食 · 熟',
+    blurb:'乌珠穆沁羊的尾巴是一整块脂，牧民叫它“羊的油罐”。切段上炭，油滴在火上，外面焦脆、里头化开。',
+    forage:['yan','ziran'],pairs:['s:zhuangcha','s:chaomi'],
+    steps:[
+      {vb:'取',label:'取下整条肥尾',note:'从尾根卸下，整条肥尾带皮。',v:'board',c:'piece',shade:'raw',fx:['knife'],pos:.05,state:'生'},
+      {vb:'切',label:'切段划刀',note:'切两指宽的段，皮上划几刀，烤时不裂。',v:'board',c:'chunks',shade:'raw',fx:['knife'],pos:.07,state:'生'},
+      {vb:'烤',label:'上架撒盐',note:'炭火慢烤，撒盐、一点孜然，油滴下去火苗就旺。',v:'grill',c:'chunks',shade:'char',fx:['flame','salt','steam'],pos:.6,state:'熟'},
+      {vb:'装',label:'装盘，趁热吃',note:'外焦里化，配砖茶解腻。',v:'plate',c:'chunks',shade:'char',fx:['dots:#5C7A3F'],pos:.7,state:'熟'},
+    ]},
+  m_shank:{cut:'s_shank',name:'酱羊腱',mn:'金钱腱 · 卤',xhs:'酱羊腱 做法',tag:'红食 · 熟',
+    blurb:'羊腿腱子小、筋多，卤透了切开是一朵花纹。凉切薄片，是牧区酒桌上最常见的凉菜。',
+    forage:['huajiao','luliao','dacong'],pairs:['s:zhuangcha','s:beizi'],
+    steps:[
+      {vb:'泡',label:'冷水浸泡',note:'泡两小时，把血水泡出来。',v:'bowl',c:'chunks',shade:'raw',fx:[],pos:.1,state:'生',liquid:'#DCD1BA'},
+      {vb:'焯',label:'下锅焯水',note:'冷水下锅，撇净浮沫。',v:'pot',c:'chunks',shade:'raw',fx:['steam','bubble'],pos:.2,state:'生',liquid:'#D8CDBA'},
+      {vb:'卤',label:'卤料卤透',note:'花椒、八角、桂皮、葱姜，小火卤一小时。',v:'pot',c:'chunks',shade:'cooked',fx:['bubble','steam','specks:#6B4A2A'],pos:.6,state:'熟',liquid:'#7A4526',fire:1},
+      {vb:'焖',label:'离火焖一夜',note:'关火焖泡，味才往里走。',v:'pot',c:'chunks',shade:'cooked',fx:['steam'],pos:.7,state:'藏',liquid:'#6B3D22'},
+      {vb:'切',label:'凉切薄片',note:'凉透了切，筋络现出花纹。',v:'plate',c:'slices',shade:'cooked',fx:['dots:#5C7A3F'],pos:.75,state:'藏'},
+    ]},
+  m_offal:{cut:'s_tripe',name:'羊杂汤',mn:'羊杂碎 · 久炖',xhs:'羊杂汤 做法',tag:'红食 · 熟',
+    blurb:'羊肚、羊肠、羊肝、羊心，一样样翻洗，煮成一锅。呼和浩特的早点摊上，一碗羊杂配一个焙子。',
+    forage:['huajiao','dacong','shacong','lajiao'],pairs:['s:beizi','s:zhuangcha'],
+    steps:[
+      {vb:'翻',label:'翻洗羊肚',note:'羊肚翻过来，用盐和醋反复搓，洗到不粘手。',v:'bowl',c:'tripe',shade:'raw',fx:[],pos:.1,state:'生',liquid:'#DCD1BA'},
+      {vb:'焯',label:'焯水去腥',note:'冷水下锅，加花椒、姜片，煮开撇沫。',v:'pot',c:'tripe',shade:'cooked',fx:['steam','bubble'],pos:.2,state:'生',liquid:'#D8CDBA'},
+      {vb:'炖',label:'下锅久炖',note:'肚、肠先炖，肝、心后下；汤要宽，火要小。',v:'pot',c:'tripe',shade:'cooked',fx:['bubble','steam'],pos:.6,state:'熟',liquid:'#C9A878',fire:1},
+      {vb:'调',label:'盛碗调味',note:'撒葱花、香菜、一点辣椒面，浇热汤。',v:'bowl',c:'tripe',shade:'cooked',fx:['steam','dots:#5C7A3F'],pos:.8,state:'熟',liquid:'#C9A878'},
+    ]},
+  m_spine:{cut:'s_bone',name:'羊蝎子',mn:'羊脊骨 · 火锅',xhs:'羊蝎子 做法',tag:'红食 · 熟',
+    blurb:'整条羊脊骨剁段，骨节像蝎子。先煮后炖，肉不多，吃的是骨缝里那点肉和骨髓。',
+    forage:['huajiao','lajiao','dacong','luliao'],pairs:['s:tangsuan','s:beizi','s:zhuangcha'],
+    steps:[
+      {vb:'剁',label:'脊骨剁段',note:'沿骨节剁成两寸段，骨头茬用水冲净。',v:'board',c:'bone',shade:'bone',fx:['knife'],pos:.05,state:'生'},
+      {vb:'泡',label:'冷水浸泡',note:'泡两小时，把骨髓里的血水泡出来。',v:'bowl',c:'bone',shade:'bone',fx:[],pos:.1,state:'生',liquid:'#DCD1BA'},
+      {vb:'焯',label:'焯水去沫',note:'冷水下锅，煮开撇净浮沫。',v:'pot',c:'bone',shade:'bone',fx:['steam','bubble'],pos:.2,state:'生',liquid:'#D8CDBA'},
+      {vb:'炖',label:'下料慢炖',note:'花椒、干辣椒、葱姜、一点卤料，小火炖一个半小时。',v:'pot',c:'bone',shade:'cooked',fx:['bubble','steam'],pos:.6,state:'熟',liquid:'#A9743C',fire:1},
+      {vb:'上',label:'盛盆，啃骨缝',note:'盛进大盆，戴手套啃；啃完的汤涮菜。',v:'plate',c:'bone',shade:'cooked',fx:['dots:#5C7A3F'],pos:.7,state:'熟'},
+    ]},
+  m_trotter:{cut:'s_hoof',name:'红烧羊蹄',mn:'蹄壳 · 胶厚',xhs:'红烧羊蹄 做法',tag:'红食 · 熟',
+    blurb:'羊蹄皮薄筋多。燎毛、剖开、焯水，再红烧到脱骨——吃起来黏嘴，就是胶。',
+    forage:['luliao','huajiao','dacong','lajiao'],pairs:['s:zhuangcha','s:beizi'],
+    steps:[
+      {vb:'燎',label:'燎毛刮洗',note:'火燎去毛，剖开蹄缝刷洗干净。',v:'board',c:'tendon',shade:'tendon',fx:['flame'],pos:.05,state:'生'},
+      {vb:'焯',label:'焯水去腥',note:'冷水下锅，加花椒、姜片，煮开撇沫。',v:'pot',c:'tendon',shade:'tendon',fx:['steam','bubble'],pos:.2,state:'生',liquid:'#D8CDBA'},
+      {vb:'炒',label:'炒糖色上色',note:'少油下糖，炒到枣红，把蹄子翻匀。',v:'pot',c:'tendon',shade:'tendon',fx:['oil','steam'],pos:.35,state:'熟',liquid:'#7A4526'},
+      {vb:'焖',label:'小火焖到脱骨',note:'加酱油、卤料、葱姜，焖一个小时。',v:'pot',c:'tendon',shade:'cooked',fx:['bubble','steam','specks:#5A2A12'],pos:.7,state:'熟',liquid:'#6B3A1E',fire:1},
+      {vb:'收',label:'收汁装盘',note:'汤汁收到挂勺，撒葱花。',v:'plate',c:'tendon',shade:'cooked',fx:['dots:#5C7A3F'],pos:.8,state:'熟'},
+    ]},
+  m_shaomai:{cut:'s_neck',name:'羊肉烧麦',mn:'归化城 · 稍美',xhs:'羊肉烧麦 做法',tag:'红食 · 熟',
+    blurb:'归化城（今呼和浩特）的早点：羊肉大葱馅，擀成荷叶边的薄皮，捏成石榴嘴，蒸出来一兜汤。按“两”卖，数的是皮重。配砖茶。',
+    forage:['xiaomai','dacong','huma','yan'],pairs:['s:zhuangcha','s:tangsuan'],
+    steps:[
+      {vb:'剁',label:'羊肉大葱剁馅',note:'羊脖肉肥瘦三七，大葱多一点，剁细；加盐、少许胡麻油拌上劲。',v:'board',c:'mince',shade:'raw',fx:['knife'],pos:.05,state:'生'},
+      {vb:'烫',label:'烫面擀皮',note:'开水烫面，醒半小时，擀成薄皮。',v:'board',c:'dough',shade:'dough',fx:['salt'],pos:.1,state:'生'},
+      {vb:'擀',label:'擀出荷叶边',note:'皮中间厚、边薄，一圈压成荷叶褶。',v:'board',c:'dough',shade:'dough',fx:[],pos:.12,state:'生'},
+      {vb:'包',label:'捏成石榴嘴',note:'填馅，收口不捏紧，顶上留一个洞。',v:'board',c:'pies',shade:'pie',fx:[],pos:.15,state:'生'},
+      {vb:'蒸',label:'上笼蒸八分钟',note:'水开上笼，八分钟出锅，皮上起白霜。',v:'rack',c:'pies',shade:'pie',fx:['steam'],pos:.6,state:'熟'},
+    ]},
+  m_dried:{cut:'s_leg',name:'风干羊肉',mn:'风干 · 藏',xhs:'风干羊肉 做法',tag:'红食 · 藏',
+    blurb:'后腿肉切条，盐、花椒揉透，挂上晾架，风吹上十天。煮粥、煮面、炖汤都行——行囊里最顶事的一样。',
+    forage:['yan','ziran'],pairs:['s:chaomi','s:zhuangcha','m_hand'],
+    steps:[
+      {vb:'切',label:'顺纹切条',note:'顺着肌纤维切两指宽的长条。',v:'board',c:'strips',shade:'raw',fx:['knife'],pos:.05,state:'生'},
+      {vb:'腌',label:'盐渍入味',note:'粗盐、花椒揉透，压一夜，逼出血水。',v:'board',c:'strips',shade:'raw',fx:['salt'],pos:.09,state:'生'},
+      {vb:'晾',label:'悬挂风干',note:'挂上晾架，风吹十天，晾到断面发红。',v:'rack',c:'strips',shade:'dried',fx:['wind'],pos:.93,state:'藏'},
+      {vb:'烤',label:'炭火略烤',note:'吃前略烤，表皮收紧，香气才出来。',v:'grill',c:'strips',shade:'char',fx:['flame','steam','specks:#8B5E2A'],pos:.55,state:'熟'},
+      {vb:'上',label:'切段装盘',note:'切段装盘，配一壶咸奶茶。',v:'plate',c:'strips',shade:'dried',fx:['dots:#5C7A3F'],pos:.86,state:'藏'},
+    ]},
+};
+
+/* 羊的席面 */
+const TABLE_SHEEP=[
+  {id:'s_morning',name:'烧麦配茶',when:'呼和浩特的清早',
+   note:'一两稍美，一壶砖茶，喝完再从壶里续。呼市的早点摊，一坐一上午。',
+   items:['m_shaomai','m_offal','s:zhuangcha','s:chaomi'],
+   flav:['鲜','咸','热','耐饿']},
+  {id:'s_guest',name:'待客 · 乌查',when:'客人进门，先茶后肉',
+   note:'羊背子整条端上来，先敬长者；手把肉、羊头随后。奶食先摆，砖茶不断。',
+   items:['m_saddle','m_hand','m_head','s:jiucaihua','s:zhuangcha'],
+   flav:['鲜','厚','咸','香']},
+  {id:'s_hotpot',name:'冬夜涮锅',when:'零下二十度，屋里',
+   note:'铜锅中间是炭，四周清汤。肉片薄到透光，七上八下；蘸芝麻酱、韭菜花、腐乳。',
+   items:['m_hotpot','s:beizi','s:tangsuan','s:zhima','s:jiucaihua','s:zhuangcha'],
+   flav:['鲜','咸','麻','热']},
+  {id:'s_stove',name:'灶上',when:'冬天，一灶到底',
+   note:'清炖羊腩、羊杂一锅、羊蝎子、羊蹄，都在一口灶上。汤要宽，火要小。',
+   items:['m_stew','m_offal','m_spine','m_trotter'],
+   flav:['厚','糯','鲜','暖']},
+  {id:'s_road',name:'行囊',when:'出门，或者搬家',
+   note:'风干羊肉、奶豆腐、炒米、砖茶，四样都能放，四样都不用再生火。',
+   items:['m_dried','s:chaomi','s:zhuangcha'],
+   flav:['干','咸','耐存']},
+];
+
+/* 羊脚下的草（示意） */
+const FEET_SHEEP=[
+  {id:'shacong',x:112,y:520,s:2.0,c:'#F6EFDC'},
+  {id:'jiucai',x:52,y:452,s:1.6,c:'#EDE6CF'},
+  {id:'koumo',x:766,y:524,s:1.6,c:'#F6EFDC'},
+  {id:'shaji',x:706,y:466,s:1.75,c:'#F1E8D2'}
+];
+
 /* 席：items 用菜 id 或 s:配角 */
-const TABLE=[
+const TABLE_COW=[
   {id:'morning',name:'早茶',when:'天亮，出牧之前',
    note:'蒙古语里没有“早点”，只有“早茶”。茶是底，炒米是饭，奶食与肉食压住一上午。',
    items:['milk','curd','naipi','tarag','borts','s:chaomi','s:guozi'],
@@ -801,7 +1044,7 @@ const G=(x,y,r,s)=>`transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate
 
 /* ---------------- 牛 ---------------- */
 /* 牛脚下的草：画在草地上，点开看它进了哪盘菜（示意——不是这帧照片里真有的） */
-const FEET=[
+const FEET_COW=[
   {id:'shacong',x:126,y:552,s:2.05,c:'#F6EFDC'},
   {id:'jiucai',x:56,y:482,s:1.6,c:'#EDE6CF'},
   {id:'koumo',x:872,y:560,s:1.6,c:'#F6EFDC'},
@@ -1356,16 +1599,16 @@ const forageName=id=>FORAGE[id]?FORAGE[id].n:id;
 /* ---------------- 面板 ---------------- */
 function introHTML(){
   return `<div class="p-head"><span class="p-num">图版说明</span><span class="p-tag">NOTE</span></div>
-    <p class="lead">一头牛，站在锡林郭勒的草场上。</p>
-    <p class="p-desc">它吃下的沙葱、莜麦、胡麻、砖茶，最后都进了人的盘子。蒙古族把食物分作白食（察干伊德）与红食（乌兰伊德），炒米、面食一类又常单列，称“棕食”。一头牛，恰好横跨这三类——白食六样（奶茶、奶豆腐、奶皮子、酸奶、乌日莫、黄油）都从牛乳一处出来。</p>
+    <p class="lead">${A().one}${A().n}，站在锡林郭勒的草场上。</p>
+    <p class="p-desc">${A().key==='cow'?'它吃下的沙葱、莜麦、胡麻、砖茶，最后都进了人的盘子。蒙古族把食物分作白食（察干伊德）与红食（乌兰伊德），炒米、面食一类又常单列，称“棕食”。一头牛，恰好横跨这三类——白食六样（奶茶、奶豆腐、奶皮子、酸奶、乌日莫、黄油）都从牛乳一处出来。':'它吃下的沙葱、野韭、大葱、胡麻、砖茶，最后都进了人的盘子。蒙古族把食物分作白食（察干伊德）与红食（乌兰伊德）。羊是红食的主心骨：从羊头到羊蹄，从羊背到肥尾，全身都上得桌；待客的羊背子、清早的烧麦、冬夜的涮肉，都是它。'}</p>
     <div class="stats"><div><b>${CUTS.length}</b><span>部位</span></div><div><b>${Object.keys(DISH).length}</b><span>道菜</span></div><div><b>${FORAGE_IDS.length}</b><span>种草料</span></div><div><b>${TABLE.length}</b><span>桌席面</span></div></div>
     <div class="sec-k">索引 <i>INDEX</i></div>
     <div class="idx">${CUTS.map(c=>`<button class="${c.cls}" data-cut="${c.id}"><i>${c.num}</i>${c.name}</button>`).join('')}</div>
     <div class="sec-k">怎么用 <i>HOW</i></div>
     <ol class="howto">
-      <li><b>1</b><span>点牛身上的数字，或点上面的索引，取一个部位。</span></li>
+      <li><b>1</b><span>点${A().n}身上的数字，或点上面的索引，取一个部位。</span></li>
       <li><b>2</b><span>右侧每一步都有一个动词按钮（切、腌、晾、烤……）。点它一下，或者点底部深色的「下一步」，也可以直接按 <kbd>空格</kbd>。</span></li>
-      <li><b>3</b><span>走完最后一步就成菜。中途点「← 回到牛身」或按 <kbd>Esc</kbd> 可以换部位。</span></li>
+      <li><b>3</b><span>走完最后一步就成菜。中途点「← 回到${A().n}身」或按 <kbd>Esc</kbd> 可以换部位。</span></li>
     </ol>`;
 }
 function cutHTML(){
@@ -1391,8 +1634,8 @@ function cutHTML(){
       </button>
       <div class="next-s">按 <kbd>空格</kbd> 也可以 · 点这一块就行</div>
     </div>`;
-  let html=`<div class="p-back"><button data-act="again">← 回到牛身</button></div>
-    <div class="p-head"><span class="p-num">${c.num} / 13</span><span class="p-tag">${c.cls==='meat'?'红食 · 肌':c.cls==='milk'?'白食 · 乳':'红食 · 骨脏'}</span></div>
+  let html=`<div class="p-back"><button data-act="again">← 回到${A().n}身</button></div>
+    <div class="p-head"><span class="p-num">${c.num} / ${CUTS.length}</span><span class="p-tag">${c.cls==='meat'?'红食 · 肌':c.cls==='milk'?'白食 · 乳':'红食 · 骨脏'}</span></div>
     <h2 class="p-name">${c.name}</h2>
     <p class="p-alias">${c.alias}</p>
     <p class="p-desc">${c.desc}</p>`;
@@ -1448,9 +1691,9 @@ function renderStage(){
   $('#gWork').style.display=cowMode?'none':'';
   const cap=$('#caption'), hint=$('#hint');
   if(cowMode){$('#gWork').innerHTML='';cap.classList.remove('on');
-    hint.innerHTML='<i>1</i>点牛身上的数字，或右侧索引，选一个部位';hint.classList.add('on');
-    $('#figK').textContent='图 01';$('#figT').textContent='一头草原牛，侧视';
-    $('#figS').textContent='十三个可食部位 · 点数字或右侧索引 · 牛脚边的草也能点';
+    hint.innerHTML='<i>1</i>点'+A().n+'身上的数字，或右侧索引，选一个部位';hint.classList.add('on');
+    $('#figK').textContent='图 01';$('#figT').textContent=A().figT;
+    $('#figS').textContent=A().cntT+'可食部位 · 点数字或右侧索引 · '+A().n+'脚边的草也能点';
   }else{
     $('#gWork').innerHTML=workSVG();
     const d=DISH[S.dish], c=CUT[S.cut], n=d.steps.length;
@@ -1519,7 +1762,7 @@ function forageHTML(){
       <div class="fuse">入菜 ${uses.length?uses.map(k=>`<button data-dish="${k}">${DISH[k].name}</button>`).join(''):'<span>—</span>'}</div>
     </article>`}).join('');
   return `<div class="sheet-in">
-    <div class="vh"><h2>草料谱</h2><p>这头牛吃下的，和这桌菜用掉的二十一株——<br/>有野生的，有种的，也有走了千里路来的。</p><span class="vh-r">PL. 02 — FORAGE</span></div>
+    <div class="vh"><h2>草料谱</h2><p>${A().dem}吃下的，和这桌菜用掉的${cn(FORAGE_IDS.length)}株——<br/>有野生的，有种的，也有走了千里路来的。</p><span class="vh-r">PL. 02 — FORAGE</span></div>
     <p class="vlead">把配菜、香料、主食一起当“草料”看，一盘菜的来处就露出来了：哪一株长在隔壁草场，哪一株是明代才传进来的，哪一株要过黄河、出长江。</p>
     <div class="filters">${[['all','全部 21'],['wild','野生'],['grown','栽培'],['brought','远来'],['mineral','矿物']].map(p=>`<button data-filter="${p[0]}" aria-pressed="${S.filter===p[0]}">${p[1]}</button>`).join('')}</div>
     <div class="fgrid">${cards}</div>
@@ -1537,7 +1780,7 @@ function tableHTML(){
     </div>`).join('');
   return `<div class="sheet-in">
     <div class="vh"><h2>成席</h2><p>菜与菜怎么配：咸压腥，酸解腻，脆配软。<br/>五桌席面，五种场合。</p><span class="vh-r">PL. 03 — TABLE</span></div>
-    <p class="vlead">单个菜是物性，几个菜摆在一起才是文化。一桌席面的顺序与配比，和一头牛的身体一样，是有分工的。</p>
+    <p class="vlead">单个菜是物性，几个菜摆在一起才是文化。一桌席面的顺序与配比，和${A().one}${A().n}的身体一样，是有分工的。</p>
     <div class="seats">${seats}</div>
   </div>`;
 }
@@ -1546,17 +1789,17 @@ function guideHTML(){
     <div class="vh"><h2>凡例</h2><p>这张网页是怎么做出来的、数据从哪来、还差什么。</p><span class="vh-r">PL. 04 — NOTES</span></div>
     <div class="guide">
       <div>
-        <p class="vlead" style="margin-top:0">它是一个数据集的一张视图。数据只有四样东西：一头牛身上的十三个部位、十八道菜、二十一种草料（含盐与砖茶）、五桌席面。网页不解释菜谱，只把“草料 → 牛 → 部位 → 工法 → 菜 → 席”这条链摊开给人看。</p>
+        <p class="vlead" style="margin-top:0">它是一个数据集的一张视图。数据只有四样东西：${A().one}${A().n}身上的${cn(CUTS.length)}个部位、${cn(Object.keys(DISH).length)}道菜、${cn(FORAGE_IDS.length)}种草料（含盐与砖茶）、${cn(TABLE.length)}桌席面。网页不解释菜谱，只把“草料 → ${A().n} → 部位 → 工法 → 菜 → 席”这条链摊开给人看。</p>
         <h3>三条线索</h3>
         <ol>
-          <li><b>物性</b>：生 → 熟 → 藏。每道工序都标着这块肉此刻在哪儿。风干牛肉干走到“藏”，涮肉停在“熟”——同一头牛身上，时间被分成两种。</li>
+          <li><b>物性</b>：生 → 熟 → 藏。每道工序都标着这块肉此刻在哪儿。风干${A().key==='cow'?'牛肉干':'羊肉'}走到“藏”，涮肉停在“熟”——同一${A().key==='cow'?'头牛':'只羊'}身上，时间被分成两种。</li>
           <li><b>草料</b>：把配菜、香料、主食都算作草料，分三格——野生（沙葱、沙棘、口蘑）、栽培（莜麦、糜子、马铃薯）、远来（小麦、孜然、辣椒、砖茶、卤料）。草原的餐桌不是本地的，是几层时间叠起来的。</li>
           <li><b>共食</b>：席不是菜单，是味觉的分工。奶茶的咸压住腥，沙棘汁的酸截住腻，炒米的脆配奶豆腐的软。</li>
         </ol>
         <h3>数据</h3>
         <table class="schema"><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody>
-          <tr><td>部位 → 菜</td><td>十三个部位；牛乳一处出六道白食</td></tr>
-          <tr><td>菜 → 草料</td><td>十八道菜共用二十一种草料，可双向检索</td></tr>
+          <tr><td>部位 → 菜</td><td>${cn(CUTS.length)}个部位；${A().key==='cow'?'牛乳一处出六道白食':'羊无乳菜——红食一路到底，从羊头到羊蹄'}</td></tr>
+          <tr><td>菜 → 草料</td><td>${cn(Object.keys(DISH).length)}道菜共用${cn(FORAGE_IDS.length)}种草料，可双向检索</td></tr>
           <tr><td>菜 → 搭配</td><td>同席出现的菜与配角（炒米、焙子、韭菜花酱……）</td></tr>
           <tr><td>席 → 菜</td><td>五桌席面及其味觉结构</td></tr>
           <tr><td>菜 → 教程</td><td>成菜卡上的「小红书找教程」打开的是搜索页（关键词在 <code>DISH[].xhs</code>）；换成完整笔记链接就会原样跳转</td></tr>
@@ -1578,15 +1821,15 @@ function guideHTML(){
       <div>
         <h3 style="margin-top:0">还差什么</h3>
         <ul class="todo">
-          <li>田野实拍：现在牛体与成菜用的都是 Pexels 免费授权的示意照片（见 CREDITS.md），还缺自己到锡盟拍的一组</li>
+          <li>田野实拍：现在${A().n}体与成菜用的都是 Pexels 免费授权的示意照片（见 CREDITS.md），还缺自己到锡盟拍的一组</li>
           <li>蒙古语词条现在只有六个（勃日乌查、察干伊德、乌兰伊德、苏台茄、胡穆利、胡乳达），转写还需逐一核对</li>
           <li>访谈：找一位会做奶豆腐或馅饼的人，把口述步骤与这里写的对照</li>
           <li>地域变体：同一部位在锡林郭勒与通辽的做法差异</li>
           <li>把关系表导入 Gephi，看“草料—菜”二部图的社区结构</li>
-          <li>加一张“一头牛能喂多少人”的换算（出肉率 × 席面人数）</li>
+          <li>加一张“${A().one}${A().n}能喂多少人”的换算（出肉率 × 席面人数）</li>
         </ul>
         <h3>图片</h3>
-        <p style="font-size:12.5px">牛体照片与十八张成菜图来自 Pexels，按其免费授权（Pexels License）使用，可自由用于非商业与商业项目，无需署名；此处仍逐张记下原图编号与链接，见仓库里的 CREDITS.md。除牛体照外的成菜图是“示意照片”——拍的是同类做法，不是草原上的那一盘；工序一栏仍是原来的矢量示意图。</p>
+        <p style="font-size:12.5px">${A().n}体照片与${cn(Object.keys(DISH).length)}张成菜图来自 Pexels，按其免费授权（Pexels License）使用，可自由用于非商业与商业项目，无需署名；此处仍逐张记下原图编号与链接，见仓库里的 CREDITS.md。除${A().n}体照外的成菜图是“示意照片”——拍的是同类做法，不是草原上的那一盘；工序一栏仍是原来的矢量示意图。</p>
         <h3>怎么念</h3>
         <p style="font-size:12.5px">生 → 熟 → 藏 的三角来自列维-斯特劳斯《生食与熟食》（Le Cru et le Cuit, 1964）。把“草料”当作食材的上游来看，是饮食人类学里“食物链”一路的写法。</p>
         <p style="font-size:12.5px">物质文化史一路：Jack Goody《烹饪、菜肴与阶级》讨论“高级菜肴”如何靠远距离贸易形成；西敏司《甜与权力》把糖放进帝国贸易。砖茶进草原，正是同一条线索。</p>
@@ -1608,7 +1851,7 @@ function csvString(){
 }
 function exportCSV(){
   const blob=new Blob(['\ufeff'+csvString()],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='一头牛_关系表.csv';document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=A().one+A().n+'_关系表.csv';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 
@@ -1644,6 +1887,7 @@ document.addEventListener('click',e=>{
     else if(a==='again'){stopAuto();hidePop();S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll()}
     else if(a==='csv')exportCSV();
     else if(a==='closepop')hidePop();
+    else if(a==='turn')turnAnimal();
     return}
   if(t.dataset.filter!==undefined&&t.dataset.filter){S.filter=t.dataset.filter;renderSheet('forage');return}
   if(t.dataset.dish){jumpDish(t.dataset.dish);return}
@@ -1654,6 +1898,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.cut){pickCut(t.dataset.cut)}
 });
 document.addEventListener('keydown',e=>{
+  if((e.key==='t'||e.key==='T')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();turnAnimal();return}}
   if(e.key==='Escape'&&S.cut){stopAuto();S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
   if(e.key!=='Enter'&&e.key!==' ')return;
   const t=e.target.closest('[data-cut],[data-go],[data-op],[data-act],[data-dish],[data-forage]');
@@ -1661,8 +1906,67 @@ document.addEventListener('keydown',e=>{
   if(e.key===' '&&S.dish){const d=DISH[S.dish];if(S.done<d.steps.length){e.preventDefault();doStep(S.done)}}
 });
 
+/* ---------------- 两个主角：牛 ⇄ 羊 ---------------- */
+const ANIMALS={
+  cow:{key:'cow',n:'牛',one:'一头',dem:'这头牛',title:'从一头牛开始',img:'assets/cow.jpg',
+    cuts:CUTS_COW,dish:DISH_COW,table:TABLE_COW,feet:FEET_COW,hasMilk:true,
+    figT:'一头草原牛，侧视',cntT:'十三个',aria:'一头牛，标出十三个可食部位',
+    railH:'牛吃下去的，最后都进了人的盘子。<br/>点一株，看它进了哪盘菜。'},
+  sheep:{key:'sheep',n:'羊',one:'一只',dem:'这只羊',title:'从一只羊开始',img:'assets/sheep.jpg',
+    cuts:CUTS_SHEEP,dish:DISH_SHEEP,table:TABLE_SHEEP,feet:FEET_SHEEP,hasMilk:false,
+    figT:'一只草原羊，侧视',cntT:'十二个',aria:'一只羊，标出十二个可食部位',
+    railH:'羊吃下去的，最后也进了人的盘子。<br/>点一株，看它进了哪盘菜。'}
+};
+let CUR='cow';
+let CUTS=CUTS_COW, DISH=DISH_COW, TABLE=TABLE_COW, FEET=FEET_COW;
+const A=()=>ANIMALS[CUR];
+/* 数字 → 汉字（用于说明文字里的计数，1–99） */
+function cn(n){
+  const d='零一二三四五六七八九';
+  if(n<10)return d[n];
+  if(n<20)return '十'+(n%10?d[n%10]:'');
+  return d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'');
+}
+
+
+/* ---------------- 转场：牛 ⇄ 羊 ---------------- */
+function applyAnimal(key){
+  const a=ANIMALS[key];if(!a||key===CUR)return;
+  CUR=key;
+  CUTS=a.cuts;DISH=a.dish;TABLE=a.table;FEET=a.feet;COW_IMG=a.img;
+  CUT=Object.fromEntries(CUTS.map(c=>[c.id,c]));
+  stopAuto();hidePop();
+  S.cut=null;S.dish=null;S.step=0;S.done=0;
+  document.title=a.title;
+  $('#brandH').textContent=a.title;
+  $('#svg').setAttribute('aria-label',a.aria);
+  $('#stage').setAttribute('aria-label',a.n+'身与工序');
+  $('#railH').innerHTML=a.railH;
+  $('#lgMilk').style.display=a.hasMilk?'':'none';
+  $('#app').dataset.animal=key;
+  $('#turnBtn').querySelector('.tb-t').textContent='转场 · 看'+(key==='cow'?'羊':'牛');
+  buildCow();renderOrgans();
+  if(S.view==='body')renderAll(); else renderSheet(S.view);
+  const g=$('#gCow');g.classList.remove('swap');void g.getBBox();g.classList.add('swap');
+  const app=$('#app');app.classList.remove('turning');void app.offsetWidth;app.classList.add('turning');
+  setTimeout(()=>app.classList.remove('turning'),900);
+}
+function turnAnimal(){
+  const next=CUR==='cow'?'sheep':'cow';
+  if(S.view!=='body'){applyAnimal(next);return}
+  const ov=$('#turn');
+  ov.querySelector('.char').textContent=ANIMALS[next].n;
+  ov.classList.remove('on');void ov.offsetWidth;ov.classList.add('on');
+  setTimeout(()=>applyAnimal(next),360);
+  setTimeout(()=>ov.classList.remove('on'),900);
+}
+
 /* 给外部脚本用的数据接口（数字人文：数据可被二次取用） */
-window.ONE_COW={CUTS,DISH,FORAGE,TABLE,SIDE,csvString,S,jumpDish,pickCut,renderAll};
+window.ONE_COW={
+  get animal(){return CUR},
+  get CUTS(){return CUTS}, get DISH(){return DISH}, get TABLE(){return TABLE}, get CUT(){return CUT},
+  ANIMALS, FORAGE, SIDE, csvString, S, jumpDish, pickCut, renderAll, applyAnimal, turnAnimal
+};
 
 /* 初始化 */
 buildCow();renderOrgans();renderAll();

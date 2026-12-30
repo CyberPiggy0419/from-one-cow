@@ -9,103 +9,111 @@
     const f=document.getElementById('f'); const d=f.contentDocument; d.open(); d.write(html.replace('<head>','<head><base href="../">')); d.close();
     await sleep(300);
     const w=f.contentWindow, api=w.ONE_COW, q=s=>d.querySelector(s), qa=s=>[...d.querySelectorAll(s)];
+    w.addEventListener('error',e=>log('JSERR '+e.message));
     let bad=0;
-    log('cuts: '+api.CUTS.length+' dishes: '+Object.keys(api.DISH).length);
-    // 1. cow hotspots: markers + region patches
-    const hits=qa('#gCow .mk'), regions=qa('#gCow .region');
-    log('markers: '+hits.length+' regions: '+regions.length+' extra hits: '+qa('#gCow .hit').length);
-    const allIds=new Set([...hits,...regions,...qa('#gCow .hit'),...qa('#organs button')].map(e=>e.dataset.cut));
-    log('reachable cuts: '+allIds.size);
-    if(allIds.size!==api.CUTS.length){log('FAIL reachable '+allIds.size);bad++}
-    for(let i=0;i<hits.length;i++){
-      qa('#gCow .mk')[i].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-      await sleep(60);
-      const nm=q('.p-name')?q('.p-name').textContent.trim():'(none)';
-      if(nm!==api.CUTS[i].name){log('FAIL mk '+i+' expected '+api.CUTS[i].name+' got '+nm);bad++}
-      if(api.S.cut!==api.CUTS[i].id){log('FAIL cut state '+api.CUTS[i].id);bad++}
-    }
-    for(let i=0;i<regions.length;i++){
-      const id=regions[i].dataset.cut;
-      qa('#gCow .region')[i].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-      await sleep(50);
-      if(api.S.cut!==id){log('FAIL region '+id);bad++}
-    }
-    const orgIds=[...new Set(qa('#organs button').map(b=>b.dataset.cut))];
-    for(const id of orgIds){
-      const b=qa('#organs button').find(x=>x.dataset.cut===id);
-      b.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(60);
-      if(api.S.cut!==id){log('FAIL organ '+id);bad++}
-    }
-    log('hotspots ok');
-    // 2. each cut -> each dish -> click every op button, check done grows and dish card appears
-    for(const c of api.CUTS){
-      api.pickCut(c.id, c.dishes[0]); await sleep(60);
-      for(const dk of c.dishes){
-        api.pickCut(c.id, dk); await sleep(60);
-        const n=api.DISH[dk].steps.length;
-        for(let s=0;s<n;s++){
-          const btns=qa('.ops .op');
-          const b=btns[s];
-          if(!b){log('FAIL missing op btn '+dk+' '+s);bad++;break}
-          b.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-          await sleep(80);
-          if(api.S.done!==s+1){log('FAIL done '+dk+' step '+s+' -> '+api.S.done);bad++}
-          if(!q('#gWork')||!q('#gWork').innerHTML.length){log('FAIL empty stage '+dk+' '+s);bad++}
-        }
-        if(!q('.dish-name')||q('.dish-name').textContent.trim()!==api.DISH[dk].name){log('FAIL dish card '+dk);bad++}
-        const pic=q('.dish-pic img');
-        if(!pic||!pic.complete||pic.naturalWidth<600){log('FAIL dish photo '+dk+' '+(pic?pic.naturalWidth:'noimg'));bad++}
-        const xhs=q('.xhs'); const xh=xhs?xhs.getAttribute('href'):'';
-        if(!xhs||xh.indexOf('https://www.xiaohongshu.com/search_result/?keyword=')!==0||xhs.getAttribute('target')!=='_blank'){log('FAIL xhs '+dk+' '+xh);bad++}
-        if(!q('.dbar')||qa('.dbar button').length!==n){log('FAIL dbar '+dk);bad++}
-        // review step via dbar
-        qa('.dbar button')[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-        await sleep(60);
-        if(api.S.step!==0){log('FAIL review '+dk);bad++}
+    for(const animal of ['cow','sheep']){
+      if(animal==='sheep'){
+        q('#turnBtn').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+        await sleep(1400);
+        if(api.animal!=='sheep'){log('FAIL turn did not switch: '+api.animal);bad++}
+        if(q('#brandH').textContent.indexOf('羊')<0){log('FAIL title '+q('#brandH').textContent);bad++}
+        if(qa('#gCow .mk').length===0||!q('#gCow image')){log('FAIL sheep plate');bad++}
+        if(q('#gCow image').getAttribute('href').indexOf('sheep')<0){log('FAIL sheep photo '+q('#gCow image').getAttribute('href'));bad++}
       }
+      log('== '+animal+' ==');
+      log('cuts: '+api.CUTS.length+' dishes: '+Object.keys(api.DISH).length);
+      // 1. hotspots
+      const hits=qa('#gCow .mk'), regions=qa('#gCow .region');
+      log('markers: '+hits.length+' regions: '+regions.length+' organs: '+qa('#organs button').length);
+      const allIds=new Set([...hits,...regions,...qa('#gCow .hit'),...qa('#organs button')].map(e=>e.dataset.cut));
+      log('reachable cuts: '+allIds.size+' / '+api.CUTS.length);
+      if(allIds.size!==api.CUTS.length){log('FAIL reachable '+allIds.size);bad++}
+      for(let i=0;i<hits.length;i++){
+        qa('#gCow .mk')[i].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+        await sleep(60);
+        const nm=q('.p-name')?q('.p-name').textContent.trim():'(none)';
+        const cid=qa('#gCow .mk')[i].dataset.cut, cd=api.CUTS.find(c=>c.id===cid);
+        if(nm!==cd.name){log('FAIL mk '+cid+' expected '+cd.name+' got '+nm);bad++}
+        if(api.S.cut!==cid){log('FAIL cut state '+cid);bad++}
+      }
+      for(let i=0;i<regions.length;i++){
+        const id=regions[i].dataset.cut;
+        regions[i].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+        await sleep(50);
+        if(api.S.cut!==id){log('FAIL region '+id);bad++}
+      }
+      for(const id of [...new Set(qa('#organs button').map(b=>b.dataset.cut))]){
+        const b=qa('#organs button').find(x=>x.dataset.cut===id);
+        b.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(60);
+        if(api.S.cut!==id){log('FAIL organ '+id);bad++}
+      }
+      log('hotspots ok');
+      // 2. cuts -> dishes -> steps
+      for(const c of api.CUTS){
+        for(const dk of c.dishes){
+          if(!api.DISH[dk]){log('FAIL missing dish '+dk);bad++;continue}
+          api.pickCut(c.id, dk); await sleep(50);
+          const n=api.DISH[dk].steps.length;
+          for(let s=0;s<n;s++){
+            const b=qa('.ops .op')[s];
+            if(!b){log('FAIL missing op btn '+dk+' '+s);bad++;break}
+            b.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+            await sleep(70);
+            if(api.S.done!==s+1){log('FAIL done '+dk+' step '+s+' -> '+api.S.done);bad++}
+            if(!q('#gWork')||!q('#gWork').innerHTML.length){log('FAIL empty stage '+dk+' '+s);bad++}
+          }
+          if(!q('.dish-name')||q('.dish-name').textContent.trim()!==api.DISH[dk].name){log('FAIL dish card '+dk);bad++}
+          const pic=q('.dish-pic img');
+          if(!pic||!pic.complete||pic.naturalWidth<600){log('FAIL dish photo '+dk+' '+(pic?pic.naturalWidth:'noimg'));bad++}
+          const xhs=q('.xhs'); const xh=xhs?xhs.getAttribute('href'):'';
+          if(!xhs||xh.indexOf('https://www.xiaohongshu.com/search_result/?keyword=')!==0||xhs.getAttribute('target')!=='_blank'){log('FAIL xhs '+dk+' '+xh);bad++}
+          if(!q('.dbar')||qa('.dbar button').length!==n){log('FAIL dbar '+dk);bad++}
+          qa('.dbar button')[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+          await sleep(50);
+          if(api.S.step!==0){log('FAIL review '+dk);bad++}
+        }
+      }
+      log('dishes ok: '+Object.keys(api.DISH).length);
+      // 3. views
+      for(const v of ['forage','table','guide','body']){
+        q('#nav button[data-go="'+v+'"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+        await sleep(60);
+        if(q('#app').dataset.view!==v){log('FAIL view '+v);bad++}
+      }
+      log('views ok');
+      // 4. rail popover
+      const rf=qa('#railList [data-forage]');
+      log('rail forage: '+rf.length);
+      rf[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(80);
+      if(q('#pop').hidden){log('FAIL pop hidden');bad++}
+      else{
+        const pb=qa('#pop [data-dish]');
+        if(!pb.length){log('FAIL pop no dish '+(q('#pop .pop-u')?q('#pop .pop-u').textContent:''));bad++}
+        else{ pb[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(80);
+          if(!q('.dish-name')){log('FAIL pop jump');bad++} }
+      }
+      // 5. forage tabs
+      q('#nav button[data-go="forage"]').click(); await sleep(60);
+      const tabs=qa('.filters button'); log('forage tabs: '+tabs.length);
+      if(tabs.length>1){ tabs[1].click(); await sleep(60); log('wild cards: '+qa('.fgrid > *').length); }
+      if(tabs[0]) tabs[0].click();
+      // 6. csv
+      const csv=api.csvString(); const lines=csv.split('\n').filter(x=>x.trim());
+      log('csv rows: '+lines.length);
+      if(lines.length<80){log('FAIL csv');bad++}
+      // 7. auto + nextbar
+      q('#nav button[data-go="body"]').click(); await sleep(60);
+      const c0=api.CUTS.find(c=>c.dishes.length), d0=c0.dishes[0];
+      api.pickCut(c0.id,d0); await sleep(60);
+      const auto=q('.auto'); if(!auto){log('FAIL no auto btn');bad++} else { auto.click(); await sleep(120); }
+      api.pickCut(c0.id,d0); await sleep(80);
+      const pn=q('#panel'); pn.scrollTop=pn.scrollHeight; await sleep(60);
+      const bar=q('.nextbar')?q('.nextbar').getBoundingClientRect():null;
+      const dds=qa('#panel .kv dd');
+      if(dds.length&&bar){const last=dds[dds.length-1].getBoundingClientRect();
+        log('panel overflow: '+(pn.scrollHeight-pn.clientHeight)+' last-kv-bottom '+Math.round(last.bottom)+' bar-top '+Math.round(bar.top));
+        if(last.bottom>bar.top+1){log('FAIL nextbar covers kv');bad++}}
     }
-    log('dishes ok: '+Object.keys(api.DISH).length);
-    // 3. view switching
-    for(const v of ['forage','table','guide','body']){
-      q('#nav button[data-go="'+v+'"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-      await sleep(60);
-      if(q('#app').dataset.view!==v){log('FAIL view '+v);bad++}
-    }
-    log('views ok');
-    const cowImg=qa('#gCow image')[0];
-    log('cow photo: '+(cowImg?cowImg.getAttribute('href'):'none'));
-    // 3b. rail forage popover
-    const rf=qa('#railList [data-forage]');
-    log('rail forage: '+rf.length);
-    rf[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(80);
-    if(q('#pop').hidden){log('FAIL pop hidden');bad++}
-    else{
-      const pb=qa('#pop [data-dish]');
-      if(!pb.length){log('FAIL pop no dish');bad++}
-      else{ pb[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(80);
-        if(!q('.dish-name')){log('FAIL pop jump');bad++} }
-    }
-    if(q('#pop[data-p]')){ log('pop ok'); }
-    // 4. filter chips on forage
-    q('#nav button[data-go="forage"]').click(); await sleep(60);
-    const tabs=qa('.filters button'); log('forage tabs: '+tabs.length);
-    if(tabs.length>1){ tabs[1].click(); await sleep(60); const cards=qa('.fgrid > *'); log('wild cards: '+cards.length); }
-    if(tabs[0]) tabs[0].click();
-    // 5. csv
-    const csv=api.csvString(); const lines=csv.split('\n').filter(x=>x.trim());
-    log('csv rows: '+lines.length);
-    if(lines.length<100){log('FAIL csv');bad++}
-    // 6. auto button exists
-    q('#nav button[data-go="body"]').click(); await sleep(60);
-    api.pickCut('rump','borts'); await sleep(60);
-    const auto=q('.auto'); if(!auto){log('FAIL no auto btn');bad++} else { auto.click(); await sleep(120); log('auto started: '+(api.S.done>=0)); }
-    // 7. sticky next-button must not swallow the last panel content
-    api.pickCut('rump','borts'); await sleep(80);
-    const pn=q('#panel'); pn.scrollTop=pn.scrollHeight; await sleep(60);
-    const bar=q('.nextbar')?q('.nextbar').getBoundingClientRect():null;
-    const dds=qa('#panel .kv dd'); const last=dds[dds.length-1].getBoundingClientRect();
-    log('panel overflow: '+(pn.scrollHeight-pn.clientHeight)+' last-kv-bottom '+Math.round(last.bottom)+' bar-top '+(bar?Math.round(bar.top):'none'));
-    if(bar&&last.bottom>bar.top+1){log('FAIL nextbar covers kv');bad++}
     log(bad?('FAIL total '+bad):'DONE');
   }catch(e){ log('FATAL '+e.message+'\n'+(e.stack||'')); }
 })();
