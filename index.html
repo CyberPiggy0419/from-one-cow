@@ -274,6 +274,11 @@ button:disabled{cursor:default}
 .dish-k{font-family:var(--f-m);font-size:10.5px;letter-spacing:.16em;color:var(--rust)}
 .dish-name{font-family:var(--f-d);font-size:27px;font-weight:700;margin:3px 0 0;letter-spacing:.03em;line-height:1.25}
 .dish-mn{font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:1px}
+.xhs{display:inline-flex;align-items:baseline;gap:7px;margin-top:7px;padding:3px 9px 3px 8px;border:1px solid rgba(162,69,42,.42);border-radius:2px;background:rgba(162,69,42,.05);text-decoration:none;font-family:var(--f-m);font-size:11px;letter-spacing:.02em;color:var(--rust);transition:.15s}
+.xhs b{font-weight:600}
+.xhs span{color:var(--muted);font-size:10.5px}
+.xhs:hover{border-color:var(--rust);background:rgba(162,69,42,.12);color:var(--rust)}
+.xhs:hover span{color:var(--ink-2)}
 .dish-note{font-size:13px;color:var(--ink-2);margin:8px 0 0;line-height:1.75;text-wrap:pretty}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:12px;font-family:var(--f-m);font-size:10.5px;color:var(--muted);line-height:1.9}
 .chain b{font-weight:600;color:var(--ink)}
@@ -580,7 +585,7 @@ const ORIG_LABEL={wild:'野生',grown:'栽培',brought:'远来',mineral:'矿物'
 
 /* 菜：steps 里 v=容器 c=内容 shade=色 fx=特效 pos=物性坐标 state=生/熟/藏 */
 const DISH={
-  borts:{cut:'rump',name:'风干牛肉干',mn:'勃日乌查 · борц',tag:'红食 · 藏',
+  borts:{cut:'rump',name:'风干牛肉干',mn:'勃日乌查 · борц',xhs:'内蒙古牛肉干 风干 做法',tag:'红食 · 藏',
     blurb:'盐、风、时间。咬下去先硬，嚼开了才香。科尔沁的牧人把它挂在毡房外，也塞进远行的褡裢。',
     forage:['yan','ziran'],pairs:['milk','s:chaomi','curd'],
     steps:[
@@ -590,7 +595,7 @@ const DISH={
       {vb:'烤',label:'炭火烤香',note:'食前用炭火略烤，表皮收紧，香气才出来。',v:'grill',c:'strips',shade:'char',fx:['flame','steam','specks:#8B5E2A'],pos:.55,state:'熟'},
       {vb:'上',label:'切段装盘',note:'切段装盘，配一壶咸奶茶、一碗炒米。',v:'plate',c:'strips',shade:'dried',fx:['dots:#5C7A3F'],pos:.86,state:'藏'},
     ]},
-  stew:{cut:'brisket',name:'土豆炖牛肉',mn:'家常 · 一锅',tag:'红食 · 熟',
+  stew:{cut:'brisket',name:'土豆炖牛肉',mn:'家常 · 一锅',xhs:'土豆炖牛肉 做法',tag:'红食 · 熟',
     blurb:'乌兰察布的马铃薯吸走牛腩的油，汤变稠，土豆变沙。冬天一锅，配莜面或焙子。',
     forage:['malingshu','huajiao','dacong','huma'],pairs:['s:youmian','s:beizi','milk'],
     steps:[
@@ -600,7 +605,7 @@ const DISH={
       {vb:'炖',label:'下土豆慢炖',note:'土豆切滚刀块，加水没过，小火四十分钟。',v:'pot',c:'chunks',shade:'cooked',fx:['bubble','steam'],pos:.72,state:'熟',liquid:'#A9763F',mix:['potato'],fire:1},
       {vb:'收',label:'收汁起锅',note:'汤汁收到挂勺，撒一把葱花。',v:'pot',c:'chunks',shade:'cooked',fx:['steam','dots:#5C7A3F'],pos:.8,state:'熟',liquid:'#8F5A2E',mix:['potato'],fire:1},
     ]},
-  ribs:{cut:'rib',name:'炭烤牛肋排',mn:'炭火 · 带骨',tag:'红食 · 熟',
+  ribs:{cut:'rib',name:'炭烤牛肋排',mn:'炭火 · 带骨',xhs:'烤牛肋排 做法',tag:'红食 · 熟',
     blurb:'骨边肉最香。孜然与辣椒面是后来才有的；沙葱和沙棘汁才是草原本地的解法。',
     forage:['ziran','lajiao','shacong','shaji'],pairs:['milk','s:shaji','s:suannai'],
     steps:[
@@ -610,7 +615,7 @@ const DISH={
       {vb:'静',label:'离火静置',note:'静置五分钟，肉汁回稳。这一步最容易被省略。',v:'board',c:'ribs',shade:'char',fx:[],pos:.55,state:'熟'},
       {vb:'上',label:'切件，配沙葱',note:'顺骨切开，撒沙葱段，旁边一盅沙棘汁。',v:'plate',c:'ribs',shade:'char',fx:['dots:#5C7A3F'],pos:.68,state:'熟'},
     ]},
-  pie:{cut:'neck',name:'蒙古馅饼',mn:'蒙古勒津 · 薄如铜锣',tag:'红食 · 棕食',
+  pie:{cut:'neck',name:'蒙古馅饼',mn:'蒙古勒津 · 薄如铜锣',xhs:'蒙古馅饼 做法',tag:'红食 · 棕食',
     blurb:'明末蒙古勒津部落定居阜新后创制：荞面为皮，牛羊肉为馅，干烙水煎。今天多换成小麦面——皮换了，草料的来处也换了。',
     forage:['qiaomai','xiaomai','dacong','huma'],pairs:['milk','s:zhuangcha','s:suannai'],
     steps:[
@@ -620,7 +625,7 @@ const DISH={
       {vb:'包',label:'包成饼坯',note:'面皮压薄，馅要满，边要捏死。',v:'board',c:'pies',shade:'dough',fx:[],pos:.3,state:'生'},
       {vb:'烙',label:'干烙水煎',note:'平锅刷胡麻油，干烙两面，中途淋水焖一下。',v:'pan',c:'pies',shade:'pie',fx:['oil','steam'],pos:.62,state:'熟'},
     ]},
-  hotpot:{cut:'chuck',name:'铜锅涮肉',mn:'铜锅 · 清汤',tag:'红食 · 熟',
+  hotpot:{cut:'chuck',name:'铜锅涮肉',mn:'铜锅 · 清汤',xhs:'铜锅涮肉 做法',tag:'红食 · 熟',
     blurb:'铜锅中间是炭，四周是汤。肉片薄到透光，七上八下就够。蘸料三样：芝麻酱、韭菜花、腐乳。',
     forage:['koumo','gouqi','jiucai','dacong','zhima'],pairs:['s:beizi','s:tangsuan','s:zhuangcha'],
     steps:[
@@ -630,7 +635,7 @@ const DISH={
       {vb:'涮',label:'七上八下',note:'筷子夹住在汤里起落七八次，变色就起。',v:'hotpot',c:'slices',shade:'raw',fx:['chop','steam'],pos:.5,state:'熟',liquid:'#D8BE91'},
       {vb:'蘸',label:'起锅蘸料',note:'芝麻酱、韭菜花、腐乳，三样调一碗。',v:'plate',c:'slices',shade:'cooked',fx:['dots:#5C7A3F'],pos:.55,state:'熟'},
     ]},
-  braise:{cut:'shank',name:'酱牛肉',mn:'金钱腱 · 卤',tag:'红食 · 熟',
+  braise:{cut:'shank',name:'酱牛肉',mn:'金钱腱 · 卤',xhs:'酱牛肉 做法',tag:'红食 · 熟',
     blurb:'牛腱的筋络切开来是一朵花。卤透，放进汤里焖一夜，第二天切薄片，凉着吃。',
     forage:['huajiao','luliao','dacong'],pairs:['s:zhuangcha','s:beizi','s:suannai'],
     steps:[
@@ -640,7 +645,7 @@ const DISH={
       {vb:'焖',label:'离火焖一夜',note:'关火焖泡，让味往里走。心急吃不了酱牛肉。',v:'pot',c:'piece',shade:'cooked',fx:['steam'],pos:.66,state:'熟',liquid:'#6B3B20'},
       {vb:'切',label:'放凉切薄片',note:'凉透再切，筋花才不散。',v:'plate',c:'slices',shade:'cooked',fx:['dots:#5C7A3F'],pos:.68,state:'熟'},
     ]},
-  face:{cut:'head',name:'卤牛头肉',mn:'燎毛 · 卤 · 压冻',tag:'红食 · 熟',
+  face:{cut:'head',name:'卤牛头肉',mn:'燎毛 · 卤 · 压冻',xhs:'卤牛头肉 做法',tag:'红食 · 熟',
     blurb:'一头牛身上最费手的部位：燎毛、剖洗、卤煮、拆肉、压冻。凉透了切，肉与冻分层次。',
     forage:['huajiao','luliao','dacong'],pairs:['s:zhuangcha','s:shaji'],
     steps:[
@@ -650,7 +655,7 @@ const DISH={
       {vb:'拆',label:'拆肉留胶',note:'趁热拆下肉，皮与筋留在汤里熬成胶。',v:'board',c:'chunks',shade:'cooked',fx:[],pos:.72,state:'熟'},
       {vb:'压',label:'压冻切片',note:'肉铺进模具，浇原汤，压一夜，切片。',v:'plate',c:'slices',shade:'cooked',fx:['dots:#5C7A3F'],pos:.8,state:'藏'},
     ]},
-  tailstew:{cut:'tail',name:'牛尾汤',mn:'清炖 · 胶质',tag:'红食 · 熟',
+  tailstew:{cut:'tail',name:'牛尾汤',mn:'清炖 · 胶质',xhs:'牛尾汤 做法',tag:'红食 · 熟',
     blurb:'没有别的做法，只有久炖。番茄与洋葱是后来加的，把胶质化成酸甜。',
     forage:['gouqi','dacong','huajiao'],pairs:['s:beizi','milk'],
     steps:[
@@ -660,7 +665,7 @@ const DISH={
       {vb:'炖',label:'加番茄慢炖',note:'番茄两颗、洋葱一个，加水炖两小时。',v:'pot',c:'segments',shade:'cooked',fx:['bubble','steam'],pos:.75,state:'熟',liquid:'#B5673C',mix:['potato'],fire:1},
       {vb:'起',label:'撒枸杞起锅',note:'汤色转红，撒几粒枸杞，调盐。',v:'pot',c:'segments',shade:'cooked',fx:['steam','dots:#C0392B'],pos:.78,state:'熟',liquid:'#A95B33',mix:['potato']},
     ]},
-  tripe:{cut:'tripe',name:'牛杂汤',mn:'翻洗 · 久炖',tag:'红食 · 熟',
+  tripe:{cut:'tripe',name:'牛杂汤',mn:'翻洗 · 久炖',xhs:'牛杂汤 做法',tag:'红食 · 熟',
     blurb:'牛肚是第一个胃，褶皱最挂汤。洗净了就是脆，洗不净就全是味。',
     forage:['huajiao','dacong','shacong','lajiao'],pairs:['s:beizi','s:zhuangcha'],
     steps:[
@@ -669,7 +674,7 @@ const DISH={
       {vb:'炖',label:'小火久炖',note:'炖到筷子能戳透，肚丝卷起来。',v:'pot',c:'tripe',shade:'cooked',fx:['bubble','steam'],pos:.6,state:'熟',liquid:'#A9763F',fire:1},
       {vb:'调',label:'冲汤调味',note:'舀汤浇在肚丝上，撒沙葱、香菜，淋辣椒油。',v:'bowl',c:'tripe',shade:'cooked',fx:['steam','dots:#5C7A3F','dots:#C0392B'],pos:.66,state:'熟',liquid:'#C79A63'},
     ]},
-  bonesoup:{cut:'bone',name:'牛骨汤',mn:'底汤 · 长炖',tag:'红食 · 熟',
+  bonesoup:{cut:'bone',name:'牛骨汤',mn:'底汤 · 长炖',xhs:'牛骨汤 做法',tag:'红食 · 熟',
     blurb:'最不显眼的部分，也是所有汤的底。敲断，冷水浸，长炖到汤发白。',
     forage:['gouqi','dacong','huajiao'],pairs:['hotpot','s:youmian'],
     steps:[
@@ -679,7 +684,7 @@ const DISH={
       {vb:'炖',label:'大火炖到发白',note:'葱姜花椒，大火滚三小时，汤色转奶白。',v:'pot',c:'bone',shade:'bone',fx:['bubble','steam'],pos:.7,state:'熟',liquid:'#EFE4CB',fire:1},
       {vb:'调',label:'枸杞调味',note:'撒枸杞、葱花，只放盐。',v:'pot',c:'bone',shade:'bone',fx:['steam','dots:#C0392B'],pos:.74,state:'熟',liquid:'#F2E7CE'},
     ]},
-  tendon:{cut:'tendon',name:'酱焖牛蹄筋',mn:'胶原 · 软糯',tag:'红食 · 熟',
+  tendon:{cut:'tendon',name:'酱焖牛蹄筋',mn:'胶原 · 软糯',xhs:'焖牛蹄筋 做法',tag:'红食 · 熟',
     blurb:'全是胶原，没有一丝肌肉。炖透了软糯，差一刻就咬不动。',
     forage:['luliao','huajiao','dacong'],pairs:['s:zhuangcha','milk'],
     steps:[
@@ -688,7 +693,7 @@ const DISH={
       {vb:'焖',label:'卤汤慢焖',note:'卤汤小火焖两小时，焖到筷子一夹就断。',v:'pot',c:'tendon',shade:'tendon',fx:['bubble','steam','specks:#6B4A2A'],pos:.72,state:'熟',liquid:'#7A4526',fire:1},
       {vb:'收',label:'收汁起锅',note:'大火收汁，汤汁裹在筋上发亮。',v:'plate',c:'tendon',shade:'tendon',fx:['dots:#5C7A3F'],pos:.78,state:'熟'},
     ]},
-  steak:{cut:'loin',name:'草原煎牛排',mn:'厚切 · 外脊',tag:'红食 · 熟',
+  steak:{cut:'loin',name:'草原煎牛排',mn:'厚切 · 外脊',xhs:'煎牛排 做法',tag:'红食 · 熟',
     blurb:'过去外脊多切条做肉干，如今切厚片来煎。黄油是牛自己的，沙葱是草场给的。',
     forage:['yan','ziran','shacong','huma'],pairs:['s:shaji','milk','ribs'],
     steps:[
@@ -698,7 +703,7 @@ const DISH={
       {vb:'静',label:'静置回汁',note:'离火静置五分钟，再切。',v:'board',c:'steak',shade:'cooked',fx:[],pos:.5,state:'熟'},
       {vb:'上',label:'切片，撒沙葱',note:'斜刀切厚片，撒沙葱段，配沙棘汁。',v:'plate',c:'slices',shade:'cooked',fx:['dots:#5C7A3F'],pos:.62,state:'熟'},
     ]},
-  milk:{cut:'udder',name:'蒙古奶茶',mn:'苏台茄 · сүүтэй цай',tag:'白食 · 熟',
+  milk:{cut:'udder',name:'蒙古奶茶',mn:'苏台茄 · сүүтэй цай',xhs:'内蒙咸奶茶 做法',tag:'白食 · 熟',
     blurb:'砖茶熬出味，兑鲜奶，放盐。蒙古语里没有“早点”，只有“早茶”。',
     forage:['zhuancha','yan'],pairs:['s:chaomi','curd','borts'],
     steps:[
@@ -708,7 +713,7 @@ const DISH={
       {vb:'盐',label:'放盐搅匀',note:'一小撮盐，咸了才出奶香。',v:'pot',c:'none',fx:['salt','steam'],pos:.55,state:'熟',liquid:'#C79A63'},
       {vb:'入',label:'入碗，配炒米',note:'盛进木碗，撒炒米。茶能续，碗不能空。',v:'bowl',c:'none',fx:['steam','specks:#E8D08A'],pos:.6,state:'熟',liquid:'#C79A63'},
     ]},
-  curd:{cut:'udder',name:'奶豆腐',mn:'胡乳达 · хурууд',tag:'白食 · 藏',
+  curd:{cut:'udder',name:'奶豆腐',mn:'胡乳达 · хурууд',xhs:'奶豆腐 做法',tag:'白食 · 藏',
     blurb:'鲜奶自然发酵两天，熬煮、揉搓、入模、晾晒。2014 年，奶制品制作技艺（察干伊德）列入国家级非遗。',
     forage:[],pairs:['milk','s:chaomi','borts'],
     steps:[
@@ -718,7 +723,7 @@ const DISH={
       {vb:'模',label:'入模压纹',note:'压进木模，压出花纹。',v:'mold',c:'curd',shade:'curd',fx:[],pos:.65,state:'熟'},
       {vb:'晾',label:'上架晾晒',note:'摆上竹匾，风吹日晒，硬到能敲出声。',v:'sunrack',c:'curd',shade:'curd',fx:['wind'],pos:.9,state:'藏'},
     ]},
-  naipi:{cut:'udder',name:'奶皮子',mn:'乌如木 · ором',tag:'白食 · 藏',
+  naipi:{cut:'udder',name:'奶皮子',mn:'乌如木 · ором',xhs:'奶皮子 做法',tag:'白食 · 藏',
     blurb:'鲜奶小火慢熬，不许滚，只让表面结出一层带细褶的厚皮；筷子挑起来，晾干，叠成一摞。它是奶里最轻、最香的那一层——十几斤奶才熬得出一张。',
     forage:[],pairs:['milk','curd','s:chaomi','borts'],
     steps:[
@@ -728,7 +733,7 @@ const DISH={
       {vb:'晾',label:'上架晾干',note:'两张叠一层，搭在通风的架子上晾一日，晾到折不断、咬下去咔嚓响。',v:'rack',c:'skin',shade:'skin',fx:['wind'],pos:.9,state:'藏'},
       {vb:'叠',label:'叠摞切条',note:'叠成一小摞切条，泡进奶茶，或者直接掰着吃。化得最慢，嚼到最后一口还有奶香。',v:'plate',c:'skin',shade:'skin',fx:[],pos:.8,state:'藏'},
     ]},
-  tarag:{cut:'udder',name:'蒙古酸奶',mn:'塔日格 · тараг',tag:'白食 · 生',
+  tarag:{cut:'udder',name:'蒙古酸奶',mn:'塔日格 · тараг',xhs:'蒙古酸奶 做法',tag:'白食 · 生',
     blurb:'不加糖，也不买菌粉——留一碗旧酸奶当引子。奶煮开、晾温、兑引子，放在不冷的屋里一夜，第二天晃一晃锅，整块跟着动，就成了。上面那层厚脂另有个名字：乌日莫。',
     forage:[],pairs:['s:chaomi','naipi','wurimo','milk'],
     steps:[
@@ -738,7 +743,7 @@ const DISH={
       {vb:'酵',label:'盖布静置一夜',note:'盖一块布，搁在暖处（从前是炕头）。一夜之后凝成整块，表面平平的，一动就颤。',v:'bowl',c:'none',liquid:'#F1DFBB',fx:[],pos:.05,state:'生'},
       {vb:'盛',label:'盛碗，撒炒米',note:'一勺酸奶一勺炒米，也可以撒白糖。夏天凉着吃；剩下的留着，明天还是引子。',v:'bowl',c:'none',liquid:'#F1DFBB',fx:['specks:#E8D08A'],pos:.1,state:'生'},
     ]},
-  wurimo:{cut:'udder',name:'乌日莫',mn:'乌日莫 · өрөм',tag:'白食 · 熟',
+  wurimo:{cut:'udder',name:'乌日莫',mn:'乌日莫 · өрөм',xhs:'乌日莫 奶嚼口 做法',tag:'白食 · 熟',
     blurb:'奶煮开、晾一夜，面上浮起一层厚厚的脂，撇出来就是乌日莫，也叫奶嚼口。和奶皮子同一个词根：一个熬出来晾干，一个撇出来现吃。撒炒米，最香。',
     forage:['mizi'],pairs:['s:chaomi','milk','naipi','tarag'],
     steps:[
@@ -747,7 +752,7 @@ const DISH={
       {vb:'撇',label:'撇出上层的厚脂',note:'用勺子顺着锅边撇，一层一层撇进碗里。撇得越干，剩下的奶越清。',v:'bowl',c:'cream',shade:'cream',fx:['swirl'],pos:.5,state:'熟'},
       {vb:'拌',label:'撒炒米拌着吃',note:'撒一把炒米，或者拌白糖。脂厚，炒米脆；也有人拿它抹焙子、化进奶茶。',v:'bowl',c:'cream',shade:'cream',fx:['specks:#E8D08A'],pos:.6,state:'熟'},
     ]},
-  shartos:{cut:'udder',name:'黄油',mn:'酥油 · шар тос',tag:'白食 · 藏',
+  shartos:{cut:'udder',name:'黄油',mn:'酥油 · шар тос',xhs:'自制黄油 做法',tag:'白食 · 藏',
     blurb:'乌日莫攒够一罐，倒进木桶里一下一下地捣。奶脂抱成团，剩下的是白酸奶汤——牧区的孩子当饮料喝。撇净、撒一点盐，黄油能放一冬。',
     forage:['yan'],pairs:['s:chaomi','s:beizi','milk','wurimo'],
     steps:[
@@ -786,6 +791,7 @@ const TABLE=[
 /* ============================================================
    应用
    ============================================================ */
+const XHS=kw=>/^https?:\/\//.test(kw)?kw:'https://www.xiaohongshu.com/search_result/?keyword='+encodeURIComponent(kw)+'&source=web_search_result_notes';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const S={view:'body',cut:null,dish:null,step:0,done:0,filter:'all'};
 let autoTimer=null;
@@ -1399,6 +1405,7 @@ function cutHTML(){
       <div class="dish-k">成菜 · ${d.tag}</div>
       <div class="dish-name">${d.name}</div>
       <div class="dish-mn">${d.mn}</div>
+      <a class="xhs" href="${XHS(d.xhs)}" target="_blank" rel="noopener noreferrer"><b>小红书找教程 ↗</b><span>${d.xhs}</span></a>
       <figure class="dish-pic"><img src="assets/dishes/${S.dish}.jpg" alt="${d.name}"><figcaption><span>图 · ${d.name}</span><i>示意照片 · Pexels 授权</i></figcaption></figure>
       <p class="dish-note">${d.blurb}</p>
       <div class="chain"><b>${d.forage.length?d.forage.map(forageName).join(' · '):'草 · 水 · 时间'}</b><i>→</i><b>${c.name}</b><i>→</i>${d.steps.map(s=>s.vb).join('·')}<i>→</i><b>${d.name}</b></div>
@@ -1552,6 +1559,7 @@ function guideHTML(){
           <tr><td>菜 → 草料</td><td>十八道菜共用二十一种草料，可双向检索</td></tr>
           <tr><td>菜 → 搭配</td><td>同席出现的菜与配角（炒米、焙子、韭菜花酱……）</td></tr>
           <tr><td>席 → 菜</td><td>五桌席面及其味觉结构</td></tr>
+          <tr><td>菜 → 教程</td><td>成菜卡上的「小红书找教程」打开的是搜索页（关键词在 <code>DISH[].xhs</code>）；换成完整笔记链接就会原样跳转</td></tr>
         </tbody></table>
         <div class="export"><button class="btn-ghost" data-act="csv" style="margin-top:0">导出关系表 CSV</button><span style="font-size:11.5px;color:var(--muted)">四条关系，可直接导入 Gephi 看二部图</span></div>
         <h3>出处</h3>

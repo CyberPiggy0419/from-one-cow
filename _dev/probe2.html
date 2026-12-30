@@ -55,6 +55,8 @@
         if(!q('.dish-name')||q('.dish-name').textContent.trim()!==api.DISH[dk].name){log('FAIL dish card '+dk);bad++}
         const pic=q('.dish-pic img');
         if(!pic||!pic.complete||pic.naturalWidth<600){log('FAIL dish photo '+dk+' '+(pic?pic.naturalWidth:'noimg'));bad++}
+        const xhs=q('.xhs'); const xh=xhs?xhs.getAttribute('href'):'';
+        if(!xhs||xh.indexOf('https://www.xiaohongshu.com/search_result/?keyword=')!==0||xhs.getAttribute('target')!=='_blank'){log('FAIL xhs '+dk+' '+xh);bad++}
         if(!q('.dbar')||qa('.dbar button').length!==n){log('FAIL dbar '+dk);bad++}
         // review step via dbar
         qa('.dbar button')[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
