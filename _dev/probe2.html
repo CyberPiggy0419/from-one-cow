@@ -76,7 +76,7 @@
       }
       log('dishes ok: '+Object.keys(api.DISH).length);
       // 3. views
-      for(const v of ['forage','table','diet','guide','body']){
+      for(const v of ['forage','table','pk','diet','guide','body']){
         q('#nav button[data-go="'+v+'"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
         await sleep(60);
         if(q('#app').dataset.view!==v){log('FAIL view '+v);bad++}
@@ -123,6 +123,18 @@
         log('panel overflow: '+(pn.scrollHeight-pn.clientHeight)+' last-kv-bottom '+Math.round(last.bottom)+' bar-top '+Math.round(bar.top));
         if(last.bottom>bar.top+1){log('FAIL nextbar covers kv');bad++}}
     }
+    // 7b. 对照页（牛/羊 PK）
+    q('#nav button[data-go="pk"]').click(); await sleep(120);
+    log('pk rows '+qa('.pk-row').length+' / '+api.PK.length+' · none '+qa('.pk-side.none').length+' · same '+qa('.pk-same').length);
+    if(qa('.pk-row').length!==api.PK.length){log('FAIL pk rows');bad++}
+    if(qa('.pk-side.none').length!==1){log('FAIL pk gap side '+qa('.pk-side.none').length);bad++}
+    if(qa('.pk-note').length!==api.PK.length){log('FAIL pk notes');bad++}
+    if(qa('.pk-same').length<3){log('FAIL pk same badges');bad++}
+    api.jumpCutAny('sheep','s_tail'); await sleep(150);
+    if(api.animal!=='sheep'||api.S.cut!=='s_tail'||api.S.view!=='body'){log('FAIL jumpCutAny '+api.animal+' '+api.S.cut+' '+api.S.view);bad++}
+    else log('jumpCutAny ok');
+    api.jumpCutAny('cow','tail'); await sleep(150);
+    if(api.animal!=='cow'||api.S.cut!=='tail'){log('FAIL jumpCutAny cow '+api.animal+' '+api.S.cut);bad++}
     // 8. 宜忌页（两套菜一起看）
     const total=Object.keys(api.ANIMALS.cow.dish).length+Object.keys(api.ANIMALS.sheep.dish).length;
     log('diet rows: '+api.ALLD.length+' / '+total+' · groups '+api.DIET.length);

@@ -24,7 +24,8 @@
     if(p.get('palclick')) w.document.querySelector('.pal[data-pal="'+p.get('palclick')+'"]').click();
     w.document.querySelector('#nav button[data-go="diet"]').click();
   }
-  if(p.get('scroll')){const pn=w.document.querySelector('#panel');pn.scrollTop=pn.scrollHeight}
+  if(p.get('scroll')){const sc=w.document.querySelector('.sheet');const pn=w.document.querySelector('#panel');
+    if(sc&&w.getComputedStyle(sc).display!=='none'){sc.scrollTop=+p.get('scroll')}else{pn.scrollTop=pn.scrollHeight}}
   if(p.get('solo')){ const st=w.document.createElement('style');
     st.textContent='.top,.rail,.sheet,.panel,.hint,.organs,.caption,.fig,.legend,.turnbtn,.turn{display:none!important}.main{grid-template-columns:1fr!important}.app{grid-template-rows:1fr!important}';
     w.document.head.appendChild(st); }

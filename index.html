@@ -339,9 +339,9 @@ button:disabled{cursor:default}
 /* ---------- sheet views ---------- */
 .sheet{position:absolute;inset:0;background:var(--paper-3);overflow-y:auto;padding:32px 44px 90px;display:none}
 .sheet-in{max-width:1100px;margin:0 auto}
-[data-view="forage"] .sheet,[data-view="table"] .sheet,[data-view="diet"] .sheet,[data-view="guide"] .sheet{display:block}
-[data-view="forage"] .main,[data-view="table"] .main,[data-view="diet"] .main,[data-view="guide"] .main{display:none}
-[data-view="forage"] .rail,[data-view="table"] .rail,[data-view="diet"] .rail,[data-view="guide"] .rail{display:none}
+[data-view="forage"] .sheet,[data-view="table"] .sheet,[data-view="pk"] .sheet,[data-view="diet"] .sheet,[data-view="guide"] .sheet{display:block}
+[data-view="forage"] .main,[data-view="table"] .main,[data-view="pk"] .main,[data-view="diet"] .main,[data-view="guide"] .main{display:none}
+[data-view="forage"] .rail,[data-view="table"] .rail,[data-view="pk"] .rail,[data-view="diet"] .rail,[data-view="guide"] .rail{display:none}
 .vh{display:flex;align-items:baseline;gap:18px;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
 .vh h2{margin:0;font-family:var(--f-d);font-size:29px;font-weight:700;letter-spacing:.06em}
 .vh p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
@@ -448,6 +448,55 @@ button:disabled{cursor:default}
   .turn.on .veil,.turn.on .char,#gCow.swap,#app.turning .mk{animation:none}
   .turn.on{display:none}
 }
+/* ---------- 对照 PK ---------- */
+.pk-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);margin:22px 0 0}
+.pk-m{background:var(--paper-3);padding:11px 14px 12px}
+.pk-m .k{display:block;font-family:var(--f-m);font-size:9.5px;letter-spacing:.14em;color:var(--muted)}
+.pk-m .v{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.pk-m .v b{font-family:var(--f-d);font-size:23px;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.pk-m .v b.c{color:var(--rust)}
+.pk-m .v b.s{color:var(--grass)}
+.pk-m .v i{font-style:normal;font-family:var(--f-d);font-size:13px;color:var(--faint)}
+.pk-m em{display:block;font-style:normal;font-family:var(--f-b);font-size:11px;color:var(--muted);margin-top:5px;white-space:nowrap}
+.pk-rows{margin-top:26px;border-top:1.5px solid var(--ink)}
+.pk-row{display:grid;grid-template-columns:1fr 46px 1fr;column-gap:16px;padding:22px 0 20px;border-bottom:1px solid var(--rule)}
+.pk-hd{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.pk-hd .no{font-family:var(--f-m);font-size:10.5px;letter-spacing:.16em;color:var(--rust)}
+.pk-hd b{font-family:var(--f-d);font-size:19px;letter-spacing:.08em}
+.pk-hd i{font-family:var(--f-m);font-size:9.5px;letter-spacing:.18em;color:var(--faint);font-style:normal}
+.pk-same{margin-left:12px;font-family:var(--f-b);font-size:10.5px;letter-spacing:.08em;color:var(--grass);border:1px solid var(--grass);border-radius:2px;padding:1px 7px;background:var(--grass-2)}
+.pk-side{padding-left:13px;min-width:0}
+.pk-side.cow{border-left:2px solid var(--rust)}
+.pk-side.sheep{border-left:2px solid var(--grass)}
+.pk-side.none{border-left:2px dashed var(--rule);display:flex;align-items:center}
+.pk-none b{display:block;font-family:var(--f-d);font-size:26px;color:var(--faint);line-height:1}
+.pk-none span{font-size:11.5px;color:var(--muted)}
+.pk-cut{display:block;width:100%;text-align:left;border:0;background:none;padding:0;cursor:pointer;line-height:1.3}
+.pk-cut em{display:block;font-style:normal;font-family:var(--f-m);font-size:9.5px;letter-spacing:.16em;color:var(--muted)}
+.pk-side.cow .pk-cut em{color:var(--rust)}
+.pk-side.sheep .pk-cut em{color:var(--grass)}
+.pk-cut b{display:inline-block;font-family:var(--f-d);font-size:17px;letter-spacing:.04em;color:var(--ink);margin-right:8px;border-bottom:1px solid transparent}
+.pk-cut:hover b{border-bottom-color:var(--ink)}
+.pk-cut span{font-size:11.5px;color:var(--muted)}
+.pk-dish{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pk-step{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:8px;font-family:var(--f-d);font-size:12px;letter-spacing:.04em;color:var(--ink-2)}
+.pk-step span{white-space:nowrap}
+.pk-step em{font-style:normal;font-family:var(--f-b);font-size:10.5px;color:var(--muted);margin-right:6px;letter-spacing:.02em}
+.pk-vs{display:flex;align-items:flex-start;justify-content:center;padding-top:26px;position:relative}
+.pk-vs::before{content:"";position:absolute;top:4px;bottom:0;left:50%;border-left:1px dashed var(--rule)}
+.pk-vs span{position:relative;z-index:1;font-family:var(--f-m);font-size:10px;letter-spacing:.08em;color:var(--faint);background:var(--paper);padding:2px 4px}
+.pk-vs.same span{color:var(--grass);border:1px solid var(--grass);border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;padding:0;font-family:var(--f-d);font-size:11px;background:var(--grass-2)}
+.pk-vs.gap span{color:var(--faint)}
+.pk-note{grid-column:1/-1;font-family:var(--f-d);font-size:14px;line-height:1.9;color:var(--ink-2);margin:14px 0 0;max-width:880px;text-wrap:pretty}
+.pk-note b{display:inline-block;font-family:var(--f-b);font-size:10px;font-weight:600;letter-spacing:.06em;line-height:16px;padding:0 5px;border-radius:2px;margin:0 6px 0 0;vertical-align:1px;white-space:nowrap}
+.pk-note b.same{background:var(--rule-2);color:var(--ink-2)}
+.pk-note b.diff{background:var(--rust-2);color:var(--rust);margin-left:8px}
+@media (max-width:900px){
+  .pk-row{grid-template-columns:1fr;row-gap:10px}
+  .pk-vs{padding:0;height:22px;align-items:center}
+  .pk-vs::before{display:none}
+  .pk-board{grid-template-columns:repeat(2,1fr)}
+}
 /* ---------- 宜忌 ---------- */
 .diet-sec{display:flex;align-items:center;gap:12px;margin:26px 0 0;font-family:var(--f-m);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
 .diet-sec::after{content:"";flex:1;height:1px;background:var(--rule-2)}
@@ -547,6 +596,7 @@ button:disabled{cursor:default}
       <button data-go="body" aria-selected="true">一身</button>
       <button data-go="forage" aria-selected="false">草料</button>
       <button data-go="table" aria-selected="false">成席</button>
+      <button data-go="pk" aria-selected="false">对照</button>
       <button data-go="diet" aria-selected="false">宜忌</button>
       <button data-go="guide" aria-selected="false">凡例</button>
     </nav>
@@ -1973,6 +2023,7 @@ function renderSheet(v){
   const sh=$('#sheet');
   if(v==='forage')sh.innerHTML=forageHTML();
   else if(v==='table')sh.innerHTML=tableHTML();
+  else if(v==='pk')sh.innerHTML=pkHTML();
   else if(v==='diet')sh.innerHTML=dietHTML();
   else sh.innerHTML=guideHTML();
   sh.scrollTop=0;
@@ -1995,6 +2046,38 @@ function forageHTML(){
     <div class="fgrid">${cards}</div>
   </div>`;
 }
+
+/* ---------------- 对照：同一处肌理，牛怎么用 / 羊怎么用 ---------------- */
+/* cn / sn 是两套 CUTS 的 id；sn:null 表示这一格羊缺席 */
+const PK=[
+  {no:'01',k:'头',en:'HEAD',cn:'head',sn:'s_head',
+   note:'<b class="same">同</b>五步一字不差：燎 → 焯 → 卤 → 拆 → 压，脸肉、舌、耳同样是先燎毛再卤透。<b class="diff">异</b>羊头小，拆得出脑、腮、耳，卤透了切片是一碟冬夜下酒的凉菜；牛头大，一半是胶质，非得压过才切得整。'},
+  {no:'02',k:'脖',en:'NECK',cn:'neck',sn:'s_neck',
+   note:'<b class="same">同</b>都是活肉，筋多、肥瘦相间、剁起来不出水。<b class="diff">异</b>牛脖只走一条路——剁碎拌馅，包里做成蒙古馅饼；羊脖两条路：整条下锅手把肉，或者剁馅包成羊肉烧麦。'},
+  {no:'03',k:'上脑 · 肩',en:'CHUCK',cn:'chuck',sn:'s_chuck',
+   note:'<b class="same">同</b>都叫“上脑”，都先冻硬、逆纹片薄、铜锅清汤里七上八下，连蘸料三样都同一碟。<b class="diff">异</b>“上脑”这名字本来是牛的说法，涮肉店里被借去指羊肩——名字比部位走得远。'},
+  {no:'04',k:'外脊 · 背',en:'LOIN',cn:'loin',sn:'s_loin',
+   note:'<b class="same">同</b>都是背最长肌，一条最长、最少动、最嫩。<b class="diff">异</b>牛外脊切成厚片进平底锅，回温、撒盐、两面煎、静置；羊的脊背却整条上席——卸、汆、煮、盘、敬（羊背子·乌查），吃的是排场和礼数，不是嫩度。'},
+  {no:'05',k:'肋',en:'RIB',cn:'rib',sn:'s_rib',
+   note:'<b class="same">同</b>五步同构：修 → 抹 → 烤 → 静 → 上；一层肉一层油，带着骨头，骨边肉最香。<b class="diff">异</b>牛肋排大，得先修掉厚油再慢烤；羊排小，四根并排立着就熟，孜然辣椒直接上。'},
+  {no:'06',k:'腩 · 腹',en:'BRISKET',cn:'brisket',sn:'s_belly',
+   note:'<b class="same">同</b>都是腹肋五花，肥瘦分层，只能慢火炖。<b class="diff">异</b>牛腩加土豆、煸过再炖、最后收汁——用土豆吸油、借酱色提味；羊腩敢清炖，只放盐，靠它自己的油香撑一锅。'},
+  {no:'07',k:'后腿',en:'RUMP',cn:'rump',sn:'s_leg',
+   note:'<b class="same">同</b>米龙、大块瘦肉，纤维粗，都走“腌 → 风干/烤”这条正路。<b class="diff">异</b>牛后腿只风干，切条抹盐挂起来，做成牛肉干；羊后腿还能整条烤羊腿——小畜的腿才够整条上架。'},
+  {no:'08',k:'腱',en:'SHANK',cn:'shank',sn:'s_shank',
+   note:'<b class="same">同</b>都是腿腱子，筋多、胶质足，只能泡透、焯净、卤到入味再焖、凉了切片。<b class="diff">异</b>牛腱切出来是“金钱”纹路；羊小腿细，酱羊腱切薄了一盘凉肉，纹理更密。'},
+  {no:'09',k:'尾',en:'TAIL',cn:'tail',sn:'s_tail',
+   note:'<b class="same">同</b>只是同名，位置相同、用法正好相反。<b class="diff">异</b>牛尾有肉有骨，剁段焯水、煸过再炖成汤；羊尾尾尖是三条肥油，取下来直接上炭火烤，油滴在炭上起火——同一处，一个是汤料，一个是油料。'},
+  {no:'10',k:'乳',en:'UDDER',cn:'udder',sn:null,
+   note:'<b class="same">同</b>只有一边有。<b class="diff">异</b>牛乳在这张桌上走完六道：奶茶、奶豆腐、奶皮子、酸奶、乌日莫、黄油；羊乳在这份数据里是空的——羊也产奶，但都喂了羔子，本数据集未收羊乳菜（见凡例「还差什么」）。'},
+  {no:'11',k:'肚',en:'TRIPE',cn:'tripe',sn:'s_tripe',
+   note:'<b class="same">同</b>四步同构：翻 → 焯 → 炖 → 调；都是瘤胃，都要翻洗干净，都是杂汤。<b class="diff">异</b>牛肚厚，切成条炖得久，牛杂汤里还有心肝肺；羊杂汤把肚、肠、心、肝一锅端，汤更浓，辣子更重。'},
+  {no:'12',k:'骨',en:'BONE',cn:'bone',sn:'s_bone',
+   note:'<b class="same">同</b>脊骨、腿骨都敲得开，骨髓、骨边肉、胶质全靠慢慢熬出来。<b class="diff">异</b>牛骨敲断、浸血水、焯净，清炖到汤色发白；羊脊骨剁段，重料、辣、炖成羊蝎子——一个要喝汤，一个要吃骨头缝里的肉。'},
+  {no:'13',k:'蹄 · 筋',en:'TROTTER',cn:'tendon',sn:'s_hoof',
+   note:'<b class="same">同</b>都是蹄，都是胶原、筋多，都得燎/泡、焯、焖到软，最后收汁挂味。<b class="diff">异</b>牛蹄太大，只取蹄筋，一条一条酱焖；羊蹄小，连皮带筋整个红烧——牛取筋，羊带骨。'}
+];
+
 /* 味觉字表：成席里出现过的所有味觉字 + 预设顺序（颜色与字体见 CSS [data-f=…]） */
 const FLAV_ALL=['鲜','咸','香','奶','酸','甜','辣','麻','热','暖','厚','脆','糯','干','耐饿','耐存'];
 function tableHTML(){
@@ -2042,7 +2125,7 @@ function dietHTML(){
   const cnt=g?`推荐 ${list.filter(d=>d.lv===2).length} · 可以吃 ${list.filter(d=>d.lv===1).length} · 慎食 ${bad.length}`:`共 ${list.length} 道`;
   const cowN=Object.keys(ANIMALS.cow.dish).length, sheepN=Object.keys(ANIMALS.sheep.dish).length;
   return `<div class="sheet-in">
-    <div class="vh"><h2>宜忌</h2><p>谁该吃什么、谁该避开什么；<br/>也可以只按口味挑。</p><span class="vh-r">PL. 05 — DIET</span></div>
+    <div class="vh"><h2>宜忌</h2><p>谁该吃什么、谁该避开什么；<br/>也可以只按口味挑。</p><span class="vh-r">PL. 06 — DIET</span></div>
     <p class="vlead">同一块肉，落到不同人身上是不同的事：健身的人看蛋白和脂肪，孕期的人先问生熟和盐，痛风的人只盯嘌呤。这张表把两套菜——牛 ${cowN} 道、羊 ${sheepN} 道——按 0–3 粗分级排开；分级是我按常见食物成分粗估的，不是检测值，更不是医嘱。</p>
     <div class="diet-sec"><span>人群 · 选一个</span></div>
     <div class="diet-bar">${DIET.map(x=>`<button class="gchip" data-dietg="${x.id}" aria-pressed="${S.diet.g===x.id}"><b>${x.n}</b><span>${x.sub}</span></button>`).join('')}</div>
@@ -2056,6 +2139,63 @@ function dietHTML(){
   </div>`;
 }
 
+
+/* ---------------- 对照页（PK） ---------------- */
+function pkChains(key,cutId){
+  const a=ANIMALS[key];
+  return Object.keys(a.dish).filter(id=>a.dish[id].cut===cutId).map(id=>a.dish[id].steps.map(st=>st.vb).join(' → '));
+}
+function jumpCutAny(key,cutId){
+  if(CUR!==key)applyAnimal(key);
+  if(!CUT[cutId])return;
+  pickCut(cutId);
+}
+function pkHTML(){
+  const cnt=k=>Object.keys(ANIMALS[k].dish).length, ncut=k=>ANIMALS[k].cuts.length;
+  const up=k=>{const st=new Set();ANIMALS[k].table.forEach(t=>t.items.forEach(it=>{if(it.indexOf('s:')<0)st.add(it)}));return st.size;};
+  const cc=cnt('cow'), cs=cnt('sheep'), kc=ncut('cow'), ks=ncut('sheep');
+  const pC=Math.round(up('cow')/cc*100), pS=Math.round(up('sheep')/cs*100);
+  const board=[
+    ['可食部位',kc,ks,'牛多 '+(kc-ks)],
+    ['菜目',cc,cs,'牛多 '+(cc-cs)],
+    ['每部位平均菜数',(cc/kc).toFixed(2),(cs/ks).toFixed(2),'牛高 '+(cc/kc-cs/ks).toFixed(2)],
+    ['上席率',pC+'%',pS+'%','牛高 '+(pC-pS)+' 点'],
+    ['乳食成菜',ANIMALS.cow.hasMilk?6:0,ANIMALS.sheep.hasMilk?6:0,'羊缺一栏'],
+    ['席面',ANIMALS.cow.table.length,ANIMALS.sheep.table.length,'持平']
+  ].map(m=>`<div class="pk-m"><span class="k">${m[0]}</span><div class="v"><b class="c">${m[1]}</b><i>:</i><b class="s">${m[2]}</b></div><em>${m[3]}</em></div>`).join('');
+  const side=(key,cutId)=>{
+    const a=ANIMALS[key]; const c=cutId?a.cuts.find(x=>x.id===cutId):null;
+    if(!c) return `<div class="pk-side none"><div class="pk-none"><b>—</b><span>羊乳 · 本数据集未收</span></div></div>`;
+    const ids=Object.keys(a.dish).filter(id=>a.dish[id].cut===cutId);
+    return `<div class="pk-side ${key}">
+        <button class="pk-cut" data-pkcut="${key}:${cutId}" title="跳到${a.n}身上这一块">
+          <em>${a.n} · ${c.num}</em><b>${c.name}</b><span>${c.alias}</span>
+        </button>
+        <div class="pk-dish">${ids.map(id=>`<button class="chip" data-jump="${id}">${a.dish[id].name}</button>`).join('')}</div>
+        <div class="pk-step">${ids.map(id=>`<span>${ids.length>1?`<em>${a.dish[id].name}</em>`:''}${a.dish[id].steps.map(st=>st.vb).join(' → ')}</span>`).join('')}</div>
+      </div>`;
+  };
+  let sameN=0;
+  const rows=PK.map(p=>{
+    const c=pkChains('cow',p.cn), sh=p.sn?pkChains('sheep',p.sn):null;
+    const same=!!(sh&&c.length===1&&sh.length===1&&c[0]===sh[0]);
+    if(same)sameN++;
+    return `<div class="pk-row">
+      <div class="pk-hd"><span class="no">${p.no}</span><b>${p.k}</b><i>${p.en}</i>${same?'<span class="pk-same">工法同构</span>':''}</div>
+      ${side('cow',p.cn)}
+      <div class="pk-vs${same?' same':''}${p.sn?'':' gap'}"><span>${p.sn?(same?'同':'VS'):'空'}</span></div>
+      ${side('sheep',p.sn)}
+      <p class="pk-note">${p.note}</p>
+    </div>`;
+  }).join('');
+  return `<div class="sheet-in">
+    <div class="vh"><h2>对照</h2><p>同一处肌理，落到牛身上、落到羊身上，<br/>各自被怎么用。</p><span class="vh-r">PL. 05 — VERSUS</span></div>
+    <p class="vlead">牛和羊不是两套各说各的菜单。它们的身体几乎一一对应，做法也大多同构——头卤、上脑涮、肋炭烤、肚炖杂汤、腱卤焖。真正值得看的是对不上的那几格：${PK.length} 组里 ${sameN} 组工法一字不差，差得最远的一组在尾上。左边点部位名跳回牛身，点菜名直接进那道菜。</p>
+    <div class="pk-board">${board}</div>
+    <div class="pk-rows">${rows}</div>
+    <p class="diet-note">口径：部位按两套 <code>CUTS</code> 的解剖对应配成一组（牛 ${kc} 个部位、羊 ${ks} 个，乳这一格羊缺席）；「工法同构」指两边各只有一道菜、且动词序列逐字相同；「上席率」是出现在席面里的菜占该动物全部菜目的比例（牛 ${up('cow')}/${cc}，羊 ${up('sheep')}/${cs}）。数目牛样样多一点，但这不说明谁更好吃——只说明一头牛大到足以按部位分着吃，一只羊小到有的部位得两吃才够一桌。</p>
+  </div>`;
+}
 function guideHTML(){
   return `<div class="sheet-in">
     <div class="vh"><h2>凡例</h2><p>这张网页是怎么做出来的、数据从哪来、还差什么。</p><span class="vh-r">PL. 04 — NOTES</span></div>
@@ -2074,7 +2214,7 @@ function guideHTML(){
           <tr><td>菜 → 草料</td><td>${cn(Object.keys(DISH).length)}道菜共用${cn(FORAGE_IDS.length)}种草料，可双向检索</td></tr>
           <tr><td>菜 → 搭配</td><td>同席出现的菜与配角（炒米、焙子、韭菜花酱……）</td></tr>
           <tr><td>席 → 菜</td><td>五桌席面及其味觉结构</td></tr>
-          <tr><td>菜 → 教程</td><td>成菜卡上的「小红书找教程」打开的是搜索页（关键词在 <code>DISH[].xhs</code>）；换成完整笔记链接就会原样跳转</td></tr><tr><td>菜 → 宜忌</td><td>${ALLD.length} 道菜各有五项 0–3 分级（蛋白 / 脂肪 / 碳水 / 钠 / 嘌呤）与口味标签（奶制品、咸口、酸口、甜口、辣、清淡、汤、主食、炭烤、风干、卤味）；宜忌页按人群规则给出推荐 / 可以吃 / 慎食</td></tr>
+          <tr><td>菜 → 教程</td><td>成菜卡上的「小红书找教程」打开的是搜索页（关键词在 <code>DISH[].xhs</code>）；换成完整笔记链接就会原样跳转</td></tr><tr><td>菜 → 宜忌</td><td>${ALLD.length} 道菜各有五项 0–3 分级（蛋白 / 脂肪 / 碳水 / 钠 / 嘌呤）与口味标签（奶制品、咸口、酸口、甜口、辣、清淡、汤、主食、炭烤、风干、卤味）；宜忌页按人群规则给出推荐 / 可以吃 / 慎食</td></tr><tr><td>部位 → 对照</td><td>${PK.length} 组解剖对应（牛 <code>CUTS_COW</code> ↔ 羊 <code>CUTS_SHEEP</code>，乳这一组羊缺席），每组带一句「同 / 异」解说；「工法同构」是运行时按两边动词序列逐字比较得出的，不是手写标签</td></tr>
         </tbody></table>
         <div class="export"><button class="btn-ghost" data-act="csv" style="margin-top:0">导出关系表 CSV</button><span style="font-size:11.5px;color:var(--muted)">四条关系，可直接导入 Gephi 看二部图</span></div>
         <h3>出处</h3>
@@ -2149,7 +2289,7 @@ function hidePop(){const pop=$('#pop');if(!pop)return;pop.hidden=true;delete pop
 
 /* 事件 */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go],[data-cut],[data-op],[data-dish],[data-forage],[data-filter],[data-act],[data-dietg],[data-pal],[data-jump]');
+  const t=e.target.closest('[data-go],[data-cut],[data-op],[data-dish],[data-forage],[data-filter],[data-act],[data-dietg],[data-pal],[data-jump],[data-pkcut]');
   if(!t){if(!e.target.closest('#pop'))hidePop();return}
   if(t.dataset.go){
     if(t.dataset.go==='body'&&S.view==='body'&&S.cut){stopAuto();hidePop();S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
@@ -2167,6 +2307,7 @@ document.addEventListener('click',e=>{
     else{const i=S.diet.pal.indexOf(v);if(i>=0)S.diet.pal.splice(i,1);else S.diet.pal.push(v)}
     renderSheet('diet');return}
   if(t.dataset.jump){jumpDishAny(t.dataset.jump);return}
+  if(t.dataset.pkcut){const z=t.dataset.pkcut.split(':');jumpCutAny(z[0],z[1]);return}
   if(t.dataset.filter!==undefined&&t.dataset.filter){S.filter=t.dataset.filter;renderSheet('forage');return}
   if(t.dataset.dish){jumpDish(t.dataset.dish);return}
   if(t.dataset.forage){const id=t.dataset.forage,r=t.getBoundingClientRect();
@@ -2179,7 +2320,7 @@ document.addEventListener('keydown',e=>{
   if((e.key==='t'||e.key==='T')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();turnAnimal();return}}
   if(e.key==='Escape'&&S.cut){stopAuto();S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
   if(e.key!=='Enter'&&e.key!==' ')return;
-  const t=e.target.closest('[data-cut],[data-go],[data-op],[data-act],[data-dish],[data-forage],[data-dietg],[data-pal],[data-jump]');
+  const t=e.target.closest('[data-cut],[data-go],[data-op],[data-act],[data-dish],[data-forage],[data-dietg],[data-pal],[data-jump],[data-pkcut]');
   if(t){e.preventDefault();t.click();return}
   if(e.key===' '&&S.dish){const d=DISH[S.dish];if(S.done<d.steps.length){e.preventDefault();doStep(S.done)}}
 });
@@ -2324,7 +2465,7 @@ const ALLD=(()=>{const out=[];['cow','sheep'].forEach(k=>{const a=ANIMALS[k];
 window.ONE_COW={
   get animal(){return CUR},
   get CUTS(){return CUTS}, get DISH(){return DISH}, get TABLE(){return TABLE}, get CUT(){return CUT},
-  ANIMALS, FORAGE, SIDE, csvString, S, jumpDish, pickCut, renderAll, applyAnimal, turnAnimal, NUT, DIET, ALLD, FLAV_ALL, jumpDishAny
+  ANIMALS, FORAGE, SIDE, csvString, S, jumpDish, pickCut, renderAll, applyAnimal, turnAnimal, NUT, DIET, ALLD, FLAV_ALL, PK, jumpDishAny, jumpCutAny
 };
 
 /* 初始化 */
