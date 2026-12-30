@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}iframe{border:0;display:block}</style></head>
+<body><script>
+(async function(){
+  const p=new URLSearchParams(location.search);
+  const html=await (await fetch('../index.html')).text();
+  const f=document.createElement('iframe');
+  f.style.width=(p.get('w')||1440)+'px'; f.style.height=(p.get('h')||900)+'px';
+  document.body.appendChild(f);
+  const d=f.contentDocument; d.open(); d.write(html.replace('<head>','<head><base href="../">')); d.close();
+  await new Promise(r=>setTimeout(r,250));
+  const w=f.contentWindow, doc=w.document;
+  const st=doc.createElement('style');
+  st.textContent=`#gCow .region{fill:rgba(190,80,40,.28)!important;stroke:rgba(255,250,238,.95)!important;stroke-width:1.6!important;stroke-dasharray:6 5!important}`;
+  doc.head.appendChild(st);
+  document.title='ready';
+})();
+</script></body></html>
