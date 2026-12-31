@@ -275,6 +275,7 @@ button:disabled{cursor:default}
 .chip.side{border-style:solid;border-color:#C6D1B0;background:#F1F4E8;color:#46553B;cursor:pointer}
 .chip.side:hover{border-color:#7E9268;background:#E9EFDD;color:#2F3D26}
 .chip.now{border-color:var(--grass);color:var(--grass);background:var(--grass-2)}
+.chip-an{font-size:10.5px;color:var(--muted);letter-spacing:.04em;margin-right:4px}
 
 .dish{margin-top:18px;border-top:1.5px solid var(--ink);padding-top:13px;animation:fadeUp .5s cubic-bezier(.2,.75,.25,1) both}
 .dish-k{font-family:var(--f-m);font-size:10.5px;letter-spacing:.16em;color:var(--rust)}
@@ -345,9 +346,9 @@ button:disabled{cursor:default}
 /* ---------- sheet views ---------- */
 .sheet{position:absolute;inset:0;background:var(--paper-3);overflow-y:auto;padding:32px 44px 90px;display:none}
 .sheet-in{max-width:1100px;margin:0 auto}
-[data-view="forage"] .sheet,[data-view="table"] .sheet,[data-view="pk"] .sheet,[data-view="diet"] .sheet,[data-view="guide"] .sheet{display:block}
-[data-view="forage"] .main,[data-view="table"] .main,[data-view="pk"] .main,[data-view="diet"] .main,[data-view="guide"] .main{display:none}
-[data-view="forage"] .rail,[data-view="table"] .rail,[data-view="pk"] .rail,[data-view="diet"] .rail,[data-view="guide"] .rail{display:none}
+[data-view="forage"] .sheet,[data-view="table"] .sheet,[data-view="pk"] .sheet,[data-view="diet"] .sheet,[data-view="origin"] .sheet,[data-view="guide"] .sheet{display:block}
+[data-view="forage"] .main,[data-view="table"] .main,[data-view="pk"] .main,[data-view="diet"] .main,[data-view="origin"] .main,[data-view="guide"] .main{display:none}
+[data-view="forage"] .rail,[data-view="table"] .rail,[data-view="pk"] .rail,[data-view="diet"] .rail,[data-view="origin"] .rail,[data-view="guide"] .rail{display:none}
 .vh{display:flex;align-items:baseline;gap:18px;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
 .vh h2{margin:0;font-family:var(--f-d);font-size:29px;font-weight:700;letter-spacing:.06em}
 .vh p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
@@ -559,6 +560,42 @@ button:disabled{cursor:default}
 .pill[data-p="organ"]{color:#6B4A3A;border-color:#D3B6AA;background:#F7ECE6}
 .diet-empty{font-family:var(--f-d);font-size:14.5px;line-height:1.8;color:var(--muted);margin:4px 0 0;padding:14px 16px;border:1px solid var(--rule);max-width:830px;background:rgba(251,248,240,.5)}
 .diet-note{font-size:11.5px;color:var(--muted);line-height:1.8;margin:22px 0 0;max-width:830px}
+/* 来处（地图） */
+.owrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.9fr);gap:26px;margin-top:20px;align-items:start}
+.omap{background:var(--paper-3);border:1px solid var(--rule-2);border-radius:3px;padding:8px 6px 2px}
+.omap svg{display:block;width:100%;height:auto}
+.oreg{fill:#F2E7D1;stroke:var(--ink);stroke-width:1.05;stroke-linejoin:round;cursor:pointer;transition:fill .16s}
+.oreg:nth-of-type(even){fill:#ECDFC5}
+.oreg:hover{fill:#E7D5B2}
+.oreg.on{fill:rgba(184,84,44,.24);stroke:var(--rust);stroke-width:1.8}
+.omk{cursor:pointer}
+.omk circle{fill:var(--rust);stroke:#FBF5E7;stroke-width:1.6}
+.omk text{fill:#FFF7E8;font-family:var(--f-m);font-size:12px;text-anchor:middle;pointer-events:none;letter-spacing:.02em}
+.omk.on circle{fill:var(--ink)}
+.omap-k{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-m);font-size:10.5px;letter-spacing:.05em;color:var(--faint);padding:4px 9px 8px}
+.oleg{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.oleg li{border-bottom:1px solid var(--rule-2)}
+.oleg li.on{background:rgba(184,84,44,.1)}
+.oleg button{display:grid;grid-template-columns:26px 1fr;gap:9px;width:100%;align-items:baseline;background:none;border:0;padding:8px 4px;text-align:left;cursor:pointer;color:var(--ink-2)}
+.oleg button:hover{background:rgba(31,28,21,.035)}
+.oleg .ol-n{font-family:var(--f-m);font-size:10.5px;color:var(--faint)}
+.oleg .ol-t b{display:block;font-family:var(--f-d);font-size:15.5px;font-weight:600;letter-spacing:.03em;line-height:1.35}
+.oleg li.on .ol-t b{color:var(--rust)}
+.oleg .ol-t em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:1px}
+.ocall{margin-top:24px;padding:16px 20px 17px;background:var(--paper-3);border-left:3px solid var(--rust);max-width:900px}
+.ocall h3{margin:0 0 8px;font-family:var(--f-d);font-size:17px;font-weight:700;letter-spacing:.05em}
+.ocall p{font-size:13px;line-height:1.95;color:var(--ink-2);margin:8px 0 0;text-wrap:pretty}
+.odet{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;margin-top:22px;padding-top:14px;border-top:1.5px solid var(--ink)}
+.odet-k{font-family:var(--f-m);font-size:10.5px;letter-spacing:.14em;color:var(--faint)}
+.odet-n{font-family:var(--f-d);font-size:30px;font-weight:700;letter-spacing:.05em;line-height:1.2;margin:5px 0 3px}
+.odet-n span{font-family:var(--f-m);font-size:10.5px;font-weight:400;letter-spacing:.1em;color:var(--muted);margin-left:9px}
+.odet-b{font-family:var(--f-d);font-size:17px;color:var(--rust);letter-spacing:.02em;margin-top:9px}
+.odet-m{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+.odet-r p{font-size:13.5px;line-height:1.95;color:var(--ink-2);margin:0;text-wrap:pretty}
+.odet-c{margin-top:15px}
+.onote{font-size:11.5px;color:var(--muted);line-height:1.85;margin:26px 0 0;max-width:900px}
+@media (max-width:900px){.owrap,.odet{grid-template-columns:1fr}}
+
 @media (max-width:900px){
   .dgrid{grid-template-columns:1fr}
   .dsk img{width:76px;height:57px}
@@ -606,6 +643,7 @@ button:disabled{cursor:default}
       <button data-go="table" aria-selected="false">成席</button>
       <button data-go="pk" aria-selected="false">对照</button>
       <button data-go="diet" aria-selected="false">宜忌</button>
+      <button data-go="origin" aria-selected="false">来处</button>
       <button data-go="guide" aria-selected="false">凡例</button>
     </nav>
   </header>
@@ -1282,7 +1320,7 @@ const TABLE_COW=[
    ============================================================ */
 const XHS=kw=>/^https?:\/\//.test(kw)?kw:'https://www.xiaohongshu.com/search_result/?keyword='+encodeURIComponent(kw)+'&source=web_search_result_notes';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const S={view:'body',cut:null,dish:null,side:null,step:0,done:0,filter:'all',diet:{g:null,pal:[]}};
+const S={view:'body',cut:null,dish:null,side:null,step:0,done:0,filter:'all',diet:{g:null,pal:[]},origin:null};
 let autoTimer=null;
 
 const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -2105,7 +2143,7 @@ function cutHTML(){
       <div class="dish-name">${d.name}</div>
       <div class="dish-mn">${d.mn}</div>
       <a class="xhs" href="${XHS(d.xhs)}" target="_blank" rel="noopener noreferrer"><b>小红书找教程 ↗</b><span>${d.xhs}</span></a>
-      <figure class="dish-pic"><img src="assets/dishes/${S.dish}.jpg" alt="${d.name}"><figcaption><span>图 · ${d.name}</span><i>示意照片 · Pexels 授权</i></figcaption></figure>
+      <figure class="dish-pic"><img src="assets/dishes/${S.dish}.jpg" alt="${d.name}"><figcaption><span>图 · ${d.name}</span><i>实拍 · 来源见 CREDITS</i></figcaption></figure>
       <p class="dish-note">${d.blurb}</p>
       <div class="chain"><b>${d.forage.length?d.forage.map(forageName).join(' · '):'草 · 水 · 时间'}</b><i>→</i><b>${c.name}</b><i>→</i>${d.steps.map(s=>s.vb).join('·')}<i>→</i><b>${d.name}</b></div>
       <button class="btn-ghost" data-act="again">换一个部位</button>
@@ -2160,7 +2198,7 @@ function sideHTML(){
   const card=`<div class="dish">
       <div class="dish-k">做成 · ${d.tag}</div>
       <div class="dish-name">${d.n}</div>
-      <figure class="dish-pic"><img src="${d.photo}" alt="${d.n}"><figcaption><span>图 · ${d.n}</span><i>示意照片 · Pexels 授权</i></figcaption></figure>
+      <figure class="dish-pic"><img src="${d.photo}" alt="${d.n}"><figcaption><span>图 · ${d.n}</span><i>实拍 · 来源见 CREDITS</i></figcaption></figure>
       <p class="dish-note">${d.blurb}</p>
       <div class="chain"><span>${d.steps.map(s=>s.vb).join('·')}</span><i>→</i><b>${d.n}</b></div>
       ${used.length?`<div class="sec-k" style="margin-top:14px">配过的菜 <i>PAIRS</i></div><div class="chips">`+used.map(u=>`<button class="chip" data-jump="${u.id}">${u.a==='cow'?'牛':'羊'} · ${u.n}</button>`).join('')+`</div>`:''}
@@ -2284,6 +2322,7 @@ function renderSheet(v){
   else if(v==='table')sh.innerHTML=tableHTML();
   else if(v==='pk')sh.innerHTML=pkHTML();
   else if(v==='diet')sh.innerHTML=dietHTML();
+  else if(v==='origin')sh.innerHTML=originHTML();
   else sh.innerHTML=guideHTML();
   sh.scrollTop=0;
 }
@@ -2455,6 +2494,123 @@ function pkHTML(){
     <p class="diet-note">口径：部位按两套 <code>CUTS</code> 的解剖对应配成一组（牛 ${kc} 个部位、羊 ${ks} 个，乳这一格羊缺席）；「工法同构」指两边各只有一道菜、且动词序列逐字相同；「上席率」是出现在席面里的菜占该动物全部菜目的比例（牛 ${up('cow')}/${cc}，羊 ${up('sheep')}/${cs}）。数目牛样样多一点，但这不说明谁更好吃——只说明一头牛大到足以按部位分着吃，一只羊小到有的部位得两吃才够一桌。</p>
   </div>`;
 }
+/* ---------------- 来处：内蒙古十二个盟市，牛羊与吃法各不相同 ---------------- */
+/* 左：地图（盟市轮廓取自 DataV 行政区划边界 adcode 150000，投影后简化）；右：盟市清单；下：选中那块牛羊的来处与上桌的菜 */
+const NMG_GEO=[
+  {id:'150100',n:'呼和浩特',cx:500,cy:429,d:'M486 446L492 451L495 455L495 459L493 465L495 467L500 467L503 469L506 468L507 462L515 447L513 441L509 437L510 437L509 435L511 434L510 431L512 428L511 424L509 424L509 421L505 419L504 415L502 413L493 413L490 415L479 410L474 414L477 418L477 426L479 426L478 429L480 430L480 436L482 436L481 438L487 443L487 445L486 446Z'},
+  {id:'150200',n:'包头',cx:458,cy:434,d:'M495 413L494 411L495 406L493 402L486 397L480 385L479 376L472 368L469 366L447 376L451 386L445 395L449 407L454 407L453 409L455 413L453 414L455 418L454 422L457 423L459 427L457 431L450 431L448 433L449 439L452 437L455 440L459 438L465 439L466 438L477 446L484 447L487 445L487 443L481 438L482 436L480 436L480 430L478 429L479 426L477 426L477 418L474 414L479 410L490 415L495 413Z'},
+  {id:'150300',n:'乌海',cx:388,cy:466,d:'M386 460L387 466L384 469L383 472L386 474L389 484L393 487L395 479L393 481L391 478L391 473L389 462L391 458L387 462L386 460Z'},
+  {id:'150400',n:'赤峰',cx:669,cy:382,d:'M714 382L707 373L703 362L703 358L701 356L711 345L703 346L707 344L716 337L712 332L709 324L711 322L708 318L704 317L698 305L692 298L688 296L685 290L682 286L678 285L678 291L675 288L674 290L675 292L674 293L675 296L672 295L672 297L674 300L672 302L669 302L670 304L669 308L665 311L661 310L656 316L653 315L653 318L652 317L650 319L648 322L645 321L642 325L640 325L639 324L640 322L636 318L629 318L627 320L623 325L625 327L624 333L625 334L619 338L620 342L615 342L615 344L609 350L609 353L616 362L614 371L615 371L616 372L617 371L619 372L621 373L621 378L626 375L633 375L633 374L635 371L639 372L642 370L647 377L648 381L646 383L649 385L650 389L651 390L652 388L654 389L652 390L654 391L653 393L655 395L654 398L651 397L650 399L652 404L654 404L653 408L656 413L659 411L664 412L666 411L668 413L675 414L677 412L677 410L680 408L679 405L680 405L677 402L677 397L679 388L676 384L682 378L683 379L683 381L685 383L690 384L690 387L694 396L694 400L696 400L696 398L700 394L700 393L704 390L704 387L714 382Z'},
+  {id:'150500',n:'通辽',cx:746,cy:338,d:'M714 382L718 382L725 375L731 374L733 376L737 373L740 368L744 368L744 367L749 368L750 366L748 365L748 363L757 365L759 367L760 365L764 366L768 363L767 363L767 360L769 358L774 357L776 358L779 346L777 346L774 344L773 345L770 342L770 340L773 340L773 339L775 339L775 337L772 326L771 325L772 320L766 314L766 309L757 313L755 316L751 318L743 317L735 311L726 300L726 298L717 293L715 289L716 287L706 281L705 278L697 274L693 274L693 277L691 277L691 275L683 272L682 275L677 278L676 283L678 285L682 286L685 290L688 296L692 298L698 305L704 317L708 318L711 322L709 324L712 332L716 337L707 344L703 346L711 345L701 356L703 358L703 362L707 373L714 382Z'},
+  {id:'150600',n:'鄂尔多斯',cx:461,cy:461,d:'M391 486L391 490L385 497L383 508L380 510L382 512L391 516L397 515L402 521L402 522L415 527L416 531L418 533L421 531L433 531L434 519L437 523L440 520L440 518L437 514L440 507L445 500L446 501L447 500L446 498L449 495L453 493L454 489L458 484L460 485L459 483L461 482L459 480L459 479L462 481L467 479L465 473L471 478L472 476L474 476L476 479L478 479L482 471L488 469L488 471L486 473L487 476L489 474L493 474L495 472L495 466L493 465L495 459L495 455L492 451L487 447L477 446L466 438L465 439L459 438L455 440L452 437L449 439L448 441L440 438L433 438L433 436L429 434L428 432L419 427L410 427L408 431L406 430L401 435L399 434L397 437L396 437L396 443L386 454L387 462L391 458L389 462L391 473L391 478L393 481L395 479L394 486L391 486Z'},
+  {id:'150700',n:'呼伦贝尔',cx:688,cy:156,d:'M749 217L742 222L734 219L732 220L732 222L727 222L722 224L719 223L716 225L708 220L708 218L710 216L707 212L707 210L704 210L699 207L694 210L691 209L688 214L681 217L678 214L679 212L674 210L673 206L665 203L660 196L657 195L643 195L633 207L626 201L619 199L611 201L607 200L599 206L591 198L590 190L597 187L596 179L602 169L602 167L617 135L625 140L635 142L643 146L644 144L649 143L652 139L656 137L656 136L658 136L660 133L672 131L678 125L679 120L678 119L675 119L674 117L676 115L677 111L682 106L682 102L688 95L688 91L689 91L689 89L693 85L696 76L697 76L705 69L709 68L712 60L711 57L708 55L710 48L703 45L695 46L694 40L700 37L713 25L712 24L715 23L722 24L728 22L732 25L732 27L735 31L730 39L721 46L731 51L733 55L736 56L738 56L744 49L750 53L751 56L758 57L757 61L754 61L754 63L757 66L756 69L760 80L759 82L763 88L770 90L778 88L779 85L784 88L792 87L795 89L797 86L800 87L804 85L806 86L808 82L810 81L812 77L817 78L825 87L827 91L829 91L829 93L832 94L834 97L832 102L831 101L829 106L827 106L828 108L828 112L822 116L823 117L821 117L820 123L817 125L818 126L815 127L817 129L814 132L815 135L813 136L814 141L812 142L814 144L815 148L814 157L812 159L807 157L805 159L805 162L798 177L798 183L799 186L798 191L796 193L797 190L796 189L793 184L793 179L792 178L775 195L770 197L767 203L753 210L749 217Z'},
+  {id:'150800',n:'巴彦淖尔',cx:402,cy:431,d:'M389 450L396 443L396 437L397 437L399 434L401 435L406 430L408 431L410 427L419 427L428 432L429 434L433 436L433 438L440 438L448 441L448 433L450 431L457 431L459 427L457 423L454 422L455 418L453 414L455 413L453 409L454 407L449 407L445 395L451 386L448 377L439 376L435 378L421 376L414 377L405 377L403 376L398 379L383 383L351 399L351 410L355 424L362 429L373 433L376 436L380 437L380 440L375 438L374 439L377 444L380 445L383 443L388 443L385 447L386 449L389 450Z'},
+  {id:'150900',n:'乌兰察布',cx:534,cy:422,d:'M515 447L519 446L525 450L528 449L529 445L532 443L537 442L538 445L540 445L544 444L550 439L551 441L556 438L556 433L557 432L555 428L556 425L550 420L555 415L552 413L553 410L551 410L555 406L560 406L560 403L559 397L562 392L566 391L565 389L566 387L572 387L573 384L570 384L570 382L568 381L564 384L565 387L563 387L561 384L560 386L557 386L557 391L553 392L552 389L548 388L548 386L540 386L535 391L535 392L533 393L528 387L525 386L523 380L517 378L509 372L502 358L496 352L494 352L490 349L488 346L485 347L476 360L469 366L479 376L480 385L486 397L493 402L495 406L494 411L495 413L502 413L504 415L505 419L509 421L509 424L511 424L512 429L510 431L511 433L509 435L510 437L509 437L513 441L515 447Z'},
+  {id:'152200',n:'兴安',cx:741,cy:258,d:'M746 317L746 310L743 307L742 304L743 302L742 302L744 300L742 300L741 296L742 288L745 286L745 284L743 283L743 279L740 276L739 270L733 270L731 269L735 265L734 261L736 260L741 262L746 267L748 265L748 263L750 263L751 267L753 266L755 270L757 270L758 268L757 266L759 263L758 258L765 256L767 252L763 246L763 242L765 240L768 241L769 239L777 238L777 232L775 234L775 229L773 230L770 228L772 230L772 233L768 233L767 236L763 237L761 234L760 229L758 230L758 229L759 226L754 224L749 217L742 222L734 219L732 220L732 222L727 222L722 224L719 223L716 225L708 220L708 218L710 216L707 212L707 210L704 210L699 207L694 210L691 209L688 214L681 217L683 220L687 222L690 231L692 231L691 247L693 247L690 248L690 253L691 254L689 266L686 271L683 272L691 275L691 277L693 277L693 274L697 274L705 278L706 281L716 287L715 289L717 293L726 298L726 300L736 312L740 316L746 317Z'},
+  {id:'152500',n:'锡林郭勒',cx:603,cy:327,d:'M573 386L576 395L574 397L575 401L574 403L580 403L582 404L584 403L586 403L586 400L597 393L599 392L601 398L603 398L603 395L605 395L608 390L610 391L611 392L612 391L615 393L621 390L621 387L619 384L622 384L622 383L621 373L619 372L617 371L616 372L615 371L614 371L616 362L609 353L609 350L615 344L615 342L620 342L619 338L625 334L624 333L625 327L623 325L627 320L629 318L636 318L640 322L639 324L642 325L645 321L650 321L650 319L652 317L653 318L653 315L656 316L661 310L665 311L669 308L670 304L669 302L672 302L674 300L672 297L672 295L675 296L674 293L675 292L674 290L675 288L677 290L679 290L677 287L678 285L676 283L677 278L682 275L683 272L686 271L689 266L691 254L690 253L690 248L693 247L691 247L692 241L691 239L689 239L686 241L685 240L683 240L679 241L673 240L670 236L668 237L668 235L667 235L665 238L654 236L645 241L643 243L640 244L638 241L634 242L634 243L632 249L620 248L614 251L607 262L607 268L605 271L601 271L594 278L586 280L577 281L572 279L567 280L565 286L557 294L552 296L546 301L528 298L522 295L518 291L508 290L502 294L494 314L500 324L505 327L507 334L507 335L503 336L498 342L495 342L488 346L490 349L494 352L496 352L502 358L509 372L517 378L523 380L525 386L528 387L533 393L535 392L535 391L540 386L548 386L548 388L552 389L553 392L556 392L557 391L557 386L560 386L561 384L565 387L565 385L564 384L568 381L570 382L570 384L573 384L573 386Z'},
+  {id:'152900',n:'阿拉善',cx:362,cy:493,d:'M351 399L346 404L344 402L335 401L335 395L320 397L309 394L293 386L287 386L278 383L272 374L250 369L237 368L236 370L229 369L218 372L188 369L164 365L180 402L175 407L175 409L183 420L191 426L192 437L198 433L197 431L199 430L202 436L202 433L206 430L209 434L211 431L211 428L220 428L222 425L232 427L235 432L236 435L234 438L234 446L230 449L227 455L217 459L226 460L228 462L236 466L237 471L241 472L241 475L249 475L249 487L252 488L252 490L258 487L258 490L259 493L261 493L261 495L266 497L267 499L269 498L271 499L278 492L272 485L287 480L290 482L300 485L307 477L319 473L325 474L324 478L327 483L327 488L324 491L319 500L309 507L312 515L308 518L308 521L309 525L315 528L327 540L332 538L332 536L346 534L353 530L360 530L360 528L363 527L365 520L364 517L366 511L365 509L366 500L367 495L369 492L368 491L370 489L372 483L375 484L376 483L375 479L381 479L383 476L386 476L383 470L387 466L386 454L389 449L386 449L385 447L388 443L383 443L380 445L377 444L374 439L375 438L380 440L380 437L376 436L373 433L362 429L355 424L351 410L351 399Z'},
+];
+const ORIGIN=[
+ {id:'150100',no:'01',n:'呼和浩特市',s:'归化城',en:'HOHHOT',mark:'归化城 · 旧城 · 城郊奶食',
+  breeds:'归化城烧麦 · 奶食',
+  note:'清代归化城（今呼和浩特旧城）的茶馆“捎带着卖”的点心，烧麦本名“捎卖”：河套雪花粉擀皮，羔羊后腿肉配大葱、胡麻油，一笼烧麦配一壶砖茶。城郊与达茂来的奶食——奶豆腐、奶皮子、乌日莫——是牧区那套做法搬进了城。',
+  list:['m_shaomai','milk','curd','naipi','wurimo','tarag','s:beizi','s:zhuangcha']},
+ {id:'150200',no:'02',n:'包头市',s:'草原鹿城',en:'BAOTOU',mark:'达尔罕茂明安（达茂）· 昆都仑',
+  breeds:'达茂羊 · 铜锅涮肉',
+  note:'北边的达尔罕茂明安联合旗是牧区，那里的羊肉在本地人口碑很高。1999 年“小肥羊”在包头开出第一家店，把“不蘸小料涮羊肉”做成了连锁：清汤锅、后腿肉、一碟走远的麻酱。',
+  list:['hotpot','m_hotpot','braise']},
+ {id:'150300',no:'03',n:'乌海市',s:'沙与湖',en:'WUHAI',mark:'乌海湖 · 乌兰布和沙漠边',
+  breeds:'乌海葡萄 · 城在沙边',
+  note:'黄河拐进城市，城就贴着乌兰布和沙漠。北纬 39 度、昼夜温差大、沙壤土，乌海葡萄是国家地理标志产品。牛羊多从鄂尔多斯、阿拉善来——本数据集没有收这一带的独有做法。',
+  list:[]},
+ {id:'150400',no:'04',n:'赤峰市',s:'昭乌达',en:'CHIFENG',mark:'昭乌达 · 克什克腾 · 达里诺尔',
+  breeds:'昭乌达肉羊',
+  note:'北纬 42–45 度，是内蒙古高原向辽河平原的过渡带。昭乌达肉羊是我国第一个草原型肉羊新品种，也是国家地理标志农产品；克什克腾的达里诺尔湖边，羊群就在湖畔草场上放。',
+  list:['m_stew','m_offal','m_hand','m_shank']},
+ {id:'150500',no:'05',n:'通辽市',s:'科尔沁',en:'TONGLIAO',mark:'科尔沁草原',
+  breeds:'科尔沁牛',
+  note:'科尔沁草原上水草好，草原、耕地、森林、湖泊相间。科尔沁牛是乳肉兼用型品种，2016 年列入农产品地理标志登记；能放一年不坏的风干牛肉干，就是打这儿走出去的。',
+  list:['borts','pie','braise','stew']},
+ {id:'150600',no:'06',n:'鄂尔多斯市',s:'阿尔巴斯',en:'ORDOS',mark:'鄂托克旗 · 阿尔巴斯',
+  breeds:'阿尔巴斯白绒山羊',
+  note:'鄂托克旗的阿尔巴斯绒山羊，绒细、肉也细；“鄂托克阿尔巴斯山羊肉”是农产品地理标志，2020 年列入中欧地理标志协定互认清单。同一只羊，绒卖到外地，肉留在锅里的做法是手把肉、羊背子。',
+  list:['m_hand','m_saddle','m_stew','m_dried']},
+ {id:'150700',no:'07',n:'呼伦贝尔市',s:'三河',en:'HULUNBUIR',mark:'额尔古纳河畔 · 三河地区',
+  breeds:'三河牛 · 呼伦贝尔羊',
+  note:'三河牛在额尔古纳河畔的三河地区育成，1986 年被命名为“内蒙古三河牛”，乳肉兼用，九成以上就在呼伦贝尔。往东是大兴安岭的林子，往西是草原——这里的羊肉常被说有股“奶香味”。',
+  list:['m_hand','milk','curd','s:chaomi']},
+ {id:'150800',no:'08',n:'巴彦淖尔市',s:'河套',en:'BAYANNUR',mark:'河套平原 · 阴山南 · 黄河灌区',
+  breeds:'河套小麦 · 河套雪花粉',
+  note:'“天赋河套”。巴彦淖尔小麦是国家地理标志商标，磨出的雪花粉是烧麦皮、馅饼皮的上料；河套平原在阴山以南、靠黄河灌溉——这桌面上“面食”的那一半，多半从这儿来。',
+  list:['pie','m_shaomai','s:beizi','s:youmian']},
+ {id:'150900',no:'09',n:'乌兰察布市',s:'薯都',en:'ULANQAB',mark:'四子王旗 · 阴山北麓旱地',
+  breeds:'四子王旗羊 · 乌兰察布马铃薯',
+  note:'阴山北麓，旱地多，马铃薯最出名（“中国薯都”，2024 年的中国马铃薯大会就在这儿开）。四子王旗的羊吃沙葱、野韭、冷蒿，本地做法叫“焖把炖”——土豆和羊肉一锅炖到脱骨。',
+  list:['stew','s:youmian','s:beizi']},
+ {id:'152200',no:'10',n:'兴安盟',s:'阿尔山',en:'HINGGAN',mark:'阿尔山 · 洮儿河 · 大兴安岭东麓',
+  breeds:'兴安盟大米 · 科尔沁草原的牛羊',
+  note:'大兴安岭东麓，林子、草场、稻田交错。兴安盟大米是这几年叫得响的农业品牌；牛羊多从科尔沁草原来，做法也和通辽一脉——馅饼、炖肉、奶茶。',
+  list:['pie','stew','s:chaomi']},
+ {id:'152500',no:'11',n:'锡林郭勒盟',s:'乌珠穆沁',en:'XILINGOL',mark:'乌珠穆沁 · 苏尼特 · 察哈尔',
+  breeds:'乌珠穆沁羊 · 苏尼特羊 · 察哈尔羊',
+  note:'典型草原。乌珠穆沁羊出在东、西乌珠穆沁旗，2014 年列入国家地理标志保护产品名录；苏尼特羊被叫作“肉中人参”，苏尼特草原上长麻黄、甘草、柴胡、冷蒿、沙葱——羊吃的是这些。察哈尔羊是盟南部培育的肉毛兼用品种，2014 年审定命名。',
+  list:['m_hand','m_saddle','m_dried','milk','curd','naipi','tarag','wurimo','s:chaomi']},
+ {id:'152900',no:'12',n:'阿拉善盟',s:'大漠',en:'ALXA',mark:'巴丹吉林 · 额济纳 · 戈壁',
+  breeds:'阿拉善白绒山羊 · 双峰驼',
+  note:'内蒙古最西头，戈壁和沙漠多。阿拉善白绒山羊是地理标志产品（左旗、右旗、额济纳旗），阿拉善双峰驼也是这里的名物；驼肉、驼奶本数据集未收。',
+  list:['m_dried','m_hand']}
+];
+const OMAP_KEY='152500';
+function originChip(k){
+  if(k.indexOf('s:')===0){const id=k.slice(2);return `<button class="chip side" data-side="${sideKey(id)}">${SIDE[id]}</button>`;}
+  const d=ALLD.find(x=>x.id===k);return d?`<button class="chip" data-jump="${k}"><span class="chip-an">${d.an}</span>${d.name}</button>`:'';
+}
+function originDetail(id){
+  const o=ORIGIN.find(x=>x.id===id)||ORIGIN[10];
+  return `<div class="odet-l">
+      <div class="odet-k">${o.no} / 12 · ${o.en}</div>
+      <div class="odet-n">${o.n}<span>${o.s}</span></div>
+      <div class="odet-b">${o.breeds}</div>
+      <div class="odet-m">${o.mark}</div>
+    </div>
+    <div class="odet-r">
+      <p>${o.note}</p>
+      <div class="odet-c"><div class="sec-k" style="margin-top:0">这一带上桌的菜 <i>AT THE TABLE</i></div>
+        <div class="chips">${o.list.length?o.list.map(originChip).join(''):'<span style="font-size:12px;color:var(--muted)">本数据集未收这一带的独有做法</span>'}</div></div>
+    </div>`;
+}
+function originHTML(){
+  const sel=S.origin||OMAP_KEY;
+  const regs=NMG_GEO.map(g=>`<path class="oreg${g.id===sel?' on':''}" data-origin="${g.id}" d="${g.d}"><title>${g.n}</title></path>`).join('');
+  const mks=NMG_GEO.map((g,i)=>{const on=g.id===sel;return `<g class="omk${on?' on':''}" data-origin="${g.id}"><circle cx="${g.cx}" cy="${g.cy}" r="${on?12.6:10}"/><text x="${g.cx}" y="${g.cy+4}">${String(i+1).padStart(2,'0')}</text></g>`}).join('');
+  const leg=ORIGIN.map(o=>`<li class="${o.id===sel?'on':''}" data-origin="${o.id}"><button data-origin="${o.id}"><span class="ol-n">${o.no}</span><span class="ol-t"><b>${o.n}</b><em>${o.breeds}</em></span></button></li>`).join('');
+  return `<div class="sheet-in">
+    <div class="vh"><h2>来处</h2><p>同一片草原，东头到西头两千多公里——<br/>牛羊不是一个品种，吃法也不是一种。</p><span class="vh-r">PL. 07 — ORIGIN</span></div>
+    <p class="vlead">一一八万平方公里的内蒙古，从东头的呼伦贝尔到西头的阿拉善，横跨近三十个经度。草原、林缘、旱地、河套、戈壁，草不一样、水不一样，养出的牛羊就不一样；桌上哪块面配哪块肉、哪一撮盐，也跟着地方走。下面这张图按盟市分成十二块：点一块，看这一带养什么、为什么好、上桌是哪几道菜。</p>
+    <div class="owrap">
+      <div class="omap">${`<svg viewBox="152 10 694 542" role="img" aria-label="内蒙古自治区十二个盟市地图">`}${regs}${mks}</svg>
+        <div class="omap-k"><span>内蒙古自治区 · 12 个盟市（含 2 个盟）</span><span>轮廓：DataV 行政区划边界 · 简化示意</span></div>
+      </div>
+      <ol class="oleg">${leg}</ol>
+    </div>
+    <div class="odet" id="odet">${originDetail(sel)}</div>
+    <div class="ocall">
+      <h3>那哪里最好吃？</h3>
+      <p>看地图：锡林郭勒是内蒙古羊的“扛把子”，乌珠穆沁羊、苏尼特羊两个国家地理标志都在那儿（“肉中人参”说的是苏尼特羊肉）；鄂尔多斯鄂托克旗的阿尔巴斯山羊，绒和肉都出名（中欧互认的地理标志）；再往东，通辽的科尔沁牛 2016 年登记为农产品地理标志，赤峰的昭乌达肉羊是我国第一个草原型肉羊新品种，呼伦贝尔的三河牛是 1986 年命名的乳肉兼用品种。乌兰察布四子王旗、包头达茂旗的羊，则更多出现在本地人的推荐里。</p>
+      <p>草原上有句老话：羊吃草，草吃水。同一只羊，草场不同，肉味就不同——苏尼特草原的羊吃的是麻黄、甘草、冷蒿、沙葱，换了草场就换了味。所以“哪里的最好吃”没有标准答案：能落到字面上的，是这些品种与地理标志；落到舌头上的，是你自己那一口。</p>
+    </div>
+    <p class="onote">口径：品种、地理标志与年份出自各级政府、农牧部门与媒体的公开资料（内蒙古自治区农牧厅《内蒙古自治区家畜品种简介》“三河牛”；东乌珠穆沁旗人民政府关于“乌珠穆沁羊肉”地理标志品牌建设；内蒙古新闻网《“肉中人参”苏尼特羊肉》；央广网《通辽好牛肉诞生记》与通辽市农牧局关于“科尔沁牛”地理标志；赤峰市农牧局、新华网关于昭乌达肉羊；内蒙古日报《呼和浩特烧麦：一笼烧麦一座城》；央广网《“天赋河套”》与内蒙古新闻网关于“巴彦淖尔小麦”地理标志商标；鄂尔多斯市农牧局与中欧地理标志协定附录三“鄂托克阿尔巴斯山羊肉”；关于小肥羊 1999 年创立于包头的公开报道；乌海葡萄地理标志相关公告）。地图为示意：盟市轮廓取自阿里云 DataV 行政区划边界（adcode 150000），等距圆柱投影后按 0.9 像素容差简化，只用于标注位置，不作测绘用途。“哪里的最好吃”是民间口碑，不是结论。</p>
+  </div>`;
+}
+function originPick(id){
+  S.origin=id;
+  const root=$('#sheet');
+  if(!root)return;
+  root.querySelectorAll('.oreg').forEach(p=>p.classList.toggle('on',p.dataset.origin===id));
+  root.querySelectorAll('.omk').forEach(g=>{const on=g.dataset.origin===id;g.classList.toggle('on',on);const c=g.querySelector('circle');if(c)c.setAttribute('r',on?12.6:10)});
+  root.querySelectorAll('.oleg li').forEach(li=>li.classList.toggle('on',li.dataset.origin===id));
+  const box=$('#odet'); if(box) box.innerHTML=originDetail(id);
+}
 function guideHTML(){
   return `<div class="sheet-in">
     <div class="vh"><h2>凡例</h2><p>这张网页是怎么做出来的、数据从哪来、还差什么。</p><span class="vh-r">PL. 04 — NOTES</span></div>
@@ -2465,7 +2621,7 @@ function guideHTML(){
         <ol>
           <li><b>物性</b>：生 → 熟 → 藏。每道工序都标着这块肉此刻在哪儿。风干${A().key==='cow'?'牛肉干':'羊肉'}走到“藏”，涮肉停在“熟”——同一${A().key==='cow'?'头牛':'只羊'}身上，时间被分成两种。</li>
           <li><b>草料</b>：把配菜、香料、主食都算作草料，分三格——野生（沙葱、沙棘、口蘑）、栽培（莜麦、糜子、马铃薯）、远来（小麦、孜然、辣椒、砖茶、卤料）。草原的餐桌不是本地的，是几层时间叠起来的。</li>
-          <li><b>共食</b>：席不是菜单，是味觉的分工。奶茶的咸压住腥，沙棘汁的酸截住腻，炒米的脆配奶豆腐的软。</li><li><b>味觉字</b>：成席页把一桌的味觉结构写成四五个字，每个字有自己的颜色与笔画——颜色取那味的实物（鲜=草青、咸=酱、香=炒色、奶=奶皮、酸=沙棘、辣=辣皮、热=炭火、厚=酱膏），笔画也说话（直的细、粗的沉、点线麻、上下点脆、圆角软、拉开间距的耐放）。颜色写在 CSS 的 <code>[data-f=…]</code> 里，加一味只需再加一条。</li>
+          <li><b>共食</b>：席不是菜单，是味觉的分工。奶茶的咸压住腥，沙棘汁的酸截住腻，炒米的脆配奶豆腐的软。</li><li><b>味觉字</b>：成席页把一桌的味觉结构写成四五个字，每个字有自己的颜色与笔画——颜色取那味的实物（鲜=草青、咸=酱、香=炒色、奶=奶皮、酸=沙棘、辣=辣皮、热=炭火、厚=酱膏），笔画也说话（直的细、粗的沉、点线麻、上下点脆、圆角软、拉开间距的耐放）。颜色写在 CSS 的 <code>[data-f=…]</code> 里，加一味只需再加一条。</li><li><b>来处</b>：把十二个盟市摊在一张内蒙古地图上——草场、水、品种不同，牛羊就不同。乌珠穆沁羊、苏尼特羊、科尔沁牛、三河牛、昭乌达肉羊、阿尔巴斯山羊各有各的地理标志，每个地名下面挂着这一带要吃的菜，点着就跳过去。</li>
         </ol>
         <h3>数据</h3>
         <table class="schema"><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody>
@@ -2473,7 +2629,8 @@ function guideHTML(){
           <tr><td>菜 → 草料</td><td>${cn(Object.keys(DISH).length)}道菜共用${cn(FORAGE_IDS.length)}种草料，可双向检索</td></tr>
           <tr><td>菜 → 搭配</td><td>同席出现的菜与配角（炒米、焙子、韭菜花酱……）；配角同样能点开——${Object.keys(SIDED).length} 样小食各有工序与照片（<code>SIDED</code>）</td></tr>
           <tr><td>席 → 菜</td><td>五桌席面及其味觉结构</td></tr>
-          <tr><td>菜 → 教程</td><td>成菜卡上的「小红书找教程」打开的是搜索页（关键词在 <code>DISH[].xhs</code>）；换成完整笔记链接就会原样跳转</td></tr><tr><td>菜 → 宜忌</td><td>${ALLD.length} 道菜各有五项 0–3 分级（蛋白 / 脂肪 / 碳水 / 钠 / 嘌呤）与口味标签（奶制品、咸口、酸口、甜口、辣、清淡、汤、主食、炭烤、风干、卤味）；宜忌页按人群规则给出推荐 / 可以吃 / 慎食</td></tr><tr><td>部位 → 对照</td><td>${PK.length} 组解剖对应（牛 <code>CUTS_COW</code> ↔ 羊 <code>CUTS_SHEEP</code>，乳这一组羊缺席），每组带一句「同 / 异」解说；「工法同构」是运行时按两边动词序列逐字比较得出的，不是手写标签</td></tr>
+          <tr><td>菜 → 教程</td><td>成菜卡上的「小红书找教程」打开的是搜索页（关键词在 <code>DISH[].xhs</code>）；换成完整笔记链接就会原样跳转</td></tr><tr><td>菜 → 宜忌</td><td>${ALLD.length} 道菜各有五项 0–3 分级（蛋白 / 脂肪 / 碳水 / 钠 / 嘌呤）与口味标签（奶制品、咸口、酸口、甜口、辣、清淡、汤、主食、炭烤、风干、卤味）；宜忌页按人群规则给出推荐 / 可以吃 / 慎食</td></tr><tr><td>盟市 → 牛羊 → 菜</td><td>12 个盟市的品种、地理标志与上桌的菜（<code>ORIGIN</code>）；盟市轮廓在 <code>NMG_GEO</code>（DataV 边界投影简化）。来处页里点地图或清单，下面那块就换成那儿的牛羊，菜 chip 可跨动物跳</td></tr>
+          <tr><td>部位 → 对照</td><td>${PK.length} 组解剖对应（牛 <code>CUTS_COW</code> ↔ 羊 <code>CUTS_SHEEP</code>，乳这一组羊缺席），每组带一句「同 / 异」解说；「工法同构」是运行时按两边动词序列逐字比较得出的，不是手写标签</td></tr>
         </tbody></table>
         <div class="export"><button class="btn-ghost" data-act="csv" style="margin-top:0">导出关系表 CSV</button><span style="font-size:11.5px;color:var(--muted)">四条关系，可直接导入 Gephi 看二部图</span></div>
         <h3>出处</h3>
@@ -2492,7 +2649,7 @@ function guideHTML(){
       <div>
         <h3 style="margin-top:0">还差什么</h3>
         <ul class="todo">
-          <li>田野实拍：现在${A().n}体与成菜用的都是 Pexels 免费授权的示意照片（见 CREDITS.md），还缺自己到锡盟拍的一组</li>
+          <li>田野实拍：成菜与小食图已换成真菜实拍（来源逐张记在 CREDITS.md），但都是别人的照片；还缺自己到锡盟拍的一组</li>
           <li>蒙古语词条现在只有六个（勃日乌查、察干伊德、乌兰伊德、苏台茄、胡穆利、胡乳达），转写还需逐一核对</li>
           <li>访谈：找一位会做奶豆腐或馅饼的人，把口述步骤与这里写的对照</li>
           <li>地域变体：同一部位在锡林郭勒与通辽的做法差异</li>
@@ -2500,7 +2657,7 @@ function guideHTML(){
           <li>加一张“${A().one}${A().n}能喂多少人”的换算（出肉率 × 席面人数）</li>
         </ul>
         <h3>图片</h3>
-        <p style="font-size:12.5px">${A().n}体照片与${cn(Object.keys(DISH).length)}张成菜图来自 Pexels，按其免费授权（Pexels License）使用，可自由用于非商业与商业项目，无需署名；此处仍逐张记下原图编号与链接，见仓库里的 CREDITS.md。除${A().n}体照外的成菜图是“示意照片”——拍的是同类做法，不是草原上的那一盘；工序一栏仍是原来的矢量示意图。</p>
+        <p style="font-size:12.5px">${A().n}体照片（<code>assets/cow.jpg</code>、<code>assets/sheep.jpg</code>）来自 Pexels，按其免费授权（Pexels License）使用；成菜图与十张小食图换成了中文网络上的真菜实拍——手把肉拍的就是手把肉，羊背子拍的就是羊背子，奶食、烧麦、焙子也各有各的出处；个别几张（牛骨汤、煎牛排、糖蒜）拍的是同一做法的其他菜系版本。每张的原站点、文章标题与链接都记在仓库的 CREDITS.md 里；本项目是课程作业、非商用，若要公开转载请换成有授权的图。工序一栏仍是站内手写的 SVG 示意图。</p>
         <h3>怎么念</h3>
         <p style="font-size:12.5px">生 → 熟 → 藏 的三角来自列维-斯特劳斯《生食与熟食》（Le Cru et le Cuit, 1964）。把“草料”当作食材的上游来看，是饮食人类学里“食物链”一路的写法。</p>
         <p style="font-size:12.5px">物质文化史一路：Jack Goody《烹饪、菜肴与阶级》讨论“高级菜肴”如何靠远距离贸易形成；西敏司《甜与权力》把糖放进帝国贸易。砖茶进草原，正是同一条线索。</p>
@@ -2548,7 +2705,7 @@ function hidePop(){const pop=$('#pop');if(!pop)return;pop.hidden=true;delete pop
 
 /* 事件 */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go],[data-cut],[data-op],[data-dish],[data-side],[data-forage],[data-filter],[data-act],[data-dietg],[data-pal],[data-jump],[data-pkcut]');
+  const t=e.target.closest('[data-go],[data-cut],[data-op],[data-dish],[data-side],[data-forage],[data-filter],[data-act],[data-dietg],[data-pal],[data-jump],[data-pkcut],[data-origin]');
   if(!t){if(!e.target.closest('#pop'))hidePop();return}
   if(t.dataset.go){
     if(t.dataset.go==='body'&&S.view==='body'&&(S.cut||S.side)){stopAuto();hidePop();S.side=null;S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
@@ -2567,6 +2724,7 @@ document.addEventListener('click',e=>{
     renderSheet('diet');return}
   if(t.dataset.jump){jumpDishAny(t.dataset.jump);return}
   if(t.dataset.pkcut){const z=t.dataset.pkcut.split(':');jumpCutAny(z[0],z[1]);return}
+  if(t.dataset.origin){originPick(t.dataset.origin);return}
   if(t.dataset.filter!==undefined&&t.dataset.filter){S.filter=t.dataset.filter;renderSheet('forage');return}
   if(t.dataset.dish){jumpDish(t.dataset.dish);return}
   if(t.dataset.side){pickSide(t.dataset.side);return}
@@ -2580,7 +2738,7 @@ document.addEventListener('keydown',e=>{
   if((e.key==='t'||e.key==='T')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();turnAnimal();return}}
   if(e.key==='Escape'&&(S.cut||S.side)){stopAuto();S.side=null;S.cut=null;S.dish=null;S.step=0;S.done=0;renderAll();return}
   if(e.key!=='Enter'&&e.key!==' ')return;
-  const t=e.target.closest('[data-cut],[data-go],[data-op],[data-act],[data-dish],[data-side],[data-forage],[data-dietg],[data-pal],[data-jump],[data-pkcut]');
+  const t=e.target.closest('[data-cut],[data-go],[data-op],[data-act],[data-dish],[data-side],[data-forage],[data-dietg],[data-pal],[data-jump],[data-pkcut],[data-origin]');
   if(t){e.preventDefault();t.click();return}
   if(e.key===' '&&(S.dish||S.side)){const d=curWork();if(S.done<d.steps.length){e.preventDefault();doStep(S.done)}}
 });
@@ -2733,7 +2891,7 @@ const ALLD=(()=>{const out=[];['cow','sheep'].forEach(k=>{const a=ANIMALS[k];
 window.ONE_COW={
   get animal(){return CUR},
   get CUTS(){return CUTS}, get DISH(){return DISH}, get TABLE(){return TABLE}, get CUT(){return CUT},
-  ANIMALS, FORAGE, SIDE, SIDED, SIDE_ORDER, SIDE_USED, SIDE_ALIAS, FX, sideUsedIn, csvString, S, jumpDish, pickCut, pickSide, renderAll, applyAnimal, turnAnimal, NUT, DIET, ALLD, FLAV_ALL, PK, jumpDishAny, jumpCutAny
+  ANIMALS, FORAGE, SIDE, SIDED, SIDE_ORDER, SIDE_USED, SIDE_ALIAS, FX, sideUsedIn, csvString, S, jumpDish, pickCut, pickSide, renderAll, applyAnimal, turnAnimal, NUT, DIET, ALLD, FLAV_ALL, PK, ORIGIN, NMG_GEO, OMAP_KEY, originPick, jumpDishAny, jumpCutAny
 };
 
 /* 初始化 */

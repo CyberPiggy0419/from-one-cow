@@ -76,7 +76,7 @@
       }
       log('dishes ok: '+Object.keys(api.DISH).length);
       // 3. views
-      for(const v of ['forage','table','pk','diet','guide','body']){
+      for(const v of ['forage','table','pk','diet','origin','guide','body']){
         q('#nav button[data-go="'+v+'"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
         await sleep(60);
         if(q('#app').dataset.view!==v){log('FAIL view '+v);bad++}
@@ -235,6 +235,27 @@
     if(pchips.length&&pchips.some(c=>c.tagName!=='BUTTON')){log('FAIL pair side chip not button');bad++}
     if(pchips.length){pchips[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(100);
       if(!api.S.side){log('FAIL pair side chip jump');bad++} else log('pair chip -> '+api.S.side);}
+    // 10. 来处：内蒙古地图 + 12 个盟市 + 详情里的菜能跳
+    q('#nav button[data-go="origin"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(140);
+    log('origin: regs '+qa('.oreg').length+' · markers '+qa('.omk').length+' · legend '+qa('.oleg li').length+' · detail '+!!q('#odet'));
+    if(qa('.oreg').length!==12||qa('.omk').length!==12||qa('.oleg li').length!==12){log('FAIL origin parts');bad++}
+    if(api.ORIGIN.length!==12||api.NMG_GEO.length!==12){log('FAIL origin data');bad++}
+    const legO=qa('.oleg li').find(li=>li.dataset.origin==='150700');
+    legO.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(90);
+    if(q('#odet .odet-n').textContent.indexOf('呼伦贝尔')<0){log('FAIL origin pick '+q('#odet .odet-n').textContent);bad++}
+    if(api.S.origin!=='150700'){log('FAIL origin state '+api.S.origin);bad++}
+    const rgO=qa('.oreg').find(p=>p.dataset.origin==='152900');
+    rgO.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(90);
+    if(q('#odet .odet-n').textContent.indexOf('阿拉善')<0||!rgO.classList.contains('on')){log('FAIL origin map click');bad++}
+    const oc=q('#odet .chip[data-jump]')||q('#odet .chip.side');
+    if(!oc){log('FAIL origin chips');bad++}
+    else{oc.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); await sleep(160);
+      if(api.S.view!=='body'||(!api.S.dish&&!api.S.side)){log('FAIL origin chip jump '+api.S.view);bad++}
+      else log('origin chip -> '+(api.S.dish||api.S.side));}
+    for(const o of api.ORIGIN){api.originPick(o.id); await sleep(12);
+      if(!o.n||!o.breeds||!o.note){log('FAIL origin text '+o.id);bad++}
+      if(q('#odet .odet-n').textContent.indexOf(o.n.slice(0,2))<0){log('FAIL origin detail '+o.id);bad++}}
+    log('origin all 12 ok');
     log(bad?('FAIL total '+bad):'DONE');
   }catch(e){ log('FATAL '+e.message+'\n'+(e.stack||'')); }
 })();
