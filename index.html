@@ -419,6 +419,9 @@ button:disabled{cursor:default}
 .srcs{list-style:none;padding:0;margin:0;font-size:12px;line-height:1.7;color:var(--muted)}
 .srcs li{padding:7px 0;border-bottom:1px solid var(--rule-2)}
 .srcs b{display:block;color:var(--ink-2);font-weight:600;font-size:12.5px}
+.srcs a{color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(163,49,31,.35)}
+.srcs a:hover{border-bottom-color:var(--rust);color:#7d2416}
+.srcnote{font-size:11.5px;color:var(--muted);line-height:1.75;margin:10px 0 0}
 .export{display:flex;gap:10px;align-items:center;margin-top:14px}
 .schema{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
 .schema th,.schema td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule-2);vertical-align:top}
@@ -1048,7 +1051,7 @@ const DISH_COW={
       {vb:'上',label:'切件，配沙葱',note:'顺骨切开，撒沙葱段，旁边一盅沙棘汁。',v:'plate',c:'ribs',shade:'char',fx:['dots:#5C7A3F'],pos:.68,state:'熟'},
     ]},
   pie:{cut:'neck',name:'蒙古馅饼',mn:'蒙古勒津 · 薄如铜锣',xhs:'蒙古馅饼 做法',tag:'红食 · 棕食',
-    blurb:'明末蒙古勒津部落定居阜新后创制：荞面为皮，牛羊肉为馅，干烙水煎。今天多换成小麦面——皮换了，草料的来处也换了。',
+    blurb:'阜新一带的蒙古馅饼已有三百多年：荞面为皮，牛羊肉为馅，干烙水煎。今天多换成小麦面——皮换了，草料的来处也换了。',
     forage:['qiaomai','xiaomai','dacong','huma'],pairs:['milk','s:zhuangcha','s:suannai','s:mi'],
     steps:[
       {vb:'剁',label:'牛肉剁馅',note:'牛脖肉粗，剁细；大葱、姜一起剁进去。',v:'board',c:'mince',shade:'raw',fx:['knife'],pos:.05,state:'生'},
@@ -2405,7 +2408,7 @@ function mnFmt(s){return String(s).replace(/([\u1800-\u18AF][\u1800-\u18AF \s]*)
 /* ---------------- 一段来历：每道菜（含小食）的传说与讲究。folklore 标“民间传说”的未见史载 ---------------- */
 const STORY={
   face:'牛头是草原待客的重礼：牛头宴上先上整只牛头，主人敬酒、客人动刀，脸肉撕下来分着吃。脸肉筋多膜厚，卤足三四个钟头，凉透了再切薄片，筋是透明的。民间还传成吉思汗犒赏勇士用的是整只牛头——说法未见史载，但“牛头待上宾”的规矩，各地牧区都认。',
-  pie:'阜新蒙古族自治县的地方志里写：明末蒙古勒津部落在此定居后创制此饼——荞麦面为皮、牛羊肉为馅、干烙水煎。老手艺人说一锅馅饼要“三翻六转九抖”，翻的是饼，抖的是手腕；皮薄得能透出馅的颜色，咬开却要兜住汤汁。',
+  pie:'阜新市文旅局写：蒙古贞馅饼已有三百多年，最初以当地荞麦面制皮、牛羊肉为馅，干烙水烹，明末清初从民间传入王府。老手艺人说一锅馅饼要“三翻六转九抖”，翻的是饼，抖的是手腕；皮薄得能透出馅的颜色，咬开却要兜住汤汁。',
   hotpot:'传说忽必烈行军途中，灶上的水刚滚，来不及炖肉，厨子把羊肉片薄了往沸水里一涮就端上去（民间传说，无确载）。后来铜锅炭火、清水葱姜成了定式：锅要铜的，炭要硬的，肉要现刨的——薄到透光，七上八下。',
   steak:'草原上的人原本不煎牛排：牛是役畜，奶是活命的根本。如今锡林郭勒的牧场也养肉牛，铁锅烧热、黄油化开，牛排落下去“滋”一声——游牧与西餐在同一个灶上碰了面。',
   ribs:'牛肋排蒙古语叫“ᠬᠠᠪᠢᠷᠭ᠎ᠠ”，家常做法叫“手抓肋排”：清水煮到脱骨，再架炭火上烤到边角焦。牧民烤肋排讲“三次翻面”，油滴到炭上冒起那股烟，才是草原烤肉的香味。',
@@ -2767,16 +2770,16 @@ function guideHTML(){
         <div class="export"><button class="btn-ghost" data-act="csv" style="margin-top:0">导出关系表 CSV</button><span style="font-size:11.5px;color:var(--muted)">四条关系，可直接导入 Gephi 看二部图</span></div>
         <h3>出处</h3>
         <ul class="srcs">
-          <li><b>内蒙古自治区人民政府《内蒙古味道 · 锡林郭勒蒙餐八绝》2019-07-16</b>白食、红食、棕食；查干伊德、乌兰伊德</li>
-          <li><b>中国非物质文化遗产网《非遗里的中国 · 内蒙古》</b>奶制品制作技艺（察干伊德）2014 年列入国家级非遗；乌兰伊德</li>
-          <li><b>内蒙古日报《一缕奶香飘千年》2026-05-12</b>正蓝旗“察干伊德之乡”；2014 年国家级非遗</li>
-          <li><b>通辽市民族事务委员会《牛肉干：“一缕肉香，千里情长”》2026-01</b>牛肉干，蒙古语称“勃日乌查”</li>
-          <li><b>内蒙古营养学会《科普：内蒙古特色野菜沙葱/蒙古韭》2019-05-15</b>沙葱＝蒙古韭 Allium mongolicum；锡盟草场优势草种</li>
-          <li><b>中共巴彦淖尔市委员会《河套饮食文化概说》</b>炒米以糜子为原料，煮、炒、碾三道工序</li>
-          <li><b>内蒙古区情网《蒙古族饮茶习俗》2018（自治区级非遗 NMX-112）</b>苏台茄；“蒙古语中没有早点之类的词汇，却有早茶之说”</li>
-          <li><b>阜新市人民政府《蒙古馅饼》</b>明末蒙古勒津部落定居后创制，荞麦面为皮、牛羊肉为馅、干烙水煎</li>
-          <li><b>农产品地理标志</b>乌兰察布马铃薯（2008，AGI00034）；武川莜面；河套枸杞</li>
+          <li><b><a href="https://inews.nmgnews.com.cn/system/2020/12/30/013045016.shtml" target="_blank" rel="noopener">内蒙古新闻网《内蒙古味道 · 锡林郭勒蒙餐八绝》2020-12-30</a></b>白食、红食、棕食三分；白食称“查干伊德”，红食称“乌兰伊德”</li>
+          <li><b><a href="https://szb.northnews.cn/nmgrb/html/2026-05/12/content_56595_280033.htm" target="_blank" rel="noopener">《内蒙古日报》数字报《一缕奶香飘千年》2026-05-12</a></b>正蓝旗“中国察干伊德之乡”；2014 年奶制品制作技艺（察干伊德）列入国家级非遗</li>
+          <li><b><a href="https://mw.tongliao.gov.cn/cjzl/qxcjgztj/nmq/202601/t20260104_1025512.html" target="_blank" rel="noopener">通辽市民族事务委员会《牛肉干：“一缕肉香，千里情长”》2025-12-05</a></b>牛肉干，蒙古语称“勃日乌查”</li>
+          <li><b><a href="https://www.iplant.cn/info/Allium%20mongolicum" target="_blank" rel="noopener">植物智 iPlant《蒙古韭 Allium mongolicum》</a></b>沙葱即蒙古韭，学名 Allium mongolicum</li>
+          <li><b><a href="http://travel.people.com.cn/n1/2019/0422/c41570-31043461.html" target="_blank" rel="noopener">人民网《炒米》2019-04-22</a></b>炒米，蒙语称“蒙古勒巴达”，糜子经蒸、炒、碾多道工序</li>
+          <li><b><a href="http://travel.people.com.cn/n1/2019/0422/c41570-31043474.html" target="_blank" rel="noopener">人民网《蒙古奶茶》2019-04-22</a></b>蒙古奶茶，蒙古语称“苏台茄”，砖茶煮成、带咸味</li>
+          <li><b><a href="https://whly.fuxin.gov.cn/content/2020/337702.html" target="_blank" rel="noopener">阜新市文化旅游和广播电视局《阜新十佳美食：蒙古贞馅饼》</a></b>荞麦面制皮、牛羊肉为馅、干烙水烹，已有三百多年</li>
+          <li><b><a href="http://nmt.nmg.gov.cn/xw/msdt/wlcb/202608/t20260814_2940704.html" target="_blank" rel="noopener">内蒙古自治区农牧厅《“乌兰察布马铃薯”地理标志运用促进工程获批立项》2026-08-14</a></b>乌兰察布马铃薯是国家地理标志产品</li>
         </ul>
+        <p class="srcnote">以上八条链接 2026-12-31 逐条点开核对过，只留能打开的；找不到原文的旧条目（“非遗里的中国 · 内蒙古”、内蒙古营养学会沙葱、河套饮食文化概说、内蒙古区情网饮茶习俗、阜新市政府蒙古馅饼页）已删，不写没看过的东西。</p>
       </div>
       <div>
         <h3 style="margin-top:0">还差什么</h3>

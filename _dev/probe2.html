@@ -269,6 +269,14 @@
       const iv=document.getElementById('veil'); if(iv){const iw=getComputedStyle(iv); if(iw.zIndex!=='200'){log('FAIL intro veil z '+iw.zIndex);bad++}}
       if(vw1.position==='absolute'&&(vw1.zIndex==='auto')) log('turn veil ok: absolute, z=auto');
     }
+    // 13. 凡例「出处」：每条都有 http(s) 外链，不留没链接的条目
+    { const ns=q('#nav button[data-go="guide"]'); ns.click(); await new Promise(r=>setTimeout(r,120));
+      const lis=[...qa('#sheet .srcs li')];
+      const linked=lis.filter(li=>li.querySelector('b a[href^="http"]'));
+      if(lis.length!==8){log('FAIL srcs count '+lis.length);bad++}
+      else if(linked.length!==lis.length){log('FAIL srcs without link '+(lis.length-linked.length));bad++}
+      else log('srcs 8 条全部带外链');
+      q('#nav button[data-go="body"]').click(); await new Promise(r=>setTimeout(r,120)); }
     log(bad?('FAIL total '+bad):'DONE');
   }catch(e){ log('FATAL '+e.message+'\n'+(e.stack||'')); }
 })();
