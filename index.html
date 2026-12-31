@@ -627,15 +627,93 @@ button:disabled{cursor:default}
   .hint{top:auto;bottom:104px;font-size:11.5px;padding:6px 12px 6px 8px;max-width:92%;white-space:normal;line-height:1.35}
   .nextbar{margin:16px -20px 0;padding:10px 20px 12px}
 }
+
+/* ================= 蒙古风：毡、袍、银、云纹（v2 造型层） ================= */
+:root{
+  --felt:#1F3629; --felt-2:#2B4A39; --robe:#1D3A51; --cream:#F7EDD6; --gold-3:#D8B05C;
+  --paper:#F4ECD8; --paper-2:#E7DBC0; --paper-3:#FBF6E8; --paper-4:#FFFCF3;
+  --ink:#1D1A13; --ink-2:#4A4232; --muted:#867A5F; --faint:#B4A787;
+  --rule:#D3C5A1; --rule-2:#E3D8BB;
+  --grass:#39573C; --grass-2:#E3EAD6; --rust:#A3311F; --rust-2:#F4DDD1;
+  --gold:#AE842D; --gold-2:#F7E8C4;
+}
+body{background:radial-gradient(130% 110% at 50% -10%, #FAF3E3 0%, #F3EAD4 44%, #E7DABE 100%)}
+
+/* 云纹（ulziy）底 + 缓慢飘移的云影 */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.95;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='130' viewBox='0 0 260 130'><g fill='none' stroke='%23AE842D' stroke-opacity='0.13' stroke-width='1.8' stroke-linecap='round'><path d='M4 34c18-20 36-20 54 0s36 20 54 0 36-20 54 0 36 20 54 0 36-20 54 0'/><path d='M4 98c18-20 36-20 54 0s36 20 54 0 36-20 54 0 36 20 54 0 36-20 54 0'/></g></svg>");
+  background-size:260px 130px;background-position:0 0;}
+.sky::after{content:"";position:absolute;inset:-20%;background:
+  radial-gradient(42% 30% at 22% 20%, rgba(255,252,240,.55), transparent 70%),
+  radial-gradient(36% 26% at 76% 14%, rgba(255,248,230,.45), transparent 70%),
+  radial-gradient(50% 34% at 60% 88%, rgba(62,92,66,.10), transparent 72%);
+  animation:skydrift 46s ease-in-out infinite alternate}
+@keyframes skydrift{from{transform:translate3d(-2.2%,0,0)}to{transform:translate3d(2.2%,1%,0)}}
+
+/* 顶栏：深毡绿 + 金线 */
+.top{background:linear-gradient(180deg,#2B4A39 0%,#1E3427 100%);border-bottom:2px solid var(--gold-3);
+  box-shadow:0 12px 28px -24px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);position:relative;z-index:3;padding:15px 28px 13px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--gold-3) 0 16px, rgba(216,176,92,0) 16px 26px);opacity:.5}
+.brand h1{color:#F7EBD0;text-shadow:0 1px 0 rgba(0,0,0,.4);letter-spacing:.08em}
+.brand-s{color:#C7B78D;border-left:1px solid rgba(216,176,92,.42)}
+.brand-mn{font-family:"Mongolian Baiti","Mongolian Baiti UI",serif;font-size:15.5px;color:var(--gold-3);opacity:.92;white-space:nowrap;letter-spacing:.01em}
+.nav{align-items:center}
+.nav button{color:#B9AD88}
+.nav button:hover{color:#EFE3C4}
+.nav button[aria-selected="true"]{color:#FCF3DC}
+.nav button[aria-selected="true"]::after{background:var(--gold-3);box-shadow:0 0 10px rgba(216,176,92,.75)}
+.nav .snd{display:inline-flex;align-items:center;border:1px solid rgba(216,176,92,.5);border-radius:20px;padding:4px 12px 5px;font-size:11.5px;letter-spacing:.1em;color:#C6B68C;background:rgba(255,255,255,.04);margin-left:-8px}
+.nav .snd:hover{color:#FBF2DA;border-color:var(--gold-3)}
+.nav .snd.on{background:var(--gold-3);color:#1E3427;border-color:var(--gold-3);font-weight:600}
+
+/* 舞台：光从左上进来，四角压暗 */
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(62% 50% at 28% 14%, rgba(255,247,214,.60), transparent 62%),
+    radial-gradient(46% 40% at 82% 86%, rgba(60,88,64,.10), transparent 70%)}
+
+/* 视图切换的纸幕 */
+.sheet{animation:sheetIn .46s ease-out}
+@keyframes sheetIn{from{opacity:0}to{opacity:1}}
+.stage .fig,.stage .legend,.stage .stagesvg{animation:stageIn .5s ease both}
+@keyframes stageIn{from{opacity:0}to{opacity:1}}
+
+/* 一段来历 */
+.story{margin:15px 0 0;padding:10px 13px 11px 14px;border-left:2px solid var(--gold);border-radius:0 2px 2px 0;
+  background:linear-gradient(96deg, rgba(174,132,45,.12), rgba(174,132,45,.02) 70%)}
+.story-k{display:flex;align-items:baseline;gap:8px;margin-bottom:5px;font-family:var(--f-d);font-size:12px;letter-spacing:.14em;color:#8A5E1C}
+.story-k i{font-family:var(--f-m);font-style:normal;font-size:9.5px;letter-spacing:.18em;color:var(--faint)}
+.story p{margin:0;font-family:var(--f-d);font-size:12.8px;line-height:1.95;color:var(--ink-2);text-align:justify;text-wrap:pretty}
+
+/* 入场：一张毡幕 */
+.veil{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='130' viewBox='0 0 260 130'><g fill='none' stroke='%23D8B05C' stroke-opacity='0.16' stroke-width='1.6' stroke-linecap='round'><path d='M4 34c18-20 36-20 54 0s36 20 54 0 36-20 54 0 36 20 54 0 36-20 54 0'/><path d='M4 98c18-20 36-20 54 0s36 20 54 0 36-20 54 0 36 20 54 0 36-20 54 0'/></g></svg>"),
+    radial-gradient(120% 100% at 50% 0%, #2F4E3C 0%, #17281D 100%);
+  background-size:260px 130px, 100% 100%;transition:opacity .9s ease, visibility .9s ease}
+.veil.out{opacity:0;visibility:hidden}
+.veil-in{text-align:center;color:#F7EBD0;padding:30px 60px;border-top:1px solid rgba(216,176,92,.45);border-bottom:1px solid rgba(216,176,92,.45)}
+.veil-in .veil-mn{display:block;font-family:"Mongolian Baiti",serif;font-size:27px;color:var(--gold-3);letter-spacing:.06em}
+.veil-in b{display:block;font-family:var(--f-d);font-size:42px;font-weight:700;letter-spacing:.2em;margin:10px 0 12px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.veil-in i{font-style:normal;font-family:var(--f-m);font-size:11.5px;letter-spacing:.24em;color:#B7AA84}
+
+@media (prefers-reduced-motion:reduce){
+  .sky::after,.sheet,.stage .fig,.stage .legend,.stage .stagesvg{animation:none}
+}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
+<div class="veil" id="veil" aria-hidden="true"><div class="veil-in"><span class="veil-mn">ᠮᠣᠩᠭᠣᠯ ᠬᠣᠭᠣᠯᠠ</span><b>从一头牛开始</b><i>草料 → 牲畜 → 部位 → 工法 → 菜 → 席 → 人</i></div></div>
 <div class="app" id="app" data-view="body">
 
   <header class="top">
     <div class="brand">
       <h1 id="brandH">从一头牛开始</h1>
       <span class="brand-s">一份内蒙古草原餐桌的物性图谱</span>
+      <span class="brand-mn" aria-hidden="true">ᠮᠣᠩᠭᠣᠯ ᠬᠣᠭᠣᠯᠠ</span>
     </div>
     <nav class="nav" id="nav" role="tablist" aria-label="视图">
       <button data-go="body" aria-selected="true">一身</button>
@@ -645,6 +723,7 @@ button:disabled{cursor:default}
       <button data-go="diet" aria-selected="false">宜忌</button>
       <button data-go="origin" aria-selected="false">来处</button>
       <button data-go="guide" aria-selected="false">凡例</button>
+      <button type="button" class="snd" id="sndBtn" aria-pressed="false" title="草原的风声（开 / 关）">♪ 风声</button>
     </nav>
   </header>
 
@@ -2145,6 +2224,7 @@ function cutHTML(){
       <a class="xhs" href="${XHS(d.xhs)}" target="_blank" rel="noopener noreferrer"><b>小红书找教程 ↗</b><span>${d.xhs}</span></a>
       <figure class="dish-pic"><img src="assets/dishes/${S.dish}.jpg" alt="${d.name}"><figcaption><span>图 · ${d.name}</span><i>实拍 · 来源见 CREDITS</i></figcaption></figure>
       <p class="dish-note">${d.blurb}</p>
+      ${STORY[S.dish]?`<div class="story"><div class="story-k"><span>一段来历</span><i>STORY</i></div><p>${STORY[S.dish]}</p></div>`:''}
       <div class="chain"><b>${d.forage.length?d.forage.map(forageName).join(' · '):'草 · 水 · 时间'}</b><i>→</i><b>${c.name}</b><i>→</i>${d.steps.map(s=>s.vb).join('·')}<i>→</i><b>${d.name}</b></div>
       <button class="btn-ghost" data-act="again">换一个部位</button>
     </div>`:'';
@@ -2200,6 +2280,7 @@ function sideHTML(){
       <div class="dish-name">${d.n}</div>
       <figure class="dish-pic"><img src="${d.photo}" alt="${d.n}"><figcaption><span>图 · ${d.n}</span><i>实拍 · 来源见 CREDITS</i></figcaption></figure>
       <p class="dish-note">${d.blurb}</p>
+      ${STORY[S.side]?`<div class="story"><div class="story-k"><span>一段来历</span><i>STORY</i></div><p>${STORY[S.side]}</p></div>`:''}
       <div class="chain"><span>${d.steps.map(s=>s.vb).join('·')}</span><i>→</i><b>${d.n}</b></div>
       ${used.length?`<div class="sec-k" style="margin-top:14px">配过的菜 <i>PAIRS</i></div><div class="chips">`+used.map(u=>`<button class="chip" data-jump="${u.id}">${u.a==='cow'?'牛':'羊'} · ${u.n}</button>`).join('')+`</div>`:''}
       <button class="btn-ghost" data-act="again">回到${A().n}身</button>
@@ -2316,6 +2397,51 @@ function go(view,silent){
   if(view!=='body'){renderSheet(view);hidePop()}
   else if(!silent)renderAll();
 }
+/* ---------------- 一段来历：每道菜（含小食）的传说与讲究。folklore 标“民间传说”的未见史载 ---------------- */
+const STORY={
+  face:'牛头是草原待客的重礼：牛头宴上先上整只牛头，主人敬酒、客人动刀，脸肉撕下来分着吃。脸肉筋多膜厚，卤足三四个钟头，凉透了再切薄片，筋是透明的。民间还传成吉思汗犒赏勇士用的是整只牛头——说法未见史载，但“牛头待上宾”的规矩，各地牧区都认。',
+  pie:'阜新蒙古族自治县的地方志里写：明末蒙古勒津部落在此定居后创制此饼——荞麦面为皮、牛羊肉为馅、干烙水煎。老手艺人说一锅馅饼要“三翻六转九抖”，翻的是饼，抖的是手腕；皮薄得能透出馅的颜色，咬开却要兜住汤汁。',
+  hotpot:'传说忽必烈行军途中，灶上的水刚滚，来不及炖肉，厨子把羊肉片薄了往沸水里一涮就端上去（民间传说，无确载）。后来铜锅炭火、清水葱姜成了定式：锅要铜的，炭要硬的，肉要现刨的——薄到透光，七上八下。',
+  steak:'草原上的人原本不煎牛排：牛是役畜，奶是活命的根本。如今锡林郭勒的牧场也养肉牛，铁锅烧热、黄油化开，牛排落下去“滋”一声——游牧与西餐在同一个灶上碰了面。',
+  ribs:'牛肋排蒙古语叫“хавирга”，家常做法叫“手抓肋排”：清水煮到脱骨，再架炭火上烤到边角焦。牧民烤肋排讲“三次翻面”，油滴到炭上冒起那股烟，才是草原烤肉的香味。',
+  stew:'乌兰察布是“中国薯都”，2024 年的中国马铃薯大会就在那儿开；坝上沙土长的马铃薯沙、面、甜，炖牛腩最吸油。牧民开玩笑说“土豆比肉还抢手”——一锅端上来，先没的总是土豆。',
+  borts:'蒙古语“勃日乌查 / борц”。流传最广的说法是成吉思汗西征时以风干牛肉条作军粮：盐渍、切条、风干，装进皮囊随军带（民间传说）。通辽市民委的文章写它“一缕肉香，千里情长”——盐、风和时间，是最省事的防腐术。',
+  braise:'“酱”是农耕的味道走进牧区：黄豆酱、酱油、八角、桂皮。牛腱筋多，酱透后晾凉再切，片薄能透字。牧区人家过去一年只做一两回——过年、娶亲、贵客上门。',
+  tailstew:'牛尾是“藏”的一味：胶原厚，得炖足三个钟头汤才稠。牧区冬天把牛尾汤炖得浓浓的，泡焙子、下面片；蒙医也把它当滋补之物。',
+  milk:'蒙古语“苏台茄”。清代万里茶道把砖茶送进草原，牧人加鲜奶、放盐、撒炒米、搁奶豆腐和奶皮子——“宁可三日无粮，不可一日无茶”。奶茶既是早点，也是进门的第一碗。',
+  curd:'白食之首。正蓝旗是“察干伊德之乡”，蒙古族查干伊德制作技艺已列入非遗保护；鲜奶发酵、撇清、熬稠、入模晾硬，硬得能存一整年。传说蒙古军行军以奶豆腐充粮——奶压成块，就不怕路远。',
+  naipi:'煮开鲜奶，小火慢熬，奶面结出一层油皮，揭下来晾干成片——两三升奶才得一张。民间讲“一张奶皮一张饼”；婚宴、年节、待客才摆，平常日子舍不得。',
+  tarag:'蒙古语“塔日格”，酸凝乳，解腻。更烈的是发酵马奶的“忽迷思”（airag），《马可·波罗游记》专门写过这种酸马奶的饮法；牧区夏天用鲜奶自然发酵，酸而稠，配手把肉最好。',
+  wurimo:'蒙古语“өрөм”，意思是“奶上面那一层油”。煮奶后把厚厚的奶皮撇起来，小火熬成奶油状，颜色微黄；拌上炒米，是奶茶碗里最上面的那一口。草原上把这一层留给客人。',
+  shartos:'蒙古语“шар тос”（黄油）：把乌日莫再熬、澄清，出金黄的黄油，剩下的渣子是奶渣。一冬攒下的奶，熬出的一小碗黄油，是牧区的年货，也是茶里的香。',
+  tripe:'牛肚、牛肠、牛肺、牛心——宰牛不丢一样东西，全在锅里。牛杂汤要撒香菜、点辣椒，冬天一碗顶一餐；牧人杀牛的日子，邻里都端碗来。',
+  bonesoup:'牛骨焯水，加姜葱慢炖到汤白，骨髓用吸管一吸而空。蒙古族老话讲“骨头里有奶”——最朴素的一碗，也是最不舍得倒的一锅。',
+  tendon:'蹄筋是胶质的极致：先卤后焖，收汁到挂勺、亮得像琥珀。老人笑说“蹄筋吃一口，牙粘三天”——说的其实是胶质把嘴粘住了。',
+  m_head:'蒙古族待客，羊头朝向贵客。羊头肉少，却最讲礼：先敬酒，再动刀，脸肉撕给客人、耳朵留给小孩。牧民说“羊头上桌，客是上宾”——一块羊脸肉，比一盘子肉都重。',
+  m_hand:'“手把”二字说的是吃法：一手抓肉、一手拿刀削。清水只放盐，旺火煮到“骨脱而肉不烂”，蒙古语里这类带骨大块羊肉就叫手把肉。元代《饮膳正要》把羊肉列为兽品之首，说它“暖中补虚”；待客时羊背朝上，肋条分给座上的客人，主人先敬酒三杯，再请客人挑一块。草原上讲“羊吃沙葱，肉不腥”——好羊不用香料，盐就够了。',
+  m_hotpot:'传说与铜锅涮肉同源，出自忽必烈军中（民间传说）。内蒙的涮羊肉讲究：铜锅、炭火、清水、葱姜，肉片现刨，蘸麻酱加韭菜花、腐乳。涮完肉再涮白菜粉丝，汤都带着羊油香。',
+  m_chops:'羊排是草原烧烤的主角：带肋上炭，孜然、辣椒、一点盐，外面焦、里面嫩。牧民说烤羊排“三次翻面”，油滴到炭上冒起的那阵烟，把肉香才算烤进去。',
+  m_saddle:'蒙古语称“ууган / 乌查”。整副羊背连着肋条白煮，摆成卧羊形，羊头朝客——这是蒙古族最高的待客礼，也常见于成吉思汗祭祀的供品。上席时要唱敬酒歌，客人先敬天地、再取肉；一副羊背，按辈分与亲疏一块块分下去。',
+  m_stew:'冬天一锅清炖羊肉，只放盐和姜，汤白如奶。牧民说“羊肉怕香料”——好羊不用遮。炖出的汤第二天加了炒米、下面片，又是一顿。',
+  m_leg:'民间传说与成吉思汗的部将有关：打了胜仗，用篝火烤整只羊腿庆功（民间说法）。烤法是先腌后烤，外皮焦脆、里面还带汁；上桌时连骨带刀，自己片着吃。',
+  m_tail:'羊尾肥厚，是草原上的“奶油”：烤出油来点在奶茶里、抹在炒米上。牧人待客上“羊尾尖”是敬意——油水稀缺的年月，最肥的那一块留给客人。',
+  m_shank:'腱子肉筋多，酱到筋软、肉烂，凉了切片摆盘。牧人杀羊，腱子要留给干活的人——“有筋有劲”，是分肉时的一句吉利话。',
+  m_offal:'宰羊不浪费：心、肝、肺、肠、肚全下锅，加辣椒、香菜，清早一碗羊杂汤是呼和浩特街头的早点。老话说“羊杂汤喝的是热闹”——一锅汤，一半是暖身子，一半是待客。',
+  m_spine:'羊蝎子是羊脊骨连尾骨，骨缝里藏着髓和贴骨肉。北京把它做成了火锅名菜，内蒙人把它当家菜：先炖后涮，骨缝里的肉用筷子剔，髓用吸管吸。',
+  m_trotter:'羊蹄是羊身上最有嚼头的部位：先燎毛、刮净，炖到脱骨，再红烧收汁，黏唇粘手。草原上蹄子是留给小孩和老人的——“咬得动”也是一种照顾。',
+  m_shaomai:'清代归化城（今呼和浩特旧城）的茶馆卖茶，顺带“捎卖”点心，后来写成“烧麦”。皮用河套雪花粉擀成，馅是羔羊后腿肉加大葱、胡麻油、盐；一笼八个、一两八个，按“两”点单。吃烧麦要配砖茶——茶淡了，馅的腻就压不住。',
+  m_dried:'羊肉切条，盐搓过，挂在阴凉的毡房外风干；冬天宰的羊冻成“冻羊肉”，春天撕着吃。风干与冻干的区别是盐和风——有了这两样，肉能过夏。',
+  chaomi:'蒙古语“蒙古勒巴达”，意为“蒙古米”。糜子（黍子）炒熟、碾去外壳就是炒米。牧民老话“暖穿皮子，饱吃糜子”：抓一把干嚼、泡进奶茶、拌上乌日莫，一把能顶半天。',
+  youmian:'内蒙古“三件宝”：莜面、山药（马铃薯）、大皮袄。莜麦先炒熟再磨粉，开水烫面、上笼蒸；武川一带的莜面最出名，耐饿、耐放——出门带一袋面，有开水就能吃饭。',
+  beizi:'呼和浩特的早点：白焙子、牛舌焙子、糖焙子。炉里烤出来外脆里软，夹酱、夹肉、夹炒米都行；有一年焙子涨了五毛钱，还上了本地新闻。',
+  jiucaihua:'草原上的野韭菜花摘下来捣碎、加盐，腌成一坛。配手把肉是一绝——肉是白的，酱是绿的，解腻提鲜。锡盟人家家自做，味道各不同。',
+  zhima:'涮肉的小料：麻酱加韭菜花、腐乳、香油、香菜，有的再打点芝麻碎。老北京与内蒙的涮肉馆，靠的就是这碗麻酱分高下——肉是清汤涮的，味全在这碗里。',
+  tangsuan:'糖醋腌的整头蒜，腌到白生生、透亮，甜里带酸。涮肉吃到最后来一瓣解腻；原本是西安泡馍的搭档，如今涮肉馆的桌上也少不了。',
+  shaji:'沙棘长在沙地里，果橙黄、味极酸，牧民叫它“酸刺”；沙棘汁的 Vc 高得惊人，一口下去酸得眯眼。沙漠边缘种它固沙，秋天剪枝打果。',
+  guozi:'蒙古“果子”：面搓条、扭花、过油炸，金黄酥脆。早点配奶茶、奶皮子，年节摆盘待客——一盘果子端上来，就说明家里来客了。',
+  zhuangcha:'砖茶是湖北青砖茶，经张家口、恰克图走上万里茶道进草原。砖茶掰一块下锅煮，才煮得出那碗咸奶茶；牧区缺菜的年月，砖茶是硬通货——能换羊，也能换皮子。',
+  mi:'小米粥是农耕的味道：熬出一层米油才叫好粥。牧区也熬，配果子、奶皮子，或者撒一把炒米——一碗粥里，牧与农碰了头。',
+};
 function renderSheet(v){
   const sh=$('#sheet');
   if(v==='forage')sh.innerHTML=forageHTML();
@@ -2621,7 +2747,7 @@ function guideHTML(){
         <ol>
           <li><b>物性</b>：生 → 熟 → 藏。每道工序都标着这块肉此刻在哪儿。风干${A().key==='cow'?'牛肉干':'羊肉'}走到“藏”，涮肉停在“熟”——同一${A().key==='cow'?'头牛':'只羊'}身上，时间被分成两种。</li>
           <li><b>草料</b>：把配菜、香料、主食都算作草料，分三格——野生（沙葱、沙棘、口蘑）、栽培（莜麦、糜子、马铃薯）、远来（小麦、孜然、辣椒、砖茶、卤料）。草原的餐桌不是本地的，是几层时间叠起来的。</li>
-          <li><b>共食</b>：席不是菜单，是味觉的分工。奶茶的咸压住腥，沙棘汁的酸截住腻，炒米的脆配奶豆腐的软。</li><li><b>味觉字</b>：成席页把一桌的味觉结构写成四五个字，每个字有自己的颜色与笔画——颜色取那味的实物（鲜=草青、咸=酱、香=炒色、奶=奶皮、酸=沙棘、辣=辣皮、热=炭火、厚=酱膏），笔画也说话（直的细、粗的沉、点线麻、上下点脆、圆角软、拉开间距的耐放）。颜色写在 CSS 的 <code>[data-f=…]</code> 里，加一味只需再加一条。</li><li><b>来处</b>：把十二个盟市摊在一张内蒙古地图上——草场、水、品种不同，牛羊就不同。乌珠穆沁羊、苏尼特羊、科尔沁牛、三河牛、昭乌达肉羊、阿尔巴斯山羊各有各的地理标志，每个地名下面挂着这一带要吃的菜，点着就跳过去。</li>
+          <li><b>共食</b>：席不是菜单，是味觉的分工。奶茶的咸压住腥，沙棘汁的酸截住腻，炒米的脆配奶豆腐的软。</li><li><b>味觉字</b>：成席页把一桌的味觉结构写成四五个字，每个字有自己的颜色与笔画——颜色取那味的实物（鲜=草青、咸=酱、香=炒色、奶=奶皮、酸=沙棘、辣=辣皮、热=炭火、厚=酱膏），笔画也说话（直的细、粗的沉、点线麻、上下点脆、圆角软、拉开间距的耐放）。颜色写在 CSS 的 <code>[data-f=…]</code> 里，加一味只需再加一条。</li><li><b>来处</b>：把十二个盟市摊在一张内蒙古地图上——草场、水、品种不同，牛羊就不同。乌珠穆沁羊、苏尼特羊、科尔沁牛、三河牛、昭乌达肉羊、阿尔巴斯山羊各有各的地理标志，每个地名下面挂着这一带要吃的菜，点着就跳过去。</li><li><b>一段来历</b>：每道菜（含十样小食）都另写了一段故事——手把肉为什么叫“手把”、烧麦为什么本名“捎卖”、奶豆腐为什么能存一年；有传说的注明“民间传说”，有出处的靠地理标志与志书。点开成菜卡，就在照片下面。</li>
         </ol>
         <h3>数据</h3>
         <table class="schema"><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody>
@@ -2629,7 +2755,8 @@ function guideHTML(){
           <tr><td>菜 → 草料</td><td>${cn(Object.keys(DISH).length)}道菜共用${cn(FORAGE_IDS.length)}种草料，可双向检索</td></tr>
           <tr><td>菜 → 搭配</td><td>同席出现的菜与配角（炒米、焙子、韭菜花酱……）；配角同样能点开——${Object.keys(SIDED).length} 样小食各有工序与照片（<code>SIDED</code>）</td></tr>
           <tr><td>席 → 菜</td><td>五桌席面及其味觉结构</td></tr>
-          <tr><td>菜 → 教程</td><td>成菜卡上的「小红书找教程」打开的是搜索页（关键词在 <code>DISH[].xhs</code>）；换成完整笔记链接就会原样跳转</td></tr><tr><td>菜 → 宜忌</td><td>${ALLD.length} 道菜各有五项 0–3 分级（蛋白 / 脂肪 / 碳水 / 钠 / 嘌呤）与口味标签（奶制品、咸口、酸口、甜口、辣、清淡、汤、主食、炭烤、风干、卤味）；宜忌页按人群规则给出推荐 / 可以吃 / 慎食</td></tr><tr><td>盟市 → 牛羊 → 菜</td><td>12 个盟市的品种、地理标志与上桌的菜（<code>ORIGIN</code>）；盟市轮廓在 <code>NMG_GEO</code>（DataV 边界投影简化）。来处页里点地图或清单，下面那块就换成那儿的牛羊，菜 chip 可跨动物跳</td></tr>
+          <tr><td>菜 → 教程</td><td>成菜卡上的「小红书找教程」打开的是搜索页（关键词在 <code>DISH[].xhs</code>）；换成完整笔记链接就会原样跳转</td></tr><tr><td>菜 → 宜忌</td><td>${ALLD.length} 道菜各有五项 0–3 分级（蛋白 / 脂肪 / 碳水 / 钠 / 嘌呤）与口味标签（奶制品、咸口、酸口、甜口、辣、清淡、汤、主食、炭烤、风干、卤味）；宜忌页按人群规则给出推荐 / 可以吃 / 慎食</td></tr><tr><td>菜 → 一段来历</td><td>42 条（32 道菜 + 10 样小食）的来历与传说，写在 <code>STORY</code> 里；卡片渲染时按菜 id 取。未见史载的一律写“民间传说”</td></tr>
+          <tr><td>盟市 → 牛羊 → 菜</td><td>12 个盟市的品种、地理标志与上桌的菜（<code>ORIGIN</code>）；盟市轮廓在 <code>NMG_GEO</code>（DataV 边界投影简化）。来处页里点地图或清单，下面那块就换成那儿的牛羊，菜 chip 可跨动物跳</td></tr>
           <tr><td>部位 → 对照</td><td>${PK.length} 组解剖对应（牛 <code>CUTS_COW</code> ↔ 羊 <code>CUTS_SHEEP</code>，乳这一组羊缺席），每组带一句「同 / 异」解说；「工法同构」是运行时按两边动词序列逐字比较得出的，不是手写标签</td></tr>
         </tbody></table>
         <div class="export"><button class="btn-ghost" data-act="csv" style="margin-top:0">导出关系表 CSV</button><span style="font-size:11.5px;color:var(--muted)">四条关系，可直接导入 Gephi 看二部图</span></div>
@@ -2891,12 +3018,55 @@ const ALLD=(()=>{const out=[];['cow','sheep'].forEach(k=>{const a=ANIMALS[k];
 window.ONE_COW={
   get animal(){return CUR},
   get CUTS(){return CUTS}, get DISH(){return DISH}, get TABLE(){return TABLE}, get CUT(){return CUT},
-  ANIMALS, FORAGE, SIDE, SIDED, SIDE_ORDER, SIDE_USED, SIDE_ALIAS, FX, sideUsedIn, csvString, S, jumpDish, pickCut, pickSide, renderAll, applyAnimal, turnAnimal, NUT, DIET, ALLD, FLAV_ALL, PK, ORIGIN, NMG_GEO, OMAP_KEY, originPick, jumpDishAny, jumpCutAny
+  ANIMALS, FORAGE, SIDE, SIDED, SIDE_ORDER, SIDE_USED, SIDE_ALIAS, FX, sideUsedIn, csvString, S, jumpDish, pickCut, pickSide, renderAll, applyAnimal, turnAnimal, NUT, DIET, ALLD, FLAV_ALL, PK, ORIGIN, NMG_GEO, OMAP_KEY, originPick, jumpDishAny, jumpCutAny, STORY
 };
 
 /* 初始化 */
 buildCow();renderOrgans();renderAll();
 if(location.search.indexOf('csv=1')>=0){document.documentElement.innerHTML='<pre id="csvout">'+csvString().replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>'}
+
+/* ---------------- 入场毡幕（每次会话一次；减动效偏好时跳过） ---------------- */
+(function(){
+  const v=document.getElementById('veil'); if(!v) return;
+  let seen=false; try{ seen=sessionStorage.getItem('entered')==='1'; }catch(e){}
+  if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){ v.remove(); return; }
+  try{ sessionStorage.setItem('entered','1'); }catch(e){}
+  setTimeout(()=>{ v.classList.add('out'); setTimeout(()=>v.remove(), 1050); }, 1050);
+})();
+
+/* ---------------- 风声：WebAudio 现场合成（没有音频文件，离线可用） ---------------- */
+(function(){
+  const b=document.getElementById('sndBtn'); if(!b) return;
+  let ctx=null, on=false, src=null, gain=null, filter=null, lfo=null;
+  function make(){
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    const len=Math.floor(ctx.sampleRate*4), buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
+    let last=0;
+    for(let i=0;i<len;i++){ const w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last*3.4; }
+    src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+    filter=ctx.createBiquadFilter(); filter.type='bandpass'; filter.frequency.value=420; filter.Q.value=0.6;
+    gain=ctx.createGain(); gain.gain.value=0.0001;
+    src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+    src.start();
+    gain.gain.linearRampToValueAtTime(0.10, ctx.currentTime+2.2);
+    lfo=setInterval(function(){
+      if(!on) return; const t=ctx.currentTime;
+      filter.frequency.linearRampToValueAtTime(300+Math.random()*460, t+1.8);
+      gain.gain.linearRampToValueAtTime(0.04+Math.random()*0.09, t+2.0);
+    }, 1900);
+  }
+  function off(){
+    if(gain){ try{ gain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime+0.5); }catch(e){} }
+    clearInterval(lfo); lfo=null;
+    const s=src; src=null; setTimeout(function(){ try{ s&&s.stop(); s&&s.disconnect(); }catch(e){} }, 700);
+  }
+  b.addEventListener('click',function(){
+    on=!on; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+    if(on){ try{ make(); b.title='草原的风声：开着，点一下关'; }catch(e){ on=false; b.classList.remove('on'); } }
+    else { off(); b.title='草原的风声（开 / 关）'; }
+  });
+})();
+
 </script>
 </body>
 </html>
