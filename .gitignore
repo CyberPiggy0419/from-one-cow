@@ -2,3 +2,6 @@
 Thumbs.db
 node_modules/
 作业提交/
+
+# 推送时的临时日志
+pe.txt
