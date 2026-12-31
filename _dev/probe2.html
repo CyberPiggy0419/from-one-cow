@@ -262,6 +262,13 @@
     else if(api.ALLD.some(d=>!api.STORY[d.id])){log('FAIL story missing dish');bad++}
     else if(Object.keys(api.SIDED).some(k=>k!=='suannai'&&!api.STORY[k])){log('FAIL story missing side');bad++}
     else log('stories 42 · 长 '+Math.max(...sk.map(k=>api.STORY[k].length))+' 字 / 短 '+Math.min(...sk.map(k=>api.STORY[k].length))+' 字');
+    // 12. 转场幕：.turn .veil 不能被入场的 #veil 样式带歪（曾经 z-index:200 把「羊」字盖住）
+    { const vw1=getComputedStyle(q('#turn .veil')), cw1=getComputedStyle(q('#turn .char'));
+      if(vw1.position!=='absolute'){log('FAIL turn veil position '+vw1.position);bad++}
+      if(vw1.zIndex!=='auto'&&(+vw1.zIndex||0)>(+cw1.zIndex||0)){log('FAIL turn veil z '+vw1.zIndex+' covers char');bad++}
+      const iv=document.getElementById('veil'); if(iv){const iw=getComputedStyle(iv); if(iw.zIndex!=='200'){log('FAIL intro veil z '+iw.zIndex);bad++}}
+      if(vw1.position==='absolute'&&(vw1.zIndex==='auto')) log('turn veil ok: absolute, z=auto');
+    }
     log(bad?('FAIL total '+bad):'DONE');
   }catch(e){ log('FATAL '+e.message+'\n'+(e.stack||'')); }
 })();

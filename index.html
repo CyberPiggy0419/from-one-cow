@@ -690,12 +690,12 @@ body{background:radial-gradient(130% 110% at 50% -10%, #FAF3E3 0%, #F3EAD4 44%, 
 .story p{margin:0;font-family:var(--f-d);font-size:12.8px;line-height:1.95;color:var(--ink-2);text-align:justify;text-wrap:pretty}
 
 /* 入场：一张毡幕 */
-.veil{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+#veil{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
   background-image:
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='130' viewBox='0 0 260 130'><g fill='none' stroke='%23D8B05C' stroke-opacity='0.16' stroke-width='1.6' stroke-linecap='round'><path d='M4 34c18-20 36-20 54 0s36 20 54 0 36-20 54 0 36 20 54 0 36-20 54 0'/><path d='M4 98c18-20 36-20 54 0s36 20 54 0 36-20 54 0 36 20 54 0 36-20 54 0'/></g></svg>"),
     radial-gradient(120% 100% at 50% 0%, #2F4E3C 0%, #17281D 100%);
   background-size:260px 130px, 100% 100%;transition:opacity .9s ease, visibility .9s ease}
-.veil.out{opacity:0;visibility:hidden}
+#veil.out{opacity:0;visibility:hidden}
 .veil-in{text-align:center;color:#F7EBD0;padding:30px 60px;border-top:1px solid rgba(216,176,92,.45);border-bottom:1px solid rgba(216,176,92,.45)}
 .veil-in .veil-mn{display:block;font-family:"Mongolian Baiti",serif;font-size:27px;color:var(--gold-3);letter-spacing:.06em}
 .veil-in b{display:block;font-family:var(--f-d);font-size:42px;font-weight:700;letter-spacing:.2em;margin:10px 0 12px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
