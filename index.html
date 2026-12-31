@@ -707,6 +707,28 @@ body{background:radial-gradient(130% 110% at 50% -10%, #FAF3E3 0%, #F3EAD4 44%, 
 @media (prefers-reduced-motion:reduce){
   .sky::after,.sheet,.stage .fig,.stage .legend,.stage .stagesvg{animation:none}
 }
+
+/* ================= 过渡（更柔一点） ================= */
+@keyframes viewIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.sheet-in{animation:viewIn .44s cubic-bezier(.22,.8,.2,1) both}
+@keyframes mainIn{from{opacity:0}to{opacity:1}}
+.main.back{animation:mainIn .42s cubic-bezier(.22,.8,.2,1) both}
+@keyframes panelIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+#panel.pin{animation:panelIn .52s cubic-bezier(.22,.8,.2,1) both}
+@keyframes brandIn{from{opacity:0;translate:0 4px}to{opacity:1;translate:0 0}}
+#brandH.in{animation:brandIn .45s ease both}
+@keyframes workIn{from{opacity:0}to{opacity:1}}
+#gWork.fade{animation:workIn .3s ease-out both}
+@keyframes ghostOut{from{opacity:1}to{opacity:0}}
+#svg .ghost{animation:ghostOut .75s cubic-bezier(.4,0,.2,1) both;pointer-events:none}
+#gCow.swap{animation:animalIn .68s cubic-bezier(.22,.8,.2,1) both}
+@keyframes animalIn{from{opacity:0;scale:1.03}to{opacity:1;scale:1}}
+#app.turning .mk{animation:mkIn .46s cubic-bezier(.22,.8,.2,1) both}
+@keyframes mkIn{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){
+  .sheet-in,#panel.pin,#brandH.in,#gWork.fade,#svg .ghost,.main.back{animation:none}
+  #gCow.swap{animation:none}
+}
 </style>
 </head>
 <body>
@@ -1420,7 +1442,7 @@ const FEET_COW=[
 ];
 function buildCow(){
   const regions=CUTS.filter(c=>c.p).map(c=>`<path class="region r-${c.cls}" d="${c.p}" data-cut="${c.id}" tabindex="0" role="button" aria-label="${c.name}"/>`).join('');
-  const mks=CUTS.filter(c=>c.mk).map(c=>`<g class="mk r-${c.cls}-mk" data-cut="${c.id}" transform="translate(${c.mk[0]},${c.mk[1]})" tabindex="0" role="button" aria-label="${c.num} ${c.name}"><circle class="ring" r="13"/><circle r="13"/><text y="3.9">${c.num}</text></g>`).join('');
+  const mks=CUTS.filter(c=>c.mk).map((c,i)=>`<g class="mk r-${c.cls}-mk" data-cut="${c.id}" style="animation-delay:${i*20}ms" transform="translate(${c.mk[0]},${c.mk[1]})" tabindex="0" role="button" aria-label="${c.num} ${c.name}"><circle class="ring" r="13"/><circle r="13"/><text y="3.9">${c.num}</text></g>`).join('');
   const feet=FEET.map(f=>{
     const fo=FORAGE[f.id]; if(!fo) return '';
     let g=glyph(fo.kind,'fp');
@@ -2314,6 +2336,7 @@ function sideHTML(){
   html+=done?card+doneBar:nextBar;
   return html;
 }
+function pinPanel(){const p=$('#panel');if(!p)return;p.classList.remove('pin');void p.offsetWidth;p.classList.add('pin')}
 function renderPanel(){const pn=$('#panel');pn.innerHTML=S.side?sideHTML():(S.cut?cutHTML():introHTML());pn.classList.toggle('with-next',!!pn.querySelector('.nextbar'));}
 function renderRail(){
   const d=S.dish?DISH[S.dish]:null, used=d?d.forage:[];
@@ -2337,7 +2360,8 @@ function renderStage(){
     $('#figK').textContent='图 01';$('#figT').textContent=A().figT;
     $('#figS').textContent=A().cntT+'可食部位 · 点数字或右侧索引 · '+A().n+'脚边的草也能点';
   }else{
-    $('#gWork').innerHTML=workSVG();
+    const gw=$('#gWork');gw.innerHTML=workSVG();
+    gw.classList.remove('fade');void gw.getBBox();gw.classList.add('fade');
     const d=curWork(), c=S.side?null:CUT[S.cut], n=d.steps.length;
     cap.textContent=d.steps[S.step].note;cap.classList.add('on');
     $('#figK').textContent='工序 '+String(S.step+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
@@ -2355,7 +2379,7 @@ function sideKey(k){return SIDE_ALIAS[k]||k}
 function pickSide(id){
   const k=sideKey(id), d=SIDED[k]; if(!d)return;
   stopAuto();hidePop();S.side=k;S.cut=null;S.dish=null;S.step=0;S.done=0;
-  go('body',true);renderAll();
+  go('body',true);renderAll();pinPanel();
 }
 /* 这个小食出现在哪些菜的搭配里（牛、羊都算） */
 function sideUsedIn(k){
@@ -2370,12 +2394,12 @@ function sideUsedIn(k){
 function pickCut(id,dishId){
   const c=CUT[id];if(!c)return;
   stopAuto();hidePop();S.side=null;S.cut=id;S.dish=dishId&&DISH[dishId]?dishId:c.dishes[0];S.step=0;S.done=0;
-  go('body',true);renderAll();
+  go('body',true);renderAll();pinPanel();
 }
 function jumpDish(id){
   const d=DISH[id];if(!d)return;
   stopAuto();hidePop();S.side=null;S.cut=d.cut;S.dish=id;S.step=d.steps.length-1;S.done=d.steps.length;
-  go('body',true);renderAll();
+  go('body',true);renderAll();pinPanel();
   const p=$('#panel');requestAnimationFrame(()=>p.scrollTo({top:p.scrollHeight,behavior:'smooth'}));
 }
 function doStep(i){
@@ -2397,10 +2421,13 @@ function toggleAuto(){
   renderPanel();
 }
 function go(view,silent){
+  const prev=S.view;
   S.view=view;$('#app').dataset.view=view;
   $$('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===view?'true':'false'));
   if(view!=='body'){renderSheet(view);hidePop()}
   else if(!silent)renderAll();
+  if(view==='body'&&prev!=='body'&&prev){const m=document.querySelector('.main');
+    if(m){m.classList.remove('back');void m.offsetWidth;m.classList.add('back')}}
 }
 /* 把菜名下的蒙文（传统蒙文）包一层，用 Mongolian Baiti 放大一点显示 */
 function mnFmt(s){return String(s).replace(/([\u1800-\u18AF][\u1800-\u18AF \s]*)/g,'<span class="mscr">$1</span>');}
@@ -2925,11 +2952,24 @@ function applyAnimal(key){
   $('#lgMilk').style.display=a.hasMilk?'':'none';
   $('#app').dataset.animal=key;
   $('#turnBtn').querySelector('.tb-t').textContent='转场 · 看'+(key==='cow'?'羊':'牛');
+  const bh=$('#brandH');bh.classList.remove('in');void bh.offsetWidth;bh.classList.add('in');
+  // 旧的整张图版留一份做“残影”，新图版在上面淡入 —— 牛 ⇄ 羊 变成真正的交叉溶解
+  const oldG=$('#gCow');
+  if(oldG&&oldG.childNodes.length){
+    const gh=oldG.cloneNode(true);
+    gh.removeAttribute('id');gh.removeAttribute('class');
+    gh.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+    gh.querySelectorAll('[tabindex]').forEach(n=>n.removeAttribute('tabindex'));
+    gh.setAttribute('aria-hidden','true');gh.classList.add('ghost');
+    oldG.parentNode.insertBefore(gh,oldG);
+    setTimeout(()=>gh.remove(),950);
+  }
   buildCow();renderOrgans();
   if(S.view==='body')renderAll(); else renderSheet(S.view);
+  pinPanel();
   const g=$('#gCow');g.classList.remove('swap');void g.getBBox();g.classList.add('swap');
   const app=$('#app');app.classList.remove('turning');void app.offsetWidth;app.classList.add('turning');
-  setTimeout(()=>app.classList.remove('turning'),900);
+  setTimeout(()=>app.classList.remove('turning'),980);
 }
 function turnAnimal(){
   const next=CUR==='cow'?'sheep':'cow';
@@ -2937,7 +2977,7 @@ function turnAnimal(){
   const ov=$('#turn');
   ov.querySelector('.char').textContent=ANIMALS[next].n;
   ov.classList.remove('on');void ov.offsetWidth;ov.classList.add('on');
-  setTimeout(()=>applyAnimal(next),360);
+  setTimeout(()=>applyAnimal(next),410);
   setTimeout(()=>ov.classList.remove('on'),900);
 }
 
