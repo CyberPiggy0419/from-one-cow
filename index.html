@@ -21,8 +21,8 @@
   --grass:#4C6A3F; --grass-2:#E6ECD9;
   --rust:#A2452A; --rust-2:#F3DFD3;
   --gold:#A9822F; --gold-2:#F6E8C9;
-  --f-d:"Noto Serif SC","Source Han Serif SC","STZhongsong","SimSun",serif;
-  --f-b:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-d:"Noto Serif SC","Source Han Serif SC","STZhongsong","SimSun","Mongolian Baiti",serif;
+  --f-b:"Noto Sans SC","PingFang SC","Microsoft YaHei","Mongolian Baiti",sans-serif;
   --f-m:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
 }
 html,body{height:100%;margin:0}
@@ -281,6 +281,8 @@ button:disabled{cursor:default}
 .dish-k{font-family:var(--f-m);font-size:10.5px;letter-spacing:.16em;color:var(--rust)}
 .dish-name{font-family:var(--f-d);font-size:27px;font-weight:700;margin:3px 0 0;letter-spacing:.03em;line-height:1.25}
 .dish-mn{font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:1px}
+.dish-mn{font-family:var(--f-d)}
+.mscr{font-family:"Mongolian Baiti","Mongolian Baiti UI",serif;font-size:15px;line-height:1;letter-spacing:0;vertical-align:-2px}
 .xhs{display:inline-flex;align-items:baseline;gap:7px;margin-top:7px;padding:3px 9px 3px 8px;border:1px solid rgba(162,69,42,.42);border-radius:2px;background:rgba(162,69,42,.05);text-decoration:none;font-family:var(--f-m);font-size:11px;letter-spacing:.02em;color:var(--rust);transition:.15s}
 .xhs b{font-weight:600}
 .xhs span{color:var(--muted);font-size:10.5px}
@@ -1015,7 +1017,7 @@ const ORIG_LABEL={wild:'野生',grown:'栽培',brought:'远来',mineral:'矿物'
 
 /* 菜：steps 里 v=容器 c=内容 shade=色 fx=特效 pos=物性坐标 state=生/熟/藏 */
 const DISH_COW={
-  borts:{cut:'rump',name:'风干牛肉干',mn:'勃日乌查 · борц',xhs:'内蒙古牛肉干 风干 做法',tag:'红食 · 藏',
+  borts:{cut:'rump',name:'风干牛肉干',mn:'勃日乌查 · ᠪᠣᠷᠴᠤ',xhs:'内蒙古牛肉干 风干 做法',tag:'红食 · 藏',
     blurb:'盐、风、时间。咬下去先硬，嚼开了才香。科尔沁的牧人把它挂在毡房外，也塞进远行的褡裢。',
     forage:['yan','ziran'],pairs:['milk','s:chaomi','curd'],
     steps:[
@@ -1133,7 +1135,7 @@ const DISH_COW={
       {vb:'静',label:'静置回汁',note:'离火静置五分钟，再切。',v:'board',c:'steak',shade:'cooked',fx:[],pos:.5,state:'熟'},
       {vb:'上',label:'切片，撒沙葱',note:'斜刀切厚片，撒沙葱段，配沙棘汁。',v:'plate',c:'slices',shade:'cooked',fx:['dots:#5C7A3F'],pos:.62,state:'熟'},
     ]},
-  milk:{cut:'udder',name:'蒙古奶茶',mn:'苏台茄 · сүүтэй цай',xhs:'内蒙咸奶茶 做法',tag:'白食 · 熟',
+  milk:{cut:'udder',name:'蒙古奶茶',mn:'苏台茄 · ᠰᠦᠲᠡᠢ ᠴᠠᠢ',xhs:'内蒙咸奶茶 做法',tag:'白食 · 熟',
     blurb:'砖茶熬出味，兑鲜奶，放盐。蒙古语里没有“早点”，只有“早茶”。',
     forage:['zhuancha','yan'],pairs:['s:chaomi','curd','borts'],
     steps:[
@@ -1143,7 +1145,7 @@ const DISH_COW={
       {vb:'盐',label:'放盐搅匀',note:'一小撮盐，咸了才出奶香。',v:'pot',c:'none',fx:['salt','steam'],pos:.55,state:'熟',liquid:'#C79A63'},
       {vb:'入',label:'入碗，配炒米',note:'盛进木碗，撒炒米。茶能续，碗不能空。',v:'bowl',c:'none',fx:['steam','specks:#E8D08A'],pos:.6,state:'熟',liquid:'#C79A63'},
     ]},
-  curd:{cut:'udder',name:'奶豆腐',mn:'胡乳达 · хурууд',xhs:'奶豆腐 做法',tag:'白食 · 藏',
+  curd:{cut:'udder',name:'奶豆腐',mn:'胡乳达 · ᠬᠤᠷᠤᠤᠳ',xhs:'奶豆腐 做法',tag:'白食 · 藏',
     blurb:'鲜奶自然发酵两天，熬煮、揉搓、入模、晾晒。2014 年，奶制品制作技艺（察干伊德）列入国家级非遗。',
     forage:[],pairs:['milk','s:chaomi','borts'],
     steps:[
@@ -1153,7 +1155,7 @@ const DISH_COW={
       {vb:'模',label:'入模压纹',note:'压进木模，压出花纹。',v:'mold',c:'curd',shade:'curd',fx:[],pos:.65,state:'熟'},
       {vb:'晾',label:'上架晾晒',note:'摆上竹匾，风吹日晒，硬到能敲出声。',v:'sunrack',c:'curd',shade:'curd',fx:['wind'],pos:.9,state:'藏'},
     ]},
-  naipi:{cut:'udder',name:'奶皮子',mn:'乌如木 · ором',xhs:'奶皮子 做法',tag:'白食 · 藏',
+  naipi:{cut:'udder',name:'奶皮子',mn:'乌如木 · ᠥᠷᠥᠮ',xhs:'奶皮子 做法',tag:'白食 · 藏',
     blurb:'鲜奶小火慢熬，不许滚，只让表面结出一层带细褶的厚皮；筷子挑起来，晾干，叠成一摞。它是奶里最轻、最香的那一层——十几斤奶才熬得出一张。',
     forage:[],pairs:['milk','curd','s:chaomi','borts'],
     steps:[
@@ -1163,7 +1165,7 @@ const DISH_COW={
       {vb:'晾',label:'上架晾干',note:'两张叠一层，搭在通风的架子上晾一日，晾到折不断、咬下去咔嚓响。',v:'rack',c:'skin',shade:'skin',fx:['wind'],pos:.9,state:'藏'},
       {vb:'叠',label:'叠摞切条',note:'叠成一小摞切条，泡进奶茶，或者直接掰着吃。化得最慢，嚼到最后一口还有奶香。',v:'plate',c:'skin',shade:'skin',fx:[],pos:.8,state:'藏'},
     ]},
-  tarag:{cut:'udder',name:'蒙古酸奶',mn:'塔日格 · тараг',xhs:'蒙古酸奶 做法',tag:'白食 · 生',
+  tarag:{cut:'udder',name:'蒙古酸奶',mn:'塔日格 · ᠲᠠᠷᠠᠭ',xhs:'蒙古酸奶 做法',tag:'白食 · 生',
     blurb:'不加糖，也不买菌粉——留一碗旧酸奶当引子。奶煮开、晾温、兑引子，放在不冷的屋里一夜，第二天晃一晃锅，整块跟着动，就成了。上面那层厚脂另有个名字：乌日莫。',
     forage:[],pairs:['s:chaomi','naipi','wurimo','milk'],
     steps:[
@@ -1173,7 +1175,7 @@ const DISH_COW={
       {vb:'酵',label:'盖布静置一夜',note:'盖一块布，搁在暖处（从前是炕头）。一夜之后凝成整块，表面平平的，一动就颤。',v:'bowl',c:'none',liquid:'#F1DFBB',fx:[],pos:.05,state:'生'},
       {vb:'盛',label:'盛碗，撒炒米',note:'一勺酸奶一勺炒米，也可以撒白糖。夏天凉着吃；剩下的留着，明天还是引子。',v:'bowl',c:'none',liquid:'#F1DFBB',fx:['specks:#E8D08A'],pos:.1,state:'生'},
     ]},
-  wurimo:{cut:'udder',name:'乌日莫',mn:'乌日莫 · өрөм',xhs:'乌日莫 奶嚼口 做法',tag:'白食 · 熟',
+  wurimo:{cut:'udder',name:'乌日莫',mn:'乌日莫 · ᠥᠷᠥᠮ',xhs:'乌日莫 奶嚼口 做法',tag:'白食 · 熟',
     blurb:'奶煮开、晾一夜，面上浮起一层厚厚的脂，撇出来就是乌日莫，也叫奶嚼口。和奶皮子同一个词根：一个熬出来晾干，一个撇出来现吃。撒炒米，最香。',
     forage:['mizi'],pairs:['s:chaomi','milk','naipi','tarag'],
     steps:[
@@ -1182,7 +1184,7 @@ const DISH_COW={
       {vb:'撇',label:'撇出上层的厚脂',note:'用勺子顺着锅边撇，一层一层撇进碗里。撇得越干，剩下的奶越清。',v:'bowl',c:'cream',shade:'cream',fx:['swirl'],pos:.5,state:'熟'},
       {vb:'拌',label:'撒炒米拌着吃',note:'撒一把炒米，或者拌白糖。脂厚，炒米脆；也有人拿它抹焙子、化进奶茶。',v:'bowl',c:'cream',shade:'cream',fx:['specks:#E8D08A'],pos:.6,state:'熟'},
     ]},
-  shartos:{cut:'udder',name:'黄油',mn:'酥油 · шар тос',xhs:'自制黄油 做法',tag:'白食 · 藏',
+  shartos:{cut:'udder',name:'黄油',mn:'酥油 · ᠰᠢᠷᠠ ᠲᠣᠰ',xhs:'自制黄油 做法',tag:'白食 · 藏',
     blurb:'乌日莫攒够一罐，倒进木桶里一下一下地捣。奶脂抱成团，剩下的是白酸奶汤——牧区的孩子当饮料喝。撇净、撒一点盐，黄油能放一冬。',
     forage:['yan'],pairs:['s:chaomi','s:beizi','milk','wurimo'],
     steps:[
@@ -2220,11 +2222,11 @@ function cutHTML(){
   const dishCard=done?`<div class="dish">
       <div class="dish-k">成菜 · ${d.tag}</div>
       <div class="dish-name">${d.name}</div>
-      <div class="dish-mn">${d.mn}</div>
+      <div class="dish-mn">${mnFmt(d.mn)}</div>
       <a class="xhs" href="${XHS(d.xhs)}" target="_blank" rel="noopener noreferrer"><b>小红书找教程 ↗</b><span>${d.xhs}</span></a>
       <figure class="dish-pic"><img src="assets/dishes/${S.dish}.jpg" alt="${d.name}"><figcaption><span>图 · ${d.name}</span><i>实拍 · 来源见 CREDITS</i></figcaption></figure>
       <p class="dish-note">${d.blurb}</p>
-      ${STORY[S.dish]?`<div class="story"><div class="story-k"><span>一段来历</span><i>STORY</i></div><p>${STORY[S.dish]}</p></div>`:''}
+      ${STORY[S.dish]?`<div class="story"><div class="story-k"><span>一段来历</span><i>STORY</i></div><p>${mnFmt(STORY[S.dish])}</p></div>`:''}
       <div class="chain"><b>${d.forage.length?d.forage.map(forageName).join(' · '):'草 · 水 · 时间'}</b><i>→</i><b>${c.name}</b><i>→</i>${d.steps.map(s=>s.vb).join('·')}<i>→</i><b>${d.name}</b></div>
       <button class="btn-ghost" data-act="again">换一个部位</button>
     </div>`:'';
@@ -2280,7 +2282,7 @@ function sideHTML(){
       <div class="dish-name">${d.n}</div>
       <figure class="dish-pic"><img src="${d.photo}" alt="${d.n}"><figcaption><span>图 · ${d.n}</span><i>实拍 · 来源见 CREDITS</i></figcaption></figure>
       <p class="dish-note">${d.blurb}</p>
-      ${STORY[S.side]?`<div class="story"><div class="story-k"><span>一段来历</span><i>STORY</i></div><p>${STORY[S.side]}</p></div>`:''}
+      ${STORY[S.side]?`<div class="story"><div class="story-k"><span>一段来历</span><i>STORY</i></div><p>${mnFmt(STORY[S.side])}</p></div>`:''}
       <div class="chain"><span>${d.steps.map(s=>s.vb).join('·')}</span><i>→</i><b>${d.n}</b></div>
       ${used.length?`<div class="sec-k" style="margin-top:14px">配过的菜 <i>PAIRS</i></div><div class="chips">`+used.map(u=>`<button class="chip" data-jump="${u.id}">${u.a==='cow'?'牛':'羊'} · ${u.n}</button>`).join('')+`</div>`:''}
       <button class="btn-ghost" data-act="again">回到${A().n}身</button>
@@ -2397,23 +2399,26 @@ function go(view,silent){
   if(view!=='body'){renderSheet(view);hidePop()}
   else if(!silent)renderAll();
 }
+/* 把菜名下的蒙文（传统蒙文）包一层，用 Mongolian Baiti 放大一点显示 */
+function mnFmt(s){return String(s).replace(/([\u1800-\u18AF][\u1800-\u18AF \s]*)/g,'<span class="mscr">$1</span>');}
+
 /* ---------------- 一段来历：每道菜（含小食）的传说与讲究。folklore 标“民间传说”的未见史载 ---------------- */
 const STORY={
   face:'牛头是草原待客的重礼：牛头宴上先上整只牛头，主人敬酒、客人动刀，脸肉撕下来分着吃。脸肉筋多膜厚，卤足三四个钟头，凉透了再切薄片，筋是透明的。民间还传成吉思汗犒赏勇士用的是整只牛头——说法未见史载，但“牛头待上宾”的规矩，各地牧区都认。',
   pie:'阜新蒙古族自治县的地方志里写：明末蒙古勒津部落在此定居后创制此饼——荞麦面为皮、牛羊肉为馅、干烙水煎。老手艺人说一锅馅饼要“三翻六转九抖”，翻的是饼，抖的是手腕；皮薄得能透出馅的颜色，咬开却要兜住汤汁。',
   hotpot:'传说忽必烈行军途中，灶上的水刚滚，来不及炖肉，厨子把羊肉片薄了往沸水里一涮就端上去（民间传说，无确载）。后来铜锅炭火、清水葱姜成了定式：锅要铜的，炭要硬的，肉要现刨的——薄到透光，七上八下。',
   steak:'草原上的人原本不煎牛排：牛是役畜，奶是活命的根本。如今锡林郭勒的牧场也养肉牛，铁锅烧热、黄油化开，牛排落下去“滋”一声——游牧与西餐在同一个灶上碰了面。',
-  ribs:'牛肋排蒙古语叫“хавирга”，家常做法叫“手抓肋排”：清水煮到脱骨，再架炭火上烤到边角焦。牧民烤肋排讲“三次翻面”，油滴到炭上冒起那股烟，才是草原烤肉的香味。',
+  ribs:'牛肋排蒙古语叫“ᠬᠠᠪᠢᠷᠭ᠎ᠠ”，家常做法叫“手抓肋排”：清水煮到脱骨，再架炭火上烤到边角焦。牧民烤肋排讲“三次翻面”，油滴到炭上冒起那股烟，才是草原烤肉的香味。',
   stew:'乌兰察布是“中国薯都”，2024 年的中国马铃薯大会就在那儿开；坝上沙土长的马铃薯沙、面、甜，炖牛腩最吸油。牧民开玩笑说“土豆比肉还抢手”——一锅端上来，先没的总是土豆。',
-  borts:'蒙古语“勃日乌查 / борц”。流传最广的说法是成吉思汗西征时以风干牛肉条作军粮：盐渍、切条、风干，装进皮囊随军带（民间传说）。通辽市民委的文章写它“一缕肉香，千里情长”——盐、风和时间，是最省事的防腐术。',
+  borts:'蒙古语“勃日乌查 / ᠪᠣᠷᠴᠤ”。流传最广的说法是成吉思汗西征时以风干牛肉条作军粮：盐渍、切条、风干，装进皮囊随军带（民间传说）。通辽市民委的文章写它“一缕肉香，千里情长”——盐、风和时间，是最省事的防腐术。',
   braise:'“酱”是农耕的味道走进牧区：黄豆酱、酱油、八角、桂皮。牛腱筋多，酱透后晾凉再切，片薄能透字。牧区人家过去一年只做一两回——过年、娶亲、贵客上门。',
   tailstew:'牛尾是“藏”的一味：胶原厚，得炖足三个钟头汤才稠。牧区冬天把牛尾汤炖得浓浓的，泡焙子、下面片；蒙医也把它当滋补之物。',
   milk:'蒙古语“苏台茄”。清代万里茶道把砖茶送进草原，牧人加鲜奶、放盐、撒炒米、搁奶豆腐和奶皮子——“宁可三日无粮，不可一日无茶”。奶茶既是早点，也是进门的第一碗。',
   curd:'白食之首。正蓝旗是“察干伊德之乡”，蒙古族查干伊德制作技艺已列入非遗保护；鲜奶发酵、撇清、熬稠、入模晾硬，硬得能存一整年。传说蒙古军行军以奶豆腐充粮——奶压成块，就不怕路远。',
   naipi:'煮开鲜奶，小火慢熬，奶面结出一层油皮，揭下来晾干成片——两三升奶才得一张。民间讲“一张奶皮一张饼”；婚宴、年节、待客才摆，平常日子舍不得。',
   tarag:'蒙古语“塔日格”，酸凝乳，解腻。更烈的是发酵马奶的“忽迷思”（airag），《马可·波罗游记》专门写过这种酸马奶的饮法；牧区夏天用鲜奶自然发酵，酸而稠，配手把肉最好。',
-  wurimo:'蒙古语“өрөм”，意思是“奶上面那一层油”。煮奶后把厚厚的奶皮撇起来，小火熬成奶油状，颜色微黄；拌上炒米，是奶茶碗里最上面的那一口。草原上把这一层留给客人。',
-  shartos:'蒙古语“шар тос”（黄油）：把乌日莫再熬、澄清，出金黄的黄油，剩下的渣子是奶渣。一冬攒下的奶，熬出的一小碗黄油，是牧区的年货，也是茶里的香。',
+  wurimo:'蒙古语“ᠥᠷᠥᠮ”，意思是“奶上面那一层油”。煮奶后把厚厚的奶皮撇起来，小火熬成奶油状，颜色微黄；拌上炒米，是奶茶碗里最上面的那一口。草原上把这一层留给客人。',
+  shartos:'蒙古语“ᠰᠢᠷᠠ ᠲᠣᠰ”（黄油）：把乌日莫再熬、澄清，出金黄的黄油，剩下的渣子是奶渣。一冬攒下的奶，熬出的一小碗黄油，是牧区的年货，也是茶里的香。',
   tripe:'牛肚、牛肠、牛肺、牛心——宰牛不丢一样东西，全在锅里。牛杂汤要撒香菜、点辣椒，冬天一碗顶一餐；牧人杀牛的日子，邻里都端碗来。',
   bonesoup:'牛骨焯水，加姜葱慢炖到汤白，骨髓用吸管一吸而空。蒙古族老话讲“骨头里有奶”——最朴素的一碗，也是最不舍得倒的一锅。',
   tendon:'蹄筋是胶质的极致：先卤后焖，收汁到挂勺、亮得像琥珀。老人笑说“蹄筋吃一口，牙粘三天”——说的其实是胶质把嘴粘住了。',
@@ -2421,7 +2426,7 @@ const STORY={
   m_hand:'“手把”二字说的是吃法：一手抓肉、一手拿刀削。清水只放盐，旺火煮到“骨脱而肉不烂”，蒙古语里这类带骨大块羊肉就叫手把肉。元代《饮膳正要》把羊肉列为兽品之首，说它“暖中补虚”；待客时羊背朝上，肋条分给座上的客人，主人先敬酒三杯，再请客人挑一块。草原上讲“羊吃沙葱，肉不腥”——好羊不用香料，盐就够了。',
   m_hotpot:'传说与铜锅涮肉同源，出自忽必烈军中（民间传说）。内蒙的涮羊肉讲究：铜锅、炭火、清水、葱姜，肉片现刨，蘸麻酱加韭菜花、腐乳。涮完肉再涮白菜粉丝，汤都带着羊油香。',
   m_chops:'羊排是草原烧烤的主角：带肋上炭，孜然、辣椒、一点盐，外面焦、里面嫩。牧民说烤羊排“三次翻面”，油滴到炭上冒起的那阵烟，把肉香才算烤进去。',
-  m_saddle:'蒙古语称“ууган / 乌查”。整副羊背连着肋条白煮，摆成卧羊形，羊头朝客——这是蒙古族最高的待客礼，也常见于成吉思汗祭祀的供品。上席时要唱敬酒歌，客人先敬天地、再取肉；一副羊背，按辈分与亲疏一块块分下去。',
+  m_saddle:'蒙古语称“ᠤᠭᠤᠴᠠ / 乌查”。整副羊背连着肋条白煮，摆成卧羊形，羊头朝客——这是蒙古族最高的待客礼，也常见于成吉思汗祭祀的供品。上席时要唱敬酒歌，客人先敬天地、再取肉；一副羊背，按辈分与亲疏一块块分下去。',
   m_stew:'冬天一锅清炖羊肉，只放盐和姜，汤白如奶。牧民说“羊肉怕香料”——好羊不用遮。炖出的汤第二天加了炒米、下面片，又是一顿。',
   m_leg:'民间传说与成吉思汗的部将有关：打了胜仗，用篝火烤整只羊腿庆功（民间说法）。烤法是先腌后烤，外皮焦脆、里面还带汁；上桌时连骨带刀，自己片着吃。',
   m_tail:'羊尾肥厚，是草原上的“奶油”：烤出油来点在奶茶里、抹在炒米上。牧人待客上“羊尾尖”是敬意——油水稀缺的年月，最肥的那一块留给客人。',
