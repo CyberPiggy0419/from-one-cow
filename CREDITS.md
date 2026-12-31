@@ -40,7 +40,7 @@
 | 红烧羊蹄 | `assets/dishes/m_trotter.jpg` | [784630](https://www.pexels.com/photo/784630/) | Roasted meat with sauce and tomatoes | 未记录 |
 | 羊肉烧麦 | `assets/dishes/m_shaomai.jpg` | [32393811](https://www.pexels.com/photo/32393811/) | Close-up of Steamed Shumai in Bamboo Steamer | 未记录 |
 | 风干羊肉 | `assets/dishes/m_dried.jpg` | [32567878](https://www.pexels.com/photo/32567878/) | Spiced Dried Meat Slices on Wooden Board | 未记录 |
-| 炒米（小食） | `assets/sides/chaomi.jpg` | [27959285](https://www.pexels.com/photo/27959285/) | Corn coated | 未记录 |
+| 炒米（小食） | `assets/sides/chaomi.jpg` | [10487760](https://www.pexels.com/photo/10487760/) | A Wooden Bowl of Cereals with a Wooden Spoon | 未记录 |
 | 莜面（小食） | `assets/sides/youmian.jpg` | [41928387](https://www.pexels.com/photo/41928387/) | Steam rises from freshly cooked noodles | 未记录 |
 | 焙子（小食） | `assets/sides/beizi.jpg` | [12737664](https://www.pexels.com/photo/12737664/) | Flatlay of Indian Food | 未记录 |
 | 韭菜花酱（小食） | `assets/sides/jiucaihua.jpg` | [6546566](https://www.pexels.com/photo/6546566/) | Pesto Paste on Ceramic Bowl | 未记录 |
@@ -57,5 +57,5 @@
 - **羊体照**：草地上站着的一只黑脸白身绵羊，侧前 3/4 视角；`assets/sheep.jpg`，坐标写在 `CUTS_SHEEP[].p` 与 `CUTS_SHEEP[].mk` 里（同一个 1000×620 坐标系）。羊身 9 块贴合轮廓的分区 + 3 个「骨与脏」取用（羊肚、羊脊骨、羊蹄）。
 - **羊的成菜照**：同样是 Pexels 的同类做法示意。要留意几张的"替代"成分：`m_head.jpg`（9870022）拍的其实是卤五花肉片、`m_tail.jpg`（34422177）是烤羊排、`m_trotter.jpg`（784630）是带汁烤肉、`m_offal.jpg`（29305561）是辣羊肉汤面。想换成实拍，同名覆盖即可。
 - **成菜照**：多为同类做法的示意照片，不是草原实拍。原图标题显示其中几张来自别的菜系（例如 30635686 是巴西炖牛肉、37048884 是印尼牛尾汤、34636900 是地中海沙拉、37336699 是土耳其 kaymak 凝脂奶油、34056579 是炉上溢锅的鲜奶、10809259 是土耳其酸奶）。要换成实拍，把同名文件覆盖为 4:3 的 JPG 即可，代码不用动。
-- **小食照**（`assets/sides/`）：同样是同类做法的示意照片，不是草原实拍；其中几张离原物更远：`chaomi.jpg`（27959285）原图是裹粉玉米粒、`youmian.jpg`（41928387）是锅里挑起的面条、`beizi.jpg`（12737664）是印度饼、`jiucaihua.jpg`（6546566）是青酱、`zhima.jpg`（14883764）是配肉丸的酱、`zhuangcha.jpg`（32087723）是普洱茶饼、`shaji.jpg`（5662244）是一杯黄果汁。小食「酸奶」与成菜「蒙古酸奶」用的是同一张 `assets/dishes/tarag.jpg`。要换成实拍，同名 4:3 JPG 覆盖即可。
+- **小食照**（`assets/sides/`）：同样是同类做法的示意照片，不是草原实拍；其中几张离原物更远：`youmian.jpg`（41928387）是锅里挑起的面条、`beizi.jpg`（12737664）是印度饼、`jiucaihua.jpg`（6546566）是青酱、`zhima.jpg`（14883764）是配肉丸的酱、`zhuangcha.jpg`（32087723）是普洱茶饼、`shaji.jpg`（5662244）是一杯黄果汁。`chaomi.jpg`（10487760）是木碗木勺盛的小米粒，原图偏浅、做了轻微暖调以贴近炒米的炒色（同一张图，未换颗粒）。小食「酸奶」与成菜「蒙古酸奶」用的是同一张 `assets/dishes/tarag.jpg`。要换成实拍，同名 4:3 JPG 覆盖即可。
 - **工序插画**：仍是站内手写的 SVG（`index.html` 里的 `scene*`/`fx*` 一带），不属于本条授权范围。
